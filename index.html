@@ -1,1357 +1,1633 @@
+```html
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-  <meta name="theme-color" content="#65745b">
-  <meta name="description" content="My Vision — رؤيتي. Understand yourself, define your future, and take one small step at a time.">
-  <title>My Vision — رؤيتي</title>
-
-  <style>
-    :root{
-      --bg:#f7f6f2;
-      --surface:#ffffff;
-      --surface2:#f0f1eb;
-      --primary:#65745b;
-      --primary-dark:#48533f;
-      --primary-light:#e5e9df;
-      --accent:#b89a68;
-      --text:#293128;
-      --muted:#788077;
-      --border:#e0e3dc;
-      --danger:#b65e5e;
-      --success:#65845e;
-      --shadow:0 12px 35px rgba(55,65,50,.07);
-      --radius:18px;
-      --sidebar:250px;
-    }
-
-    *{box-sizing:border-box}
-
-    html{
-      scroll-behavior:smooth;
-    }
-
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family:
-        Inter,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Arial,
-        sans-serif;
-    }
-
-    button,input,textarea,select{
-      font:inherit;
-    }
-
-    button{
-      cursor:pointer;
-    }
-
-    .hidden{
-      display:none!important;
-    }
-
-    /* =========================
-       BRAND
-    ========================= */
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      color:var(--primary-dark);
-      font-weight:800;
-      letter-spacing:.4px;
-    }
-
-    .brand-mark{
-      width:40px;
-      height:40px;
-      border-radius:13px;
-      background:var(--primary);
-      color:#fff;
-      display:grid;
-      place-items:center;
-      font-size:20px;
-    }
-
-    .brand-text{
-      display:flex;
-      flex-direction:column;
-      line-height:1.05;
-    }
-
-    .brand-main{
-      font-size:19px;
-    }
-
-    .brand-sub{
-      font-size:10px;
-      font-weight:600;
-      color:var(--muted);
-      margin-top:3px;
-    }
-
-    /* =========================
-       BUTTONS
-    ========================= */
-
-    .btn{
-      border:0;
-      border-radius:12px;
-      padding:11px 17px;
-      font-weight:700;
-      transition:.18s ease;
-    }
-
-    .btn:hover{
-      transform:translateY(-1px);
-    }
-
-    .btn:disabled{
-      opacity:.55;
-      cursor:not-allowed;
-      transform:none;
-    }
-
-    .btn-primary{
-      background:var(--primary);
-      color:#fff;
-    }
-
-    .btn-primary:hover{
-      background:var(--primary-dark);
-    }
-
-    .btn-secondary{
-      background:var(--primary-light);
-      color:var(--primary-dark);
-    }
-
-    .btn-ghost{
-      background:transparent;
-      color:var(--primary-dark);
-    }
-
-    .btn-danger{
-      background:#f6e9e9;
-      color:var(--danger);
-    }
-
-    .btn-small{
-      padding:8px 12px;
-      font-size:12px;
-    }
-
-    /* =========================
-       LANDING
-    ========================= */
-
-    #landing{
-      min-height:100vh;
-    }
-
-    .landing-nav{
-      height:76px;
-      max-width:1180px;
-      margin:auto;
-      padding:0 24px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-    }
-
-    .nav-actions{
-      display:flex;
-      gap:8px;
-      align-items:center;
-    }
-
-    .hero{
-      max-width:1180px;
-      margin:auto;
-      padding:75px 24px 100px;
-      display:grid;
-      grid-template-columns:1.05fr .95fr;
-      gap:70px;
-      align-items:center;
-    }
-
-    .eyebrow{
-      display:inline-flex;
-      align-items:center;
-      gap:7px;
-      background:var(--primary-light);
-      color:var(--primary-dark);
-      border-radius:999px;
-      padding:8px 14px;
-      font-size:12px;
-      font-weight:700;
-      margin-bottom:20px;
-    }
-
-    .hero h1{
-      margin:0 0 20px;
-      color:var(--primary-dark);
-      font-size:clamp(43px,6vw,72px);
-      line-height:1.04;
-      letter-spacing:-2.5px;
-    }
-
-    .hero h1 span{
-      color:var(--primary);
-    }
-
-    .hero-description{
-      max-width:650px;
-      color:var(--muted);
-      font-size:18px;
-      line-height:1.75;
-      margin:0 0 30px;
-    }
-
-    .hero-buttons{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-    }
-
-    .hero-card{
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:28px;
-      padding:28px;
-      box-shadow:var(--shadow);
-      transform:rotate(1deg);
-    }
-
-    .hero-card-inner{
-      background:var(--surface2);
-      border-radius:20px;
-      padding:25px;
-    }
-
-    .hero-card-label{
-      color:var(--muted);
-      text-transform:uppercase;
-      letter-spacing:1px;
-      font-size:11px;
-      font-weight:800;
-    }
-
-    .hero-card h3{
-      color:var(--primary-dark);
-      font-size:25px;
-      margin:11px 0;
-    }
-
-    .hero-card p{
-      color:var(--muted);
-      line-height:1.7;
-      margin:0;
-      font-size:14px;
-    }
-
-    .hero-mini-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:9px;
-      margin-top:24px;
-    }
-
-    .hero-mini{
-      background:#fff;
-      border:1px solid var(--border);
-      border-radius:14px;
-      padding:13px 8px;
-      text-align:center;
-    }
-
-    .hero-mini-icon{
-      font-size:21px;
-    }
-
-    .hero-mini strong{
-      display:block;
-      margin-top:5px;
-      font-size:12px;
-      color:var(--primary-dark);
-    }
-
-    /* =========================
-       AUTH
-    ========================= */
-
-    #authScreen{
-      min-height:100vh;
-      display:grid;
-      place-items:center;
-      padding:20px;
-    }
-
-    .auth-card{
-      width:min(450px,100%);
-      background:#fff;
-      border:1px solid var(--border);
-      border-radius:24px;
-      padding:30px;
-      box-shadow:var(--shadow);
-    }
-
-    .auth-card h2{
-      color:var(--primary-dark);
-      margin:22px 0 8px;
-    }
-
-    .auth-card-description{
-      color:var(--muted);
-      line-height:1.6;
-      margin:0 0 24px;
-      font-size:14px;
-    }
-
-    .auth-switch{
-      text-align:center;
-      margin-top:18px;
-      color:var(--muted);
-      font-size:13px;
-    }
-
-    .link-button{
-      border:0;
-      background:none;
-      color:var(--primary);
-      font-weight:800;
-      padding:0;
-    }
-
-    /* =========================
-       FORM
-    ========================= */
-
-    .field{
-      margin-bottom:16px;
-    }
-
-    .field label{
-      display:block;
-      color:var(--primary-dark);
-      font-size:13px;
-      font-weight:700;
-      margin-bottom:7px;
-    }
-
-    input,
-    textarea,
-    select{
-      width:100%;
-      background:#fff;
-      color:var(--text);
-      border:1px solid var(--border);
-      border-radius:12px;
-      padding:12px 14px;
-      outline:none;
-      transition:.18s;
-    }
-
-    input:focus,
-    textarea:focus,
-    select:focus{
-      border-color:var(--primary);
-      box-shadow:0 0 0 3px rgba(101,116,91,.1);
-    }
-
-    textarea{
-      resize:vertical;
-      min-height:120px;
-      line-height:1.65;
-    }
-
-    /* =========================
-       APP
-    ========================= */
-
-    #app{
-      min-height:100vh;
-    }
-
-    .app-layout{
-      min-height:100vh;
-      display:flex;
-    }
-
-    .sidebar{
-      position:fixed;
-      inset:0 auto 0 0;
-      width:var(--sidebar);
-      background:#fff;
-      border-right:1px solid var(--border);
-      padding:21px 14px;
-      z-index:100;
-      display:flex;
-      flex-direction:column;
-    }
-
-    [dir="rtl"] .sidebar{
-      inset:0 0 0 auto;
-      border-right:0;
-      border-left:1px solid var(--border);
-    }
-
-    .sidebar .brand{
-      padding:5px 10px 30px;
-    }
-
-    .sidebar-nav{
-      display:flex;
-      flex-direction:column;
-      gap:5px;
-    }
-
-    .nav-item{
-      width:100%;
-      border:0;
-      background:transparent;
-      color:var(--muted);
-      padding:12px 13px;
-      border-radius:12px;
-      display:flex;
-      align-items:center;
-      gap:11px;
-      font-weight:650;
-      text-align:start;
-    }
-
-    .nav-item:hover{
-      background:var(--surface2);
-      color:var(--primary-dark);
-    }
-
-    .nav-item.active{
-      background:var(--primary-light);
-      color:var(--primary-dark);
-      font-weight:800;
-    }
-
-    .nav-icon{
-      width:23px;
-      text-align:center;
-      flex:none;
-    }
-
-    .sidebar-bottom{
-      margin-top:auto;
-    }
-
-    .sidebar-bottom .btn{
-      width:100%;
-      margin-top:7px;
-    }
-
-    .main{
-      width:calc(100% - var(--sidebar));
-      margin-left:var(--sidebar);
-      min-height:100vh;
-    }
-
-    [dir="rtl"] .main{
-      margin-left:0;
-      margin-right:var(--sidebar);
-    }
-
-    .topbar{
-      height:72px;
-      position:sticky;
-      top:0;
-      z-index:50;
-      background:rgba(247,246,242,.93);
-      backdrop-filter:blur(12px);
-      border-bottom:1px solid var(--border);
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:0 30px;
-    }
-
-    .topbar-left{
-      display:flex;
-      align-items:center;
-      gap:12px;
-    }
-
-    .topbar-title{
-      color:var(--primary-dark);
-      font-weight:800;
-    }
-
-    .current-date{
-      color:var(--muted);
-      font-size:12px;
-    }
-
-    .mobile-menu{
-      display:none;
-      width:40px;
-      height:40px;
-      border:1px solid var(--border);
-      background:#fff;
-      border-radius:11px;
-    }
-
-    .page{
-      max-width:1100px;
-      margin:auto;
-      padding:32px 30px 70px;
-    }
-
-    /* =========================
-       COMMON
-    ========================= */
-
-    .page-heading{
-      margin-bottom:26px;
-    }
-
-    .page-heading h1{
-      color:var(--primary-dark);
-      font-size:31px;
-      margin:0 0 7px;
-    }
-
-    .page-heading p{
-      color:var(--muted);
-      line-height:1.65;
-      margin:0;
-    }
-
-    .card{
-      background:#fff;
-      border:1px solid var(--border);
-      border-radius:var(--radius);
-      padding:22px;
-      box-shadow:0 4px 18px rgba(50,60,48,.035);
-    }
-
-    .card-title{
-      color:var(--primary-dark);
-      font-size:18px;
-      margin:0 0 6px;
-    }
-
-    .card-description{
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.6;
-      margin:0 0 17px;
-    }
-
-    .empty-state{
-      text-align:center;
-      color:var(--muted);
-      padding:30px 15px;
-      line-height:1.6;
-    }
-
-    .empty-icon{
-      font-size:32px;
-      margin-bottom:9px;
-    }
-
-    .grid-2{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:18px;
-    }
-
-    /* =========================
-       HOME
-    ========================= */
-
-    .welcome{
-      background:var(--primary);
-      color:#fff;
-      border-radius:24px;
-      padding:28px;
-      margin-bottom:20px;
-      position:relative;
-      overflow:hidden;
-    }
-
-    .welcome:after{
-      content:"🌱";
-      position:absolute;
-      right:25px;
-      bottom:-25px;
-      font-size:100px;
-      opacity:.12;
-    }
-
-    [dir="rtl"] .welcome:after{
-      right:auto;
-      left:25px;
-    }
-
-    .welcome h1{
-      margin:0 0 7px;
-      font-size:28px;
-    }
-
-    .welcome p{
-      margin:0;
-      opacity:.85;
-      line-height:1.6;
-    }
-
-    .home-grid{
-      display:grid;
-      grid-template-columns:1.25fr .75fr;
-      gap:18px;
-    }
-
-    .vision-preview{
-      min-height:210px;
-    }
-
-    .vision-preview-text{
-      color:var(--primary-dark);
-      font-size:20px;
-      line-height:1.65;
-      margin:22px 0 0;
-    }
-
-    .stat-grid{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:12px;
-    }
-
-    .stat{
-      background:var(--surface2);
-      border-radius:16px;
-      padding:17px;
-    }
-
-    .stat strong{
-      display:block;
-      color:var(--primary-dark);
-      font-size:27px;
-      margin-bottom:4px;
-    }
-
-    .stat span{
-      color:var(--muted);
-      font-size:11px;
-    }
-
-    .small-step-home{
-      margin-top:14px;
-    }
-
-    .quick-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:10px;
-      margin-top:18px;
-    }
-
-    .quick{
-      border:1px solid var(--border);
-      background:#fff;
-      border-radius:14px;
-      padding:15px;
-      text-align:center;
-      color:var(--primary-dark);
-      font-weight:750;
-    }
-
-    .quick:hover{
-      background:var(--surface2);
-    }
-
-    /* =========================
-       VISION
-    ========================= */
-
-    .vision-intro{
-      background:linear-gradient(135deg,var(--primary-light),#f3eee4);
-      border-radius:22px;
-      padding:27px;
-      margin-bottom:18px;
-    }
-
-    .vision-intro h2{
-      color:var(--primary-dark);
-      margin:0 0 9px;
-    }
-
-    .vision-intro p{
-      color:var(--muted);
-      line-height:1.65;
-      margin:0;
-    }
-
-    .vision-form{
-      display:grid;
-      gap:16px;
-    }
-
-    .vision-field{
-      background:#fff;
-      border:1px solid var(--border);
-      border-radius:18px;
-      padding:20px;
-    }
-
-    .vision-field h3{
-      color:var(--primary-dark);
-      font-size:16px;
-      margin:0 0 5px;
-    }
-
-    .vision-field p{
-      color:var(--muted);
-      font-size:12px;
-      margin:0 0 12px;
-    }
-
-    .form-actions{
-      display:flex;
-      justify-content:flex-end;
-    }
-
-    /* =========================
-       GOALS
-    ========================= */
-
-    .section-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      margin-bottom:15px;
-    }
-
-    .section-header h2{
-      color:var(--primary-dark);
-      margin:0;
-      font-size:19px;
-    }
-
-    .goal-list{
-      display:grid;
-      gap:10px;
-    }
-
-    .goal{
-      border:1px solid var(--border);
-      border-radius:14px;
-      padding:14px;
-      display:flex;
-      align-items:flex-start;
-      gap:11px;
-    }
-
-    .goal.completed{
-      background:var(--surface2);
-    }
-
-    .goal-check{
-      flex:none;
-      width:23px;
-      height:23px;
-      border-radius:50%;
-      border:2px solid var(--primary);
-      background:#fff;
-      color:#fff;
-      padding:0;
-      display:grid;
-      place-items:center;
-      margin-top:1px;
-    }
-
-    .goal.completed .goal-check{
-      background:var(--primary);
-    }
-
-    .goal-body{
-      flex:1;
-      min-width:0;
-    }
-
-    .goal-title{
-      color:var(--primary-dark);
-      font-weight:800;
-    }
-
-    .goal.completed .goal-title{
-      text-decoration:line-through;
-      opacity:.6;
-    }
-
-    .goal-description{
-      color:var(--muted);
-      font-size:12px;
-      line-height:1.5;
-      margin-top:4px;
-    }
-
-    .goal-date{
-      color:var(--muted);
-      font-size:10px;
-      margin-top:6px;
-    }
-
-    /* =========================
-       ONE PERCENT
-    ========================= */
-
-    .one-percent{
-      background:var(--primary);
-      color:#fff;
-      border-radius:20px;
-      padding:23px;
-      margin-top:20px;
-    }
-
-    .one-percent h2{
-      margin:0 0 6px;
-    }
-
-    .one-percent p{
-      margin:0;
-      opacity:.85;
-      line-height:1.6;
-      font-size:13px;
-    }
-
-    .step-box{
-      margin-top:17px;
-      padding:15px;
-      border-radius:15px;
-      background:rgba(255,255,255,.09);
-      border:1px solid rgba(255,255,255,.15);
-    }
-
-    .step-row{
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-
-    .step-text{
-      flex:1;
-      line-height:1.55;
-    }
-
-    /* =========================
-       JOURNAL
-    ========================= */
-
-    .journal-layout{
-      display:grid;
-      grid-template-columns:1fr .9fr;
-      gap:18px;
-      align-items:start;
-    }
-
-    .journal-editor{
-      position:sticky;
-      top:92px;
-    }
-
-    .mood-row{
-      display:grid;
-      grid-template-columns:repeat(5,1fr);
-      gap:7px;
-    }
-
-    .mood{
-      border:1px solid var(--border);
-      background:#fff;
-      border-radius:11px;
-      padding:9px 3px;
-      text-align:center;
-      font-size:20px;
-    }
-
-    .mood span{
-      display:block;
-      color:var(--muted);
-      font-size:9px;
-      margin-top:3px;
-    }
-
-    .mood.selected{
-      background:var(--primary-light);
-      border-color:var(--primary);
-    }
-
-    .journal-actions{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      margin-top:12px;
-    }
-
-    .journal-list{
-      display:grid;
-      gap:11px;
-    }
-
-    .journal-entry{
-      border:1px solid var(--border);
-      border-radius:16px;
-      padding:16px;
-      background:#fff;
-    }
-
-    .journal-top{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      margin-bottom:9px;
-    }
-
-    .journal-date{
-      color:var(--muted);
-      font-size:10px;
-    }
-
-    .journal-mood{
-      font-size:18px;
-    }
-
-    .journal-text{
-      color:var(--text);
-      font-size:13px;
-      line-height:1.7;
-      white-space:pre-wrap;
-    }
-
-    .journal-actions-bottom{
-      display:flex;
-      justify-content:flex-end;
-      gap:7px;
-      margin-top:11px;
-    }
-
-    /* =========================
-       AI
-    ========================= */
-
-    .ai-panel{
-      background:#f2f0e9;
-      border:1px solid #dfddd3;
-      border-radius:18px;
-      padding:19px;
-      margin-top:17px;
-    }
-
-    .ai-header{
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-
-    .ai-icon{
-      width:38px;
-      height:38px;
-      border-radius:12px;
-      background:var(--primary);
-      color:#fff;
-      display:grid;
-      place-items:center;
-      flex:none;
-    }
-
-    .ai-header h3{
-      margin:0;
-      color:var(--primary-dark);
-      font-size:16px;
-    }
-
-    .ai-header p{
-      margin:3px 0 0;
-      color:var(--muted);
-      font-size:10px;
-    }
-
-    .analysis-section{
-      margin-top:17px;
-    }
-
-    .analysis-section h4{
-      margin:0 0 6px;
-      color:var(--primary-dark);
-      font-size:13px;
-    }
-
-    .analysis-section p,
-    .analysis-section li{
-      color:var(--text);
-      font-size:12px;
-      line-height:1.7;
-    }
-
-    .analysis-section ul{
-      margin:6px 0 0;
-      padding-left:20px;
-    }
-
-    [dir="rtl"] .analysis-section ul{
-      padding-left:0;
-      padding-right:20px;
-    }
-
-    .ai-note{
-      border-top:1px solid var(--border);
-      margin-top:17px;
-      padding-top:12px;
-      color:var(--muted);
-      font-size:10px;
-      line-height:1.6;
-    }
-
-    .loading{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      color:var(--muted);
-      font-size:12px;
-    }
-
-    .spinner{
-      width:16px;
-      height:16px;
-      border:2px solid var(--border);
-      border-top-color:var(--primary);
-      border-radius:50%;
-      animation:spin .8s linear infinite;
-    }
-
-    @keyframes spin{
-      to{transform:rotate(360deg)}
-    }
-
-    /* =========================
-       PROFILE / SETTINGS
-    ========================= */
-
-    .avatar{
-      width:70px;
-      height:70px;
-      border-radius:50%;
-      background:var(--primary-light);
-      color:var(--primary-dark);
-      display:grid;
-      place-items:center;
-      font-weight:800;
-      font-size:24px;
-      margin-bottom:15px;
-    }
-
-    .setting{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:15px;
-      padding:15px 0;
-      border-bottom:1px solid var(--border);
-    }
-
-    .setting:last-child{
-      border-bottom:0;
-    }
-
-    .setting strong{
-      display:block;
-      color:var(--primary-dark);
-      margin-bottom:3px;
-    }
-
-    .setting small{
-      color:var(--muted);
-      font-size:11px;
-      line-height:1.5;
-    }
-
-    .toggle{
-      width:48px;
-      height:28px;
-      border:0;
-      border-radius:999px;
-      padding:3px;
-      background:#d6d9d1;
-      flex:none;
-    }
-
-    .toggle:after{
-      content:"";
-      display:block;
-      width:22px;
-      height:22px;
-      border-radius:50%;
-      background:#fff;
-      transition:.2s;
-    }
-
-    .toggle.on{
-      background:var(--primary);
-    }
-
-    .toggle.on:after{
-      transform:translateX(20px);
-    }
-
-    [dir="rtl"] .toggle.on:after{
-      transform:translateX(-20px);
-    }
-
-    /* =========================
-       MODAL
-    ========================= */
-
-    .modal-overlay{
-      position:fixed;
-      inset:0;
-      z-index:500;
-      background:rgba(25,30,25,.38);
-      backdrop-filter:blur(5px);
-      display:grid;
-      place-items:center;
-      padding:20px;
-    }
-
-    .modal{
-      width:min(500px,100%);
-      max-height:90vh;
-      overflow:auto;
-      background:#fff;
-      border-radius:22px;
-      padding:25px;
-      box-shadow:0 25px 70px rgba(0,0,0,.15);
-    }
-
-    .modal-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      margin-bottom:20px;
-    }
-
-    .modal-header h2{
-      margin:0;
-      color:var(--primary-dark);
-      font-size:20px;
-    }
-
-    .close{
-      width:34px;
-      height:34px;
-      border:0;
-      border-radius:50%;
-      background:var(--surface2);
-      color:var(--muted);
-      font-size:20px;
-    }
-
-    /* =========================
-       TOAST
-    ========================= */
-
-    #toast{
-      position:fixed;
-      z-index:999;
-      bottom:22px;
-      left:50%;
-      transform:translate(-50%,20px);
-      background:var(--primary-dark);
-      color:#fff;
-      border-radius:12px;
-      padding:11px 17px;
-      font-size:12px;
-      font-weight:700;
-      opacity:0;
-      pointer-events:none;
-      transition:.25s;
-      max-width:calc(100% - 30px);
-      text-align:center;
-    }
-
-    #toast.show{
-      opacity:1;
-      transform:translate(-50%,0);
-    }
-
-    /* =========================
-       MOBILE
-    ========================= */
-
-    .sidebar-overlay{
-      display:none;
-    }
-
-    @media(max-width:900px){
-
-      .hero{
-        grid-template-columns:1fr;
-        gap:35px;
-      }
-
-      .home-grid,
-      .journal-layout{
-        grid-template-columns:1fr;
-      }
-
-      .journal-editor{
-        position:static;
-      }
-
-    }
-
-    @media(max-width:760px){
-
-      .sidebar{
-        transform:translateX(-105%);
-        transition:.25s;
-        box-shadow:20px 0 50px rgba(0,0,0,.1);
-      }
-
-      [dir="rtl"] .sidebar{
-        transform:translateX(105%);
-      }
-
-      .sidebar.open{
-        transform:translateX(0);
-      }
-
-      .sidebar-overlay{
-        position:fixed;
-        inset:0;
-        z-index:90;
-        background:rgba(20,25,20,.3);
-      }
-
-      .sidebar-overlay.visible{
-        display:block;
-      }
-
-      .main,
-      [dir="rtl"] .main{
-        width:100%;
-        margin:0;
-      }
-
-      .mobile-menu{
-        display:grid;
-        place-items:center;
-      }
-
-      .topbar{
-        padding:0 16px;
-      }
-
-      .current-date{
-        display:none;
-      }
-
-      .page{
-        padding:24px 16px 50px;
-      }
-
-      .landing-nav{
-        padding:0 16px;
-      }
-
-      .hero{
-        padding:45px 16px 70px;
-      }
-
-      .hero-card{
-        transform:none;
-      }
-
-      .grid-2{
-        grid-template-columns:1fr;
-      }
-
-      .quick-grid{
-        grid-template-columns:1fr;
-      }
-
-    }
-
-    @media(max-width:480px){
-
-      .hero h1{
-        font-size:43px;
-      }
-
-      .hero-buttons{
-        flex-direction:column;
-      }
-
-      .hero-buttons .btn{
-        width:100%;
-      }
-
-      .hero-mini-grid{
-        grid-template-columns:1fr;
-      }
-
-      .section-header{
-        align-items:flex-start;
-        flex-direction:column;
-      }
-
-      .step-row{
-        flex-direction:column;
-        align-items:stretch;
-      }
-
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#65745b">
+<meta name="description" content="My Vision — رؤيتي. Understand yourself, define your future, and take one small step at a time.">
+<title>My Vision — رؤيتي</title>
+
+<style>
+:root{
+  --bg:#f7f6f2;
+  --surface:#ffffff;
+  --surface2:#f0f1eb;
+  --primary:#65745b;
+  --primary-dark:#48533f;
+  --primary-light:#e5e9df;
+  --accent:#b89a68;
+  --text:#293128;
+  --muted:#788077;
+  --border:#e0e3dc;
+  --danger:#b65e5e;
+  --success:#65845e;
+  --warning:#b89a68;
+  --shadow:0 12px 35px rgba(55,65,50,.07);
+  --radius:18px;
+  --sidebar:250px;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+}
+
+button,
+input,
+textarea,
+select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+button:disabled{
+  cursor:not-allowed;
+}
+
+.hidden{
+  display:none!important;
+}
+
+/* ============================================================
+   BRAND
+============================================================ */
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--primary-dark);
+  font-weight:800;
+  letter-spacing:.4px;
+}
+
+.brand-mark{
+  width:40px;
+  height:40px;
+  border-radius:13px;
+  background:var(--primary);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  flex:none;
+}
+
+.brand-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.05;
+}
+
+.brand-main{
+  font-size:19px;
+}
+
+.brand-sub{
+  font-size:10px;
+  font-weight:600;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.btn{
+  border:0;
+  border-radius:12px;
+  padding:11px 17px;
+  font-weight:700;
+  transition:.18s ease;
+}
+
+.btn:hover{
+  transform:translateY(-1px);
+}
+
+.btn:disabled{
+  opacity:.55;
+  transform:none;
+}
+
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+}
+
+.btn-primary:hover{
+  background:var(--primary-dark);
+}
+
+.btn-secondary{
+  background:var(--primary-light);
+  color:var(--primary-dark);
+}
+
+.btn-secondary:hover{
+  background:#dce2d5;
+}
+
+.btn-ghost{
+  background:transparent;
+  color:var(--primary-dark);
+}
+
+.btn-danger{
+  background:#f6e9e9;
+  color:var(--danger);
+}
+
+.btn-small{
+  padding:8px 12px;
+  font-size:12px;
+}
+
+.btn-wide{
+  width:100%;
+}
+
+/* ============================================================
+   LANDING
+============================================================ */
+
+#landing{
+  min-height:100vh;
+}
+
+.landing-nav{
+  height:76px;
+  max-width:1180px;
+  margin:auto;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.nav-actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.hero{
+  max-width:1180px;
+  margin:auto;
+  padding:75px 24px 100px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:70px;
+  align-items:center;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:var(--primary-light);
+  color:var(--primary-dark);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  margin:0 0 20px;
+  color:var(--primary-dark);
+  font-size:clamp(43px,6vw,72px);
+  line-height:1.04;
+  letter-spacing:-2.5px;
+}
+
+.hero h1 span{
+  color:var(--primary);
+}
+
+.hero-description{
+  max-width:650px;
+  color:var(--muted);
+  font-size:18px;
+  line-height:1.75;
+  margin:0 0 30px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.hero-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:28px;
+  padding:28px;
+  box-shadow:var(--shadow);
+  transform:rotate(1deg);
+}
+
+.hero-card-inner{
+  background:var(--surface2);
+  border-radius:20px;
+  padding:25px;
+}
+
+.hero-card-label{
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.hero-card h3{
+  color:var(--primary-dark);
+  font-size:25px;
+  margin:11px 0;
+}
+
+.hero-card p{
+  color:var(--muted);
+  line-height:1.7;
+  margin:0;
+  font-size:14px;
+}
+
+.hero-mini-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-top:24px;
+}
+
+.hero-mini{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:13px 8px;
+  text-align:center;
+}
+
+.hero-mini-icon{
+  font-size:21px;
+}
+
+.hero-mini strong{
+  display:block;
+  margin-top:5px;
+  font-size:12px;
+  color:var(--primary-dark);
+}
+
+/* ============================================================
+   AUTH
+============================================================ */
+
+#authScreen{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+
+.auth-card{
+  width:min(450px,100%);
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:30px;
+  box-shadow:var(--shadow);
+}
+
+.auth-card h2{
+  color:var(--primary-dark);
+  margin:22px 0 8px;
+}
+
+.auth-card-description{
+  color:var(--muted);
+  line-height:1.6;
+  margin:0 0 24px;
+  font-size:14px;
+}
+
+.auth-switch{
+  text-align:center;
+  margin-top:18px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.link-button{
+  border:0;
+  background:none;
+  color:var(--primary);
+  font-weight:800;
+  padding:0;
+}
+
+/* ============================================================
+   FORM
+============================================================ */
+
+.field{
+  margin-bottom:16px;
+}
+
+.field label{
+  display:block;
+  color:var(--primary-dark);
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+input,
+textarea,
+select{
+  width:100%;
+  background:#fff;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 14px;
+  outline:none;
+  transition:.18s;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(101,116,91,.1);
+}
+
+textarea{
+  resize:vertical;
+  min-height:120px;
+  line-height:1.65;
+}
+
+/* ============================================================
+   APP
+============================================================ */
+
+#app{
+  min-height:100vh;
+}
+
+.app-layout{
+  min-height:100vh;
+  display:flex;
+}
+
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:var(--sidebar);
+  background:#fff;
+  border-right:1px solid var(--border);
+  padding:21px 14px;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+}
+
+[dir="rtl"] .sidebar{
+  inset:0 0 0 auto;
+  border-right:0;
+  border-left:1px solid var(--border);
+}
+
+.sidebar .brand{
+  padding:5px 10px 30px;
+}
+
+.sidebar-nav{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.nav-item{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:12px 13px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:650;
+  text-align:start;
+}
+
+.nav-item:hover{
+  background:var(--surface2);
+  color:var(--primary-dark);
+}
+
+.nav-item.active{
+  background:var(--primary-light);
+  color:var(--primary-dark);
+  font-weight:800;
+}
+
+.nav-icon{
+  width:23px;
+  text-align:center;
+  flex:none;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+}
+
+.sidebar-bottom .btn{
+  width:100%;
+  margin-top:7px;
+}
+
+.main{
+  width:calc(100% - var(--sidebar));
+  margin-left:var(--sidebar);
+  min-height:100vh;
+}
+
+[dir="rtl"] .main{
+  margin-left:0;
+  margin-right:var(--sidebar);
+}
+
+.topbar{
+  height:72px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(247,246,242,.93);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+}
+
+.topbar-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.topbar-title{
+  color:var(--primary-dark);
+  font-weight:800;
+}
+
+.current-date{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.mobile-menu{
+  display:none;
+  width:40px;
+  height:40px;
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:11px;
+}
+
+.page{
+  max-width:1100px;
+  margin:auto;
+  padding:32px 30px 70px;
+}
+
+/* ============================================================
+   COMMON
+============================================================ */
+
+.page-heading{
+  margin-bottom:26px;
+}
+
+.page-heading h1{
+  color:var(--primary-dark);
+  font-size:31px;
+  margin:0 0 7px;
+}
+
+.page-heading p{
+  color:var(--muted);
+  line-height:1.65;
+  margin:0;
+}
+
+.card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:0 4px 18px rgba(50,60,48,.035);
+}
+
+.card-title{
+  color:var(--primary-dark);
+  font-size:18px;
+  margin:0 0 6px;
+}
+
+.card-description{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0 0 17px;
+}
+
+.empty-state{
+  text-align:center;
+  color:var(--muted);
+  padding:30px 15px;
+  line-height:1.6;
+}
+
+.empty-icon{
+  font-size:32px;
+  margin-bottom:9px;
+}
+
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.section-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.section-header h2{
+  color:var(--primary-dark);
+  margin:0;
+  font-size:19px;
+}
+
+/* ============================================================
+   HOME
+============================================================ */
+
+.welcome{
+  background:var(--primary);
+  color:#fff;
+  border-radius:24px;
+  padding:28px;
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+.welcome:after{
+  content:"🌱";
+  position:absolute;
+  right:25px;
+  bottom:-25px;
+  font-size:100px;
+  opacity:.12;
+}
+
+[dir="rtl"] .welcome:after{
+  right:auto;
+  left:25px;
+}
+
+.welcome h1{
+  margin:0 0 7px;
+  font-size:28px;
+  position:relative;
+  z-index:1;
+}
+
+.welcome p{
+  margin:0;
+  opacity:.85;
+  line-height:1.6;
+  position:relative;
+  z-index:1;
+}
+
+.home-grid{
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:18px;
+}
+
+.vision-preview{
+  min-height:210px;
+}
+
+.vision-preview-text{
+  color:var(--primary-dark);
+  font-size:20px;
+  line-height:1.65;
+  margin:22px 0 0;
+}
+
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.stat{
+  background:var(--surface2);
+  border-radius:16px;
+  padding:17px;
+}
+
+.stat strong{
+  display:block;
+  color:var(--primary-dark);
+  font-size:27px;
+  margin-bottom:4px;
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.small-step-home{
+  margin-top:14px;
+}
+
+.quick-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+
+.quick{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:14px;
+  padding:15px;
+  text-align:center;
+  color:var(--primary-dark);
+  font-weight:750;
+}
+
+.quick:hover{
+  background:var(--surface2);
+}
+
+.progress-wrap{
+  margin-top:15px;
+}
+
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:7px;
+}
+
+.progress{
+  height:8px;
+  background:var(--surface2);
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.progress-bar{
+  height:100%;
+  width:0;
+  background:var(--primary);
+  border-radius:999px;
+  transition:.3s;
+}
+
+.mini-stat-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+
+.mini-stat{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  text-align:center;
+}
+
+.mini-stat strong{
+  display:block;
+  color:var(--primary-dark);
+  font-size:21px;
+}
+
+.mini-stat span{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+
+/* ============================================================
+   VISION
+============================================================ */
+
+.vision-intro{
+  background:linear-gradient(135deg,var(--primary-light),#f3eee4);
+  border-radius:22px;
+  padding:27px;
+  margin-bottom:18px;
+}
+
+.vision-intro h2{
+  color:var(--primary-dark);
+  margin:0 0 9px;
+}
+
+.vision-intro p{
+  color:var(--muted);
+  line-height:1.65;
+  margin:0;
+}
+
+.vision-form{
+  display:grid;
+  gap:16px;
+}
+
+.vision-field{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+}
+
+.vision-field h3{
+  color:var(--primary-dark);
+  font-size:16px;
+  margin:0 0 5px;
+}
+
+.vision-field p{
+  color:var(--muted);
+  font-size:12px;
+  margin:0 0 12px;
+}
+
+.form-actions{
+  display:flex;
+  justify-content:flex-end;
+}
+
+.vision-score{
+  margin-top:18px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:19px;
+}
+
+.vision-score-head{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+}
+
+.vision-score-number{
+  color:var(--primary-dark);
+  font-size:26px;
+  font-weight:800;
+}
+
+/* ============================================================
+   GOALS
+============================================================ */
+
+.goal-list{
+  display:grid;
+  gap:10px;
+}
+
+.goal{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  background:#fff;
+}
+
+.goal.completed{
+  background:var(--surface2);
+}
+
+.goal-check{
+  flex:none;
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  border:2px solid var(--primary);
+  background:#fff;
+  color:#fff;
+  padding:0;
+  display:grid;
+  place-items:center;
+  margin-top:1px;
+}
+
+.goal.completed .goal-check{
+  background:var(--primary);
+}
+
+.goal-body{
+  flex:1;
+  min-width:0;
+}
+
+.goal-title{
+  color:var(--primary-dark);
+  font-weight:800;
+}
+
+.goal.completed .goal-title{
+  text-decoration:line-through;
+  opacity:.6;
+}
+
+.goal-description{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin-top:4px;
+}
+
+.goal-date{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:6px;
+}
+
+.goal-progress{
+  margin-top:9px;
+}
+
+.goal-progress .progress{
+  height:5px;
+}
+
+.goal-actions{
+  display:flex;
+  gap:5px;
+}
+
+.completed-heading{
+  margin-top:25px;
+  margin-bottom:12px;
+}
+
+/* ============================================================
+   ONE PERCENT
+============================================================ */
+
+.one-percent{
+  background:var(--primary);
+  color:#fff;
+  border-radius:20px;
+  padding:23px;
+  margin-top:20px;
+}
+
+.one-percent h2{
+  margin:0 0 6px;
+}
+
+.one-percent p{
+  margin:0;
+  opacity:.85;
+  line-height:1.6;
+  font-size:13px;
+}
+
+.step-box{
+  margin-top:17px;
+  padding:15px;
+  border-radius:15px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.15);
+}
+
+.step-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.step-text{
+  flex:1;
+  line-height:1.55;
+}
+
+.step-history{
+  display:grid;
+  gap:9px;
+  margin-top:15px;
+}
+
+.step-history-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:12px;
+}
+
+.step-history-icon{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  background:var(--primary-light);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+
+.step-history-body{
+  flex:1;
+}
+
+.step-history-body strong{
+  display:block;
+  color:var(--primary-dark);
+  font-size:12px;
+}
+
+.step-history-body small{
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* ============================================================
+   JOURNAL
+============================================================ */
+
+.journal-layout{
+  display:grid;
+  grid-template-columns:1fr .9fr;
+  gap:18px;
+  align-items:start;
+}
+
+.journal-editor{
+  position:sticky;
+  top:92px;
+}
+
+.mood-row{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:7px;
+}
+
+.mood{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:11px;
+  padding:9px 3px;
+  text-align:center;
+  font-size:20px;
+}
+
+.mood span{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:3px;
+}
+
+.mood.selected{
+  background:var(--primary-light);
+  border-color:var(--primary);
+}
+
+.journal-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+
+.journal-list{
+  display:grid;
+  gap:11px;
+}
+
+.journal-entry{
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  background:#fff;
+}
+
+.journal-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:9px;
+}
+
+.journal-date{
+  color:var(--muted);
+  font-size:10px;
+}
+
+.journal-mood{
+  font-size:18px;
+}
+
+.journal-text{
+  color:var(--text);
+  font-size:13px;
+  line-height:1.7;
+  white-space:pre-wrap;
+}
+
+.journal-actions-bottom{
+  display:flex;
+  justify-content:flex-end;
+  gap:7px;
+  margin-top:11px;
+}
+
+.mood-summary{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:7px;
+  margin-bottom:15px;
+}
+
+.mood-summary-item{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 4px;
+  text-align:center;
+  background:#fff;
+}
+
+.mood-summary-item strong{
+  display:block;
+  color:var(--primary-dark);
+  margin-top:3px;
+}
+
+.mood-summary-item span{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+}
+
+/* ============================================================
+   AI
+============================================================ */
+
+.ai-panel{
+  background:#f2f0e9;
+  border:1px solid #dfddd3;
+  border-radius:18px;
+  padding:19px;
+  margin-top:17px;
+}
+
+.ai-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.ai-icon{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:var(--primary);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+
+.ai-header h3{
+  margin:0;
+  color:var(--primary-dark);
+  font-size:16px;
+}
+
+.ai-header p{
+  margin:3px 0 0;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.analysis-section{
+  margin-top:17px;
+}
+
+.analysis-section h4{
+  margin:0 0 6px;
+  color:var(--primary-dark);
+  font-size:13px;
+}
+
+.analysis-section p,
+.analysis-section li{
+  color:var(--text);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.analysis-section ul{
+  margin:6px 0 0;
+  padding-left:20px;
+}
+
+[dir="rtl"] .analysis-section ul{
+  padding-left:0;
+  padding-right:20px;
+}
+
+.ai-note{
+  border-top:1px solid var(--border);
+  margin-top:17px;
+  padding-top:12px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+}
+
+.loading{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.spinner{
+  width:16px;
+  height:16px;
+  border:2px solid var(--border);
+  border-top-color:var(--primary);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+/* ============================================================
+   PROFILE / SETTINGS
+============================================================ */
+
+.avatar{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:var(--primary-light);
+  color:var(--primary-dark);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:24px;
+  margin-bottom:15px;
+}
+
+.setting{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.setting:last-child{
+  border-bottom:0;
+}
+
+.setting strong{
+  display:block;
+  color:var(--primary-dark);
+  margin-bottom:3px;
+}
+
+.setting small{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+
+.toggle{
+  width:48px;
+  height:28px;
+  border:0;
+  border-radius:999px;
+  padding:3px;
+  background:#d6d9d1;
+  flex:none;
+}
+
+.toggle:after{
+  content:"";
+  display:block;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:#fff;
+  transition:.2s;
+}
+
+.toggle.on{
+  background:var(--primary);
+}
+
+.toggle.on:after{
+  transform:translateX(20px);
+}
+
+[dir="rtl"] .toggle.on:after{
+  transform:translateX(-20px);
+}
+
+.profile-summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+
+.profile-summary-item{
+  background:var(--surface2);
+  border-radius:14px;
+  padding:14px;
+  text-align:center;
+}
+
+.profile-summary-item strong{
+  display:block;
+  color:var(--primary-dark);
+  font-size:21px;
+}
+
+.profile-summary-item span{
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  z-index:500;
+  background:rgba(25,30,25,.38);
+  backdrop-filter:blur(5px);
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+
+.modal{
+  width:min(500px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#fff;
+  border-radius:22px;
+  padding:25px;
+  box-shadow:0 25px 70px rgba(0,0,0,.15);
+}
+
+.modal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.modal-header h2{
+  margin:0;
+  color:var(--primary-dark);
+  font-size:20px;
+}
+
+.close{
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:50%;
+  background:var(--surface2);
+  color:var(--muted);
+  font-size:20px;
+}
+
+.modal-note{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  background:var(--surface2);
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+/* ============================================================
+   TOAST
+============================================================ */
+
+#toast{
+  position:fixed;
+  z-index:999;
+  bottom:22px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:var(--primary-dark);
+  color:#fff;
+  border-radius:12px;
+  padding:11px 17px;
+  font-size:12px;
+  font-weight:700;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  max-width:calc(100% - 30px);
+  text-align:center;
+}
+
+#toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+.sidebar-overlay{
+  display:none;
+}
+
+@media(max-width:900px){
+
+  .hero{
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .home-grid,
+  .journal-layout{
+    grid-template-columns:1fr;
+  }
+
+  .journal-editor{
+    position:static;
+  }
+
+}
+
+@media(max-width:760px){
+
+  .sidebar{
+    transform:translateX(-105%);
+    transition:.25s;
+    box-shadow:20px 0 50px rgba(0,0,0,.1);
+  }
+
+  [dir="rtl"] .sidebar{
+    transform:translateX(105%);
+  }
+
+  .sidebar.open{
+    transform:translateX(0);
+  }
+
+  .sidebar-overlay{
+    position:fixed;
+    inset:0;
+    z-index:90;
+    background:rgba(20,25,20,.3);
+  }
+
+  .sidebar-overlay.visible{
+    display:block;
+  }
+
+  .main,
+  [dir="rtl"] .main{
+    width:100%;
+    margin:0;
+  }
+
+  .mobile-menu{
+    display:grid;
+    place-items:center;
+  }
+
+  .topbar{
+    padding:0 16px;
+  }
+
+  .current-date{
+    display:none;
+  }
+
+  .page{
+    padding:24px 16px 50px;
+  }
+
+  .landing-nav{
+    padding:0 16px;
+  }
+
+  .hero{
+    padding:45px 16px 70px;
+  }
+
+  .hero-card{
+    transform:none;
+  }
+
+  .grid-2{
+    grid-template-columns:1fr;
+  }
+
+  .quick-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:480px){
+
+  .hero h1{
+    font-size:43px;
+  }
+
+  .hero-buttons{
+    flex-direction:column;
+  }
+
+  .hero-buttons .btn{
+    width:100%;
+  }
+
+  .hero-mini-grid{
+    grid-template-columns:1fr;
+  }
+
+  .section-header{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .step-row{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .mood-summary{
+    grid-template-columns:repeat(5,1fr);
+  }
+
+  .profile-summary{
+    grid-template-columns:1fr;
+  }
+
+  .quick-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+}
+</style>
 </head>
 
 <body>
 
-  <!-- ======================================================
-       LANDING
-  ======================================================= -->
+<!-- ============================================================
+     LANDING
+============================================================ -->
 
-  <section id="landing">
+<section id="landing">
 
-    <nav class="landing-nav">
+  <nav class="landing-nav">
 
-      <div class="brand">
+    <div class="brand">
+      <div class="brand-mark">🌱</div>
 
-        <div class="brand-mark">🌱</div>
+      <div class="brand-text">
+        <div class="brand-main" data-i18n="brand">My Vision</div>
+        <div class="brand-sub" data-i18n="brandAr">رؤيتي</div>
+      </div>
+    </div>
 
-        <div class="brand-text">
-          <div class="brand-main" data-i18n="brand">My Vision</div>
-          <div class="brand-sub" data-i18n="brandAr">رؤيتي</div>
-        </div>
+    <div class="nav-actions">
 
+      <button
+        class="btn btn-ghost"
+        id="landingLanguage"
+        type="button">
+        العربية
+      </button>
+
+      <button
+        class="btn btn-secondary"
+        id="landingLogin"
+        type="button"
+        data-i18n="login">
+        Log in
+      </button>
+
+    </div>
+
+  </nav>
+
+  <div class="hero">
+
+    <div>
+
+      <div class="eyebrow">
+        🌱
+        <span data-i18n="eyebrow">
+          Personal growth, simplified
+        </span>
       </div>
 
-      <div class="nav-actions">
+      <h1>
+        <span data-i18n="heroLine1">Your vision.</span><br>
+        <span data-i18n="heroLine2">Your next step.</span>
+      </h1>
+
+      <p
+        class="hero-description"
+        data-i18n="heroDescription">
+        Understand yourself through journaling, decide what matters to you,
+        and turn your vision into small actions you can actually take.
+      </p>
+
+      <div class="hero-buttons">
 
         <button
-          class="btn btn-ghost"
-          id="landingLanguage"
-          type="button">
-          العربية
+          class="btn btn-primary"
+          id="startButton"
+          type="button"
+          data-i18n="start">
+          Start My Vision
         </button>
 
         <button
           class="btn btn-secondary"
-          id="landingLogin"
+          id="heroLogin"
           type="button"
           data-i18n="login">
           Log in
@@ -1359,89 +1635,42 @@
 
       </div>
 
-    </nav>
+    </div>
 
+    <div class="hero-card">
 
-    <div class="hero">
+      <div class="hero-card-inner">
 
-      <div>
-
-        <div class="eyebrow">
-          🌱
-          <span data-i18n="eyebrow">
-            Personal growth, simplified
-          </span>
+        <div
+          class="hero-card-label"
+          data-i18n="previewLabel">
+          My Vision
         </div>
 
-        <h1>
-          <span data-i18n="heroLine1">Your vision.</span><br>
-          <span data-i18n="heroLine2">Your next step.</span>
-        </h1>
+        <h3 data-i18n="previewTitle">
+          The future I'm building
+        </h3>
 
-        <p
-          class="hero-description"
-          data-i18n="heroDescription">
-          Understand yourself through journaling, decide what matters to you,
-          and turn your vision into small actions you can actually take.
+        <p data-i18n="previewText">
+          A meaningful life built around what truly matters to me —
+          one small step at a time.
         </p>
 
-        <div class="hero-buttons">
+        <div class="hero-mini-grid">
 
-          <button
-            class="btn btn-primary"
-            id="startButton"
-            data-i18n="start">
-            Start My Vision
-          </button>
-
-          <button
-            class="btn btn-secondary"
-            id="heroLogin"
-            data-i18n="login">
-            Log in
-          </button>
-
-        </div>
-
-      </div>
-
-
-      <div class="hero-card">
-
-        <div class="hero-card-inner">
-
-          <div
-            class="hero-card-label"
-            data-i18n="previewLabel">
-            My Vision
+          <div class="hero-mini">
+            <div class="hero-mini-icon">🌱</div>
+            <strong data-i18n="vision">Vision</strong>
           </div>
 
-          <h3 data-i18n="previewTitle">
-            The future I'm building
-          </h3>
+          <div class="hero-mini">
+            <div class="hero-mini-icon">📖</div>
+            <strong data-i18n="journal">Journal</strong>
+          </div>
 
-          <p data-i18n="previewText">
-            A meaningful life built around what truly matters to me —
-            one small step at a time.
-          </p>
-
-          <div class="hero-mini-grid">
-
-            <div class="hero-mini">
-              <div class="hero-mini-icon">🌱</div>
-              <strong data-i18n="vision">Vision</strong>
-            </div>
-
-            <div class="hero-mini">
-              <div class="hero-mini-icon">📖</div>
-              <strong data-i18n="journal">Journal</strong>
-            </div>
-
-            <div class="hero-mini">
-              <div class="hero-mini-icon">١٪</div>
-              <strong data-i18n="smallStep">Small step</strong>
-            </div>
-
+          <div class="hero-mini">
+            <div class="hero-mini-icon">١٪</div>
+            <strong data-i18n="smallStep">Small step</strong>
           </div>
 
         </div>
@@ -1450,16 +1679,144 @@
 
     </div>
 
-  </section>
+  </div>
+
+</section>
 
 
-  <!-- ======================================================
-       AUTH
-  ======================================================= -->
+<!-- ============================================================
+     AUTH
+============================================================ -->
 
-  <section id="authScreen" class="hidden">
+<section id="authScreen" class="hidden">
 
-    <div class="auth-card">
+  <div class="auth-card">
+
+    <div class="brand">
+
+      <div class="brand-mark">🌱</div>
+
+      <div class="brand-text">
+        <div class="brand-main" data-i18n="brand">My Vision</div>
+        <div class="brand-sub" data-i18n="brandAr">رؤيتي</div>
+      </div>
+
+    </div>
+
+    <h2 id="authTitle"></h2>
+
+    <p
+      class="auth-card-description"
+      id="authDescription">
+    </p>
+
+    <form id="authForm">
+
+      <div
+        class="field"
+        id="authNameWrapper">
+
+        <label
+          for="authName"
+          data-i18n="name">
+          Name
+        </label>
+
+        <input
+          id="authName"
+          type="text"
+          autocomplete="name"
+        >
+
+      </div>
+
+      <div class="field">
+
+        <label
+          for="authEmail"
+          data-i18n="email">
+          Email
+        </label>
+
+        <input
+          id="authEmail"
+          type="email"
+          autocomplete="email"
+          required
+        >
+
+      </div>
+
+      <div class="field">
+
+        <label
+          for="authPassword"
+          data-i18n="password">
+          Password
+        </label>
+
+        <input
+          id="authPassword"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
+
+      </div>
+
+      <button
+        class="btn btn-primary btn-wide"
+        id="authSubmit"
+        type="submit">
+      </button>
+
+    </form>
+
+    <div class="auth-switch">
+
+      <span id="authSwitchText"></span>
+
+      <button
+        class="link-button"
+        id="authSwitchButton"
+        type="button">
+      </button>
+
+    </div>
+
+    <div style="text-align:center;margin-top:15px">
+
+      <button
+        class="btn btn-ghost btn-small"
+        id="backButton"
+        type="button"
+        data-i18n="back">
+        ← Back
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     APP
+============================================================ -->
+
+<section id="app" class="hidden">
+
+  <div class="app-layout">
+
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay">
+    </div>
+
+    <aside
+      class="sidebar"
+      id="sidebar">
 
       <div class="brand">
 
@@ -1472,317 +1829,164 @@
 
       </div>
 
-      <h2 id="authTitle">
-        Start your Vision
-      </h2>
-
-      <p
-        class="auth-card-description"
-        id="authDescription">
-      </p>
-
-
-      <form id="authForm">
-
-        <div
-          class="field"
-          id="authNameWrapper">
-
-          <label
-            for="authName"
-            data-i18n="name">
-            Name
-          </label>
-
-          <input
-            id="authName"
-            type="text"
-            autocomplete="name"
-            required
-          >
-
-        </div>
-
-
-        <div class="field">
-
-          <label
-            for="authEmail"
-            data-i18n="email">
-            Email
-          </label>
-
-          <input
-            id="authEmail"
-            type="email"
-            autocomplete="email"
-            required
-          >
-
-        </div>
-
-
-        <div class="field">
-
-          <label
-            for="authPassword"
-            data-i18n="password">
-            Password
-          </label>
-
-          <input
-            id="authPassword"
-            type="password"
-            autocomplete="current-password"
-            required
-          >
-
-        </div>
-
+      <nav class="sidebar-nav">
 
         <button
-          class="btn btn-primary"
-          style="width:100%"
-          id="authSubmit"
-          type="submit">
-        </button>
-
-      </form>
-
-
-      <div class="auth-switch">
-
-        <span id="authSwitchText"></span>
-
-        <button
-          class="link-button"
-          id="authSwitchButton"
+          class="nav-item active"
+          data-page="home"
           type="button">
+
+          <span class="nav-icon">⌂</span>
+          <span data-i18n="home">Home</span>
+
         </button>
-
-      </div>
-
-
-      <div style="text-align:center;margin-top:15px">
 
         <button
-          class="btn btn-ghost btn-small"
-          id="backButton"
+          class="nav-item"
+          data-page="vision"
+          type="button">
+
+          <span class="nav-icon">🌱</span>
+          <span data-i18n="vision">My Vision</span>
+
+        </button>
+
+        <button
+          class="nav-item"
+          data-page="journal"
+          type="button">
+
+          <span class="nav-icon">📖</span>
+          <span data-i18n="journal">Journal</span>
+
+        </button>
+
+        <button
+          class="nav-item"
+          data-page="profile"
+          type="button">
+
+          <span class="nav-icon">👤</span>
+          <span data-i18n="profile">Profile</span>
+
+        </button>
+
+        <button
+          class="nav-item"
+          data-page="settings"
+          type="button">
+
+          <span class="nav-icon">⚙️</span>
+          <span data-i18n="settings">Settings</span>
+
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <button
+          class="btn btn-secondary"
+          id="appLanguage"
+          type="button">
+          العربية
+        </button>
+
+        <button
+          class="btn btn-ghost"
+          id="logoutButton"
           type="button"
-          data-i18n="back">
-          ← Back
+          data-i18n="logout">
+          Log out
         </button>
 
       </div>
 
-    </div>
+    </aside>
 
-  </section>
+    <main class="main">
 
+      <header class="topbar">
 
-  <!-- ======================================================
-       APP
-  ======================================================= -->
-
-  <section id="app" class="hidden">
-
-    <div class="app-layout">
-
-
-      <div
-        class="sidebar-overlay"
-        id="sidebarOverlay">
-      </div>
-
-
-      <aside
-        class="sidebar"
-        id="sidebar">
-
-        <div class="brand">
-
-          <div class="brand-mark">🌱</div>
-
-          <div class="brand-text">
-            <div class="brand-main" data-i18n="brand">My Vision</div>
-            <div class="brand-sub" data-i18n="brandAr">رؤيتي</div>
-          </div>
-
-        </div>
-
-
-        <nav class="sidebar-nav">
+        <div class="topbar-left">
 
           <button
-            class="nav-item active"
-            data-page="home">
-
-            <span class="nav-icon">⌂</span>
-
-            <span data-i18n="home">
-              Home
-            </span>
-
+            class="mobile-menu"
+            id="mobileMenu"
+            type="button">
+            ☰
           </button>
-
-
-          <button
-            class="nav-item"
-            data-page="vision">
-
-            <span class="nav-icon">🌱</span>
-
-            <span data-i18n="vision">
-              My Vision
-            </span>
-
-          </button>
-
-
-          <button
-            class="nav-item"
-            data-page="journal">
-
-            <span class="nav-icon">📖</span>
-
-            <span data-i18n="journal">
-              Journal
-            </span>
-
-          </button>
-
-
-          <button
-            class="nav-item"
-            data-page="profile">
-
-            <span class="nav-icon">👤</span>
-
-            <span data-i18n="profile">
-              Profile
-            </span>
-
-          </button>
-
-
-          <button
-            class="nav-item"
-            data-page="settings">
-
-            <span class="nav-icon">⚙️</span>
-
-            <span data-i18n="settings">
-              Settings
-            </span>
-
-          </button>
-
-        </nav>
-
-
-        <div class="sidebar-bottom">
-
-          <button
-            class="btn btn-secondary"
-            id="appLanguage">
-            العربية
-          </button>
-
-          <button
-            class="btn btn-ghost"
-            id="logoutButton"
-            data-i18n="logout">
-            Log out
-          </button>
-
-        </div>
-
-      </aside>
-
-
-      <main class="main">
-
-        <header class="topbar">
-
-          <div class="topbar-left">
-
-            <button
-              class="mobile-menu"
-              id="mobileMenu"
-              type="button">
-              ☰
-            </button>
-
-            <div
-              class="topbar-title"
-              id="topbarTitle">
-              Home
-            </div>
-
-          </div>
 
           <div
-            class="current-date"
-            id="currentDate">
+            class="topbar-title"
+            id="topbarTitle">
+            Home
           </div>
 
-        </header>
-
-
-        <div
-          class="page"
-          id="pageContent">
         </div>
 
-      </main>
+        <div
+          class="current-date"
+          id="currentDate">
+        </div>
 
-    </div>
+      </header>
 
-  </section>
-
-
-  <!-- ======================================================
-       MODAL
-  ======================================================= -->
-
-  <div
-    class="modal-overlay hidden"
-    id="modalOverlay">
-
-    <div class="modal">
-
-      <div class="modal-header">
-
-        <h2 id="modalTitle"></h2>
-
-        <button
-          class="close"
-          id="modalClose"
-          type="button">
-          ×
-        </button>
-
+      <div
+        class="page"
+        id="pageContent">
       </div>
 
-      <div id="modalContent"></div>
-
-    </div>
+    </main>
 
   </div>
 
+</section>
 
-  <div id="toast"></div>
+
+<!-- ============================================================
+     MODAL
+============================================================ -->
+
+<div
+  class="modal-overlay hidden"
+  id="modalOverlay">
+
+  <div class="modal">
+
+    <div class="modal-header">
+
+      <h2 id="modalTitle"></h2>
+
+      <button
+        class="close"
+        id="modalClose"
+        type="button">
+        ×
+      </button>
+
+    </div>
+
+    <div id="modalContent"></div>
+
+  </div>
+
+</div>
+
+<div id="toast"></div>
 
 
 <script>
 
 /* ============================================================
-   DATA
+   STORAGE
 ============================================================ */
 
-const STORAGE_KEY = "MY_VISION_APP_V1";
+const STORAGE_KEY = "MY_VISION_APP_V2";
+
 
 const defaultData = {
+
   language:"en",
 
   loggedIn:false,
@@ -1810,10 +2014,13 @@ const defaultData = {
     completed:false
   },
 
+  onePercentHistory:[],
+
   settings:{
     notifications:true,
     reminders:true
   }
+
 };
 
 
@@ -1834,498 +2041,664 @@ let currentAnalysis = null;
 
 const I18N = {
 
-  en:{
-
-    brand:"My Vision",
-    brandAr:"رؤيتي",
+en:{
 
-    eyebrow:"Personal growth, simplified",
+brand:"My Vision",
+brandAr:"رؤيتي",
 
-    heroLine1:"Your vision.",
-    heroLine2:"Your next step.",
-
-    heroDescription:
-      "Understand yourself through journaling, decide what matters to you, and turn your vision into small actions you can actually take.",
+eyebrow:"Personal growth, simplified",
 
-    start:"Start My Vision",
-    login:"Log in",
-    logout:"Log out",
-    back:"← Back",
+heroLine1:"Your vision.",
+heroLine2:"Your next step.",
 
-    previewLabel:"My Vision",
-    previewTitle:"The future I'm building",
-    previewText:
-      "A meaningful life built around what truly matters to me — one small step at a time.",
+heroDescription:
+"Understand yourself through journaling, decide what matters to you, and turn your vision into small actions you can actually take.",
 
-    vision:"Vision",
-    journal:"Journal",
-    smallStep:"Small step",
+start:"Start My Vision",
+login:"Log in",
+logout:"Log out",
+back:"← Back",
 
-    home:"Home",
-    profile:"Profile",
-    settings:"Settings",
+previewLabel:"My Vision",
+previewTitle:"The future I'm building",
+previewText:
+"A meaningful life built around what truly matters to me — one small step at a time.",
 
-    welcome:"Welcome",
-    welcomeDescription:
-      "Understand yourself. Know what you're building. Take the next small step.",
+vision:"Vision",
+journal:"Journal",
+smallStep:"Small step",
 
-    yourVision:"Your Vision",
-    visionPreviewDescription:
-      "The life you're choosing to build.",
+home:"Home",
+profile:"Profile",
+settings:"Settings",
 
-    edit:"Edit",
-    createVision:"Create your Vision",
+welcome:"Welcome",
+welcomeDescription:
+"Understand yourself. Know what you're building. Take the next small step.",
 
-    activeGoals:"Active goals",
-    journalEntries:"Journal entries",
+yourVision:"Your Vision",
+visionPreviewDescription:
+"The life you're choosing to build.",
 
-    noVision:
-      "Your vision has not been written yet.",
+edit:"Edit",
+createVision:"Create your Vision",
 
-    startVision:
-      "Start by writing a few words about the future you want.",
+activeGoals:"Active goals",
+completedGoals:"Completed goals",
+journalEntries:"Journal entries",
 
-    goals:"Goals",
-    addGoal:"Add goal",
-    noGoals:"No goals yet.",
+noVision:
+"Your vision has not been written yet.",
 
-    onePercent:"Your 1% today",
-    onePercentDescription:
-      "You don't need to change everything today. What is one small action that moves you forward?",
+startVision:
+"Start by writing a few words about the future you want.",
 
-    chooseStep:"Choose your small step",
-    saveStep:"Save step",
-    complete:"Complete",
-    completed:"Completed",
+goals:"Goals",
+addGoal:"Add goal",
+noGoals:"No goals yet.",
+noCompletedGoals:"No completed goals yet.",
 
-    visionPageTitle:"My Vision",
-    visionPageDescription:
-      "Describe the life you want to build. Your vision can change as you grow.",
+onePercent:"Your 1% today",
 
-    myVision:"My Vision",
-    myVisionHint:
-      "If your life went in the direction you truly wanted, what would it look like?",
-    myVisionPlaceholder:
-      "I want my life to...",
+onePercentDescription:
+"You don't need to change everything today. What is one small action that moves you forward?",
 
-    why:"Why this matters",
-    whyHint:
-      "Why is this vision important to you?",
-    whyPlaceholder:
-      "This matters to me because...",
+chooseStep:"Choose your small step",
+saveStep:"Save step",
+complete:"Complete",
+completed:"Completed",
 
-    future:"The future I'm building",
-    futureHint:
-      "Describe the person, life, work, relationships or experiences you want to create.",
-    futurePlaceholder:
-      "In the future I see myself...",
+today:"Today",
+streak:"1% streak",
+bestStreak:"Best streak",
+stepsCompleted:"Steps completed",
 
-    values:"My values",
-    valuesHint:
-      "What principles matter most to you?",
-    valuesPlaceholder:
-      "Honesty, independence, family...",
+visionPageTitle:"My Vision",
 
-    saveVision:"Save Vision",
+visionPageDescription:
+"Describe the life you want to build. Your vision can change as you grow.",
 
-    journalTitle:"My Journal",
-    journalDescription:
-      "Write honestly. Your journal is a space to understand yourself, not to perform.",
+myVision:"My Vision",
 
-    whatsOnMind:"What's on your mind?",
-    journalPlaceholder:
-      "Write freely. There is no perfect way to write here...",
+myVisionHint:
+"If your life went in the direction you truly wanted, what would it look like?",
 
-    mood:"How are you feeling?",
+myVisionPlaceholder:
+"I want my life to...",
 
-    calm:"Calm",
-    low:"Low",
-    okay:"Okay",
-    good:"Good",
-    great:"Great",
+why:"Why this matters",
 
-    saveJournal:"Save journal",
-    analyze:"Analyze with AI",
+whyHint:
+"Why is this vision important to you?",
 
-    previousEntries:"Previous entries",
-    noJournal:
-      "Your journal entries will appear here.",
+whyPlaceholder:
+"This matters to me because...",
 
-    aiAnalysis:"AI Journal Analysis",
-    aiDescription:
-      "AI looks for themes and patterns in what you wrote. It does not diagnose you.",
+future:"The future I'm building",
 
-    noticed:"What I noticed",
-    question:"A question to consider",
-    connection:"Connection to your Vision",
-    nextStep:"Your 1% step",
+futureHint:
+"Describe the person, life, work, relationships or experiences you want to create.",
 
-    makeStep:
-      "Make this my 1% step",
+futurePlaceholder:
+"In the future I see myself...",
 
-    aiNote:
-      "This analysis is based only on what you wrote. My Vision does not diagnose mental health conditions or replace professional support.",
+values:"My values",
 
-    analyzing:"Reading your journal...",
+valuesHint:
+"What principles matter most to you?",
 
-    analysisUnavailable:
-      "AI analysis could not be completed right now.",
+valuesPlaceholder:
+"Honesty, independence, family...",
 
-    endpointHint:
-      "Make sure /api/analyze-journal is configured on your Vercel project.",
+saveVision:"Save Vision",
 
-    journalRequired:
-      "Write something before saving your journal.",
+visionProgress:"Vision clarity",
 
-    visionSaved:
-      "Your Vision has been saved.",
+completeVision:
+"Complete the four sections to make your vision clearer.",
 
-    goalSaved:
-      "Goal added.",
+journalTitle:"My Journal",
 
-    journalSaved:
-      "Journal saved.",
+journalDescription:
+"Write honestly. Your journal is a space to understand yourself, not to perform.",
 
-    profileSaved:
-      "Profile saved.",
+whatsOnMind:"What's on your mind?",
 
-    stepSaved:
-      "Your 1% step is saved.",
+journalPlaceholder:
+"Write freely. There is no perfect way to write here...",
 
-    stepCompleted:
-      "Small step completed.",
+mood:"How are you feeling?",
 
-    deleted:
-      "Deleted.",
+calm:"Calm",
+low:"Low",
+okay:"Okay",
+good:"Good",
+great:"Great",
 
-    goalTitle:"Goal",
-    goalDescription:"Description",
-    targetDate:"Target date",
+saveJournal:"Save journal",
+analyze:"Analyze with AI",
 
-    goalPlaceholder:
-      "e.g. Build a new skill",
+previousEntries:"Previous entries",
 
-    goalDescriptionPlaceholder:
-      "What do you want to achieve?",
+noJournal:
+"Your journal entries will appear here.",
 
-    save:"Save",
-    cancel:"Cancel",
-    delete:"Delete",
+journalMoodSummary:"Mood overview",
 
-    profileTitle:"Profile",
-    profileDescription:
-      "Your basic information for your private My Vision space.",
+aiAnalysis:"AI Journal Analysis",
 
-    name:"Name",
-    email:"Email",
-    password:"Password",
+aiDescription:
+"AI looks for themes and patterns in what you wrote. It does not diagnose you.",
 
-    saveProfile:"Save profile",
+noticed:"What I noticed",
+question:"A question to consider",
+connection:"Connection to your Vision",
+nextStep:"Your 1% step",
 
-    settingsTitle:"Settings",
-    settingsDescription:
-      "Control your My Vision experience.",
+makeStep:
+"Make this my 1% step",
 
-    language:"Language",
+aiNote:
+"This analysis is based only on what you wrote. My Vision does not diagnose mental health conditions or replace professional support.",
 
-    notifications:"Notifications",
-    notificationsDescription:
-      "Allow My Vision to use notification reminders.",
+analyzing:"Reading your journal...",
 
-    reminders:"Small-step reminders",
-    remindersDescription:
-      "Allow reminders about your 1% action.",
+analysisUnavailable:
+"AI analysis could not be completed right now.",
 
-    accountCreated:
-      "Your My Vision space is ready.",
+endpointHint:
+"Make sure /api/analyze-journal is configured on your Vercel project.",
 
-    loginSuccess:
-      "Welcome back.",
+journalRequired:
+"Write something before saving your journal.",
 
-    createAccount:"Create account",
-    welcomeBack:"Welcome back",
+visionSaved:
+"Your Vision has been saved.",
 
-    signupDescription:
-      "Create your private space for your Vision and Journal.",
+goalSaved:
+"Goal added.",
 
-    loginDescription:
-      "Continue building your Vision one small step at a time.",
+journalSaved:
+"Journal saved.",
 
-    alreadyAccount:
-      "Already have an account?",
+profileSaved:
+"Profile saved.",
 
-    noAccount:
-      "Don't have an account?",
+stepSaved:
+"Your 1% step is saved.",
 
-    useLogin:"Log in",
-    useSignup:"Create account",
+stepCompleted:
+"Small step completed.",
 
-    invalidEmail:
-      "Please enter a valid email.",
+deleted:
+"Deleted.",
 
-    passwordRequired:
-      "Please enter a password.",
+goalTitle:"Goal",
+goalDescription:"Description",
+targetDate:"Target date",
 
-    nameRequired:
-      "Please enter your name.",
+goalPlaceholder:
+"e.g. Build a new skill",
 
-    english:"English",
-    arabic:"العربية",
+goalDescriptionPlaceholder:
+"What do you want to achieve?",
 
-    close:"Close",
+save:"Save",
+cancel:"Cancel",
+delete:"Delete",
 
-    removeEntry:"Delete journal entry",
+profileTitle:"Profile",
 
-    deleteGoal:"Delete goal"
+profileDescription:
+"Your basic information for your private My Vision space.",
 
-  },
+name:"Name",
+email:"Email",
+password:"Password",
 
+saveProfile:"Save profile",
 
-  ar:{
+settingsTitle:"Settings",
 
-    brand:"رؤيتي",
-    brandAr:"My Vision",
+settingsDescription:
+"Control your My Vision experience.",
 
-    eyebrow:"نمو شخصي بطريقة أبسط",
+language:"Language",
 
-    heroLine1:"رؤيتك.",
-    heroLine2:"خطوتك التالية.",
+notifications:"Notifications",
 
-    heroDescription:
-      "افهم نفسك من خلال الكتابة، وحدد ما يهمك، وحوّل رؤيتك إلى خطوات صغيرة يمكنك القيام بها فعلاً.",
+notificationsDescription:
+"Allow My Vision to use notification reminders.",
 
-    start:"ابدأ رؤيتي",
-    login:"تسجيل الدخول",
-    logout:"تسجيل الخروج",
-    back:"← رجوع",
+reminders:"Small-step reminders",
 
-    previewLabel:"رؤيتي",
-    previewTitle:"المستقبل الذي أبنيه",
-    previewText:
-      "حياة ذات معنى مبنية حول ما يهمني حقاً — خطوة صغيرة في كل مرة.",
+remindersDescription:
+"Allow reminders about your 1% action.",
 
-    vision:"رؤيتي",
-    journal:"مذكراتي",
-    smallStep:"خطوة صغيرة",
+accountCreated:
+"Your My Vision space is ready.",
 
-    home:"الرئيسية",
-    profile:"الملف الشخصي",
-    settings:"الإعدادات",
+loginSuccess:
+"Welcome back.",
 
-    welcome:"مرحباً",
-    welcomeDescription:
-      "افهم نفسك. اعرف ما الذي تبنيه. خذ الخطوة الصغيرة التالية.",
+createAccount:"Create account",
+welcomeBack:"Welcome back",
 
-    yourVision:"رؤيتي",
-    visionPreviewDescription:
-      "الحياة التي تختار بناءها.",
+signupDescription:
+"Create your private space for your Vision and Journal.",
 
-    edit:"تعديل",
-    createVision:"اكتب رؤيتك",
+loginDescription:
+"Continue building your Vision one small step at a time.",
 
-    activeGoals:"الأهداف النشطة",
-    journalEntries:"المذكرات",
+alreadyAccount:
+"Already have an account?",
 
-    noVision:
-      "لم تتم كتابة رؤيتك بعد.",
+noAccount:
+"Don't have an account?",
 
-    startVision:
-      "ابدأ بكتابة بعض الكلمات عن المستقبل الذي تريد بناءه.",
+useLogin:"Log in",
+useSignup:"Create account",
 
-    goals:"الأهداف",
-    addGoal:"إضافة هدف",
-    noGoals:"لا توجد أهداف بعد.",
+invalidEmail:
+"Please enter a valid email.",
 
-    onePercent:"خطوتك الصغيرة اليوم",
-    onePercentDescription:
-      "لا تحتاج إلى تغيير كل شيء اليوم. ما الخطوة الصغيرة التي تقربك إلى الأمام؟",
+passwordRequired:
+"Please enter a password.",
 
-    chooseStep:"اختر خطوتك الصغيرة",
-    saveStep:"حفظ الخطوة",
-    complete:"إنجاز",
-    completed:"تم الإنجاز",
+nameRequired:
+"Please enter your name.",
 
-    visionPageTitle:"رؤيتي",
-    visionPageDescription:
-      "صف الحياة التي تريد بناءها. يمكن أن تتغير رؤيتك مع نموك.",
+english:"English",
+arabic:"العربية",
 
-    myVision:"رؤيتي",
-    myVisionHint:
-      "إذا اتجهت حياتك في الاتجاه الذي تريده حقاً، كيف ستبدو؟",
-    myVisionPlaceholder:
-      "أريد أن تكون حياتي...",
+close:"Close",
 
-    why:"لماذا هذا مهم؟",
-    whyHint:
-      "لماذا هذه الرؤية مهمة بالنسبة لك؟",
-    whyPlaceholder:
-      "هذا مهم بالنسبة لي لأن...",
+removeEntry:"Delete journal entry",
 
-    future:"المستقبل الذي أبنيه",
-    futureHint:
-      "صف الشخص والحياة والعمل والعلاقات والتجارب التي تريد بناءها.",
-    futurePlaceholder:
-      "في المستقبل أرى نفسي...",
+deleteGoal:"Delete goal",
 
-    values:"قيمي",
-    valuesHint:
-      "ما المبادئ التي تهمك أكثر؟",
-    valuesPlaceholder:
-      "الصدق، الاستقلال، العائلة...",
+data:"Your data",
 
-    saveVision:"حفظ الرؤية",
+exportData:"Export my data",
 
-    journalTitle:"مذكراتي",
-    journalDescription:
-      "اكتب بصدق. مذكراتك مساحة لفهم نفسك، وليست مكاناً للتظاهر.",
+importData:"Import my data",
 
-    whatsOnMind:"ما الذي يدور في ذهنك؟",
-    journalPlaceholder:
-      "اكتب بحرية. لا توجد طريقة مثالية للكتابة هنا...",
+downloaded:"Your data has been exported.",
 
-    mood:"كيف تشعر اليوم؟",
+imported:"Your data has been imported.",
 
-    calm:"هادئ",
-    low:"منخفض",
-    okay:"جيد",
-    good:"جيد جداً",
-    great:"رائع",
+invalidFile:"This file is not valid My Vision data.",
 
-    saveJournal:"حفظ المذكرات",
-    analyze:"تحليل بالذكاء الاصطناعي",
+resetData:"Reset all data",
 
-    previousEntries:"المذكرات السابقة",
-    noJournal:
-      "ستظهر مذكراتك هنا.",
+resetWarning:
+"This will permanently remove your local Vision, goals, journal entries and profile data.",
 
-    aiAnalysis:"تحليل المذكرات بالذكاء الاصطناعي",
-    aiDescription:
-      "يبحث الذكاء الاصطناعي عن المواضيع والأنماط في ما كتبته. لا يقوم بالتشخيص.",
+resetConfirm:"Reset",
 
-    noticed:"ما لاحظته",
-    question:"سؤال للتفكير",
-    connection:"علاقة ذلك برؤيتي",
-    nextStep:"خطوتك الصغيرة",
+resetDone:"Your local data has been reset.",
 
-    makeStep:
-      "اجعلها خطوتي الصغيرة",
+progress:"Progress",
 
-    aiNote:
-      "هذا التحليل مبني فقط على ما كتبته. رؤيتي لا يشخّص الحالات النفسية ولا يستبدل الدعم المتخصص.",
+active:"Active",
 
-    analyzing:"جاري قراءة مذكراتك...",
+reflect:"Reflect",
 
-    analysisUnavailable:
-      "تعذر إكمال تحليل الذكاء الاصطناعي حالياً.",
+startJournal:
+"Write your first journal entry",
 
-    endpointHint:
-      "تأكد من إعداد /api/analyze-journal في مشروع Vercel.",
+createGoal:
+"Create your first goal",
 
-    journalRequired:
-      "اكتب شيئاً قبل حفظ المذكرات.",
+chooseAction:
+"Choose today's action",
 
-    visionSaved:
-      "تم حفظ رؤيتك.",
+recentSteps:"Recent 1% steps",
 
-    goalSaved:
-      "تمت إضافة الهدف.",
+noSteps:
+"Your completed small steps will appear here.",
 
-    journalSaved:
-      "تم حفظ المذكرات.",
+goalProgress:"Goal progress",
 
-    profileSaved:
-      "تم حفظ الملف.",
+goalComplete:"Goal completed",
 
-    stepSaved:
-      "تم حفظ خطوتك الصغيرة.",
+days:"days",
 
-    stepCompleted:
-      "تم إنجاز الخطوة الصغيرة.",
+localOnly:
+"Your data is stored locally in this browser. This demo does not provide secure account authentication.",
 
-    deleted:
-      "تم الحذف.",
+privacyNote:
+"Your journal stays in this browser unless you connect a backend or AI analysis endpoint.",
 
-    goalTitle:"الهدف",
-    goalDescription:"الوصف",
-    targetDate:"التاريخ المستهدف",
+},
 
-    goalPlaceholder:
-      "مثلاً: تطوير مهارة جديدة",
+ar:{
 
-    goalDescriptionPlaceholder:
-      "ما الذي تريد تحقيقه؟",
+brand:"رؤيتي",
+brandAr:"My Vision",
 
-    save:"حفظ",
-    cancel:"إلغاء",
-    delete:"حذف",
+eyebrow:"نمو شخصي بطريقة أبسط",
 
-    profileTitle:"الملف الشخصي",
-    profileDescription:
-      "معلوماتك الأساسية في مساحة رؤيتي الخاصة بك.",
+heroLine1:"رؤيتك.",
+heroLine2:"خطوتك التالية.",
 
-    name:"الاسم",
-    email:"البريد الإلكتروني",
-    password:"كلمة المرور",
+heroDescription:
+"افهم نفسك من خلال الكتابة، وحدد ما يهمك، وحوّل رؤيتك إلى خطوات صغيرة يمكنك القيام بها فعلاً.",
 
-    saveProfile:"حفظ الملف",
+start:"ابدأ رؤيتي",
+login:"تسجيل الدخول",
+logout:"تسجيل الخروج",
+back:"← رجوع",
 
-    settingsTitle:"الإعدادات",
-    settingsDescription:
-      "تحكم في تجربة رؤيتي.",
+previewLabel:"رؤيتي",
+previewTitle:"المستقبل الذي أبنيه",
+previewText:
+"حياة ذات معنى مبنية حول ما يهمني حقاً — خطوة صغيرة في كل مرة.",
 
-    language:"اللغة",
+vision:"رؤيتي",
+journal:"مذكراتي",
+smallStep:"خطوة صغيرة",
 
-    notifications:"الإشعارات",
-    notificationsDescription:
-      "السماح لرؤيتي باستخدام تذكيرات الإشعارات.",
+home:"الرئيسية",
+profile:"الملف الشخصي",
+settings:"الإعدادات",
 
-    reminders:"تذكيرات الخطوات الصغيرة",
-    remindersDescription:
-      "السماح بالتذكيرات حول خطوتك الصغيرة.",
+welcome:"مرحباً",
+welcomeDescription:
+"افهم نفسك. اعرف ما الذي تبنيه. خذ الخطوة الصغيرة التالية.",
 
-    accountCreated:
-      "مساحة رؤيتي الخاصة بك جاهزة.",
+yourVision:"رؤيتي",
+visionPreviewDescription:
+"الحياة التي تختار بناءها.",
 
-    loginSuccess:
-      "مرحباً بعودتك.",
+edit:"تعديل",
+createVision:"اكتب رؤيتك",
 
-    createAccount:"إنشاء حساب",
-    welcomeBack:"مرحباً بعودتك",
+activeGoals:"الأهداف النشطة",
+completedGoals:"الأهداف المكتملة",
+journalEntries:"المذكرات",
 
-    signupDescription:
-      "أنشئ مساحتك الخاصة لرؤيتك ومذكراتك.",
+noVision:
+"لم تتم كتابة رؤيتك بعد.",
 
-    loginDescription:
-      "واصل بناء رؤيتك خطوة صغيرة في كل مرة.",
+startVision:
+"ابدأ بكتابة بعض الكلمات عن المستقبل الذي تريد بناءه.",
 
-    alreadyAccount:
-      "لديك حساب بالفعل؟",
+goals:"الأهداف",
+addGoal:"إضافة هدف",
+noGoals:"لا توجد أهداف بعد.",
+noCompletedGoals:"لا توجد أهداف مكتملة بعد.",
 
-    noAccount:
-      "ليس لديك حساب؟",
+onePercent:"خطوتك الصغيرة اليوم",
 
-    useLogin:"تسجيل الدخول",
-    useSignup:"إنشاء حساب",
+onePercentDescription:
+"لا تحتاج إلى تغيير كل شيء اليوم. ما الخطوة الصغيرة التي تقربك إلى الأمام؟",
 
-    invalidEmail:
-      "يرجى إدخال بريد إلكتروني صحيح.",
+chooseStep:"اختر خطوتك الصغيرة",
+saveStep:"حفظ الخطوة",
+complete:"إنجاز",
+completed:"تم الإنجاز",
 
-    passwordRequired:
-      "يرجى إدخال كلمة المرور.",
+today:"اليوم",
+streak:"سلسلة ١٪",
+bestStreak:"أفضل سلسلة",
+stepsCompleted:"الخطوات المكتملة",
 
-    nameRequired:
-      "يرجى إدخال اسمك.",
+visionPageTitle:"رؤيتي",
 
-    english:"English",
-    arabic:"العربية",
+visionPageDescription:
+"صف الحياة التي تريد بناءها. يمكن أن تتغير رؤيتك مع نموك.",
 
-    close:"إغلاق",
+myVision:"رؤيتي",
 
-    removeEntry:"حذف المذكرات",
+myVisionHint:
+"إذا اتجهت حياتك في الاتجاه الذي تريده حقاً، كيف ستبدو؟",
 
-    deleteGoal:"حذف الهدف"
+myVisionPlaceholder:
+"أريد أن تكون حياتي...",
 
-  }
+why:"لماذا هذا مهم؟",
+
+whyHint:
+"لماذا هذه الرؤية مهمة بالنسبة لك؟",
+
+whyPlaceholder:
+"هذا مهم بالنسبة لي لأن...",
+
+future:"المستقبل الذي أبنيه",
+
+futureHint:
+"صف الشخص والحياة والعمل والعلاقات والتجارب التي تريد بناءها.",
+
+futurePlaceholder:
+"في المستقبل أرى نفسي...",
+
+values:"قيمي",
+
+valuesHint:
+"ما المبادئ التي تهمك أكثر؟",
+
+valuesPlaceholder:
+"الصدق، الاستقلال، العائلة...",
+
+saveVision:"حفظ الرؤية",
+
+visionProgress:"وضوح الرؤية",
+
+completeVision:
+"أكمل الأقسام الأربعة لتصبح رؤيتك أكثر وضوحاً.",
+
+journalTitle:"مذكراتي",
+
+journalDescription:
+"اكتب بصدق. مذكراتك مساحة لفهم نفسك، وليست مكاناً للتظاهر.",
+
+whatsOnMind:"ما الذي يدور في ذهنك؟",
+
+journalPlaceholder:
+"اكتب بحرية. لا توجد طريقة مثالية للكتابة هنا...",
+
+mood:"كيف تشعر اليوم؟",
+
+calm:"هادئ",
+low:"منخفض",
+okay:"جيد",
+good:"جيد جداً",
+great:"رائع",
+
+saveJournal:"حفظ المذكرات",
+analyze:"تحليل بالذكاء الاصطناعي",
+
+previousEntries:"المذكرات السابقة",
+
+noJournal:
+"ستظهر مذكراتك هنا.",
+
+journalMoodSummary:"نظرة على المزاج",
+
+aiAnalysis:"تحليل المذكرات بالذكاء الاصطناعي",
+
+aiDescription:
+"يبحث الذكاء الاصطناعي عن المواضيع والأنماط في ما كتبته. لا يقوم بالتشخيص.",
+
+noticed:"ما لاحظته",
+question:"سؤال للتفكير",
+connection:"علاقة ذلك برؤيتي",
+nextStep:"خطوتك الصغيرة",
+
+makeStep:
+"اجعلها خطوتي الصغيرة",
+
+aiNote:
+"هذا التحليل مبني فقط على ما كتبته. رؤيتي لا يشخّص الحالات النفسية ولا يستبدل الدعم المتخصص.",
+
+analyzing:"جاري قراءة مذكراتك...",
+
+analysisUnavailable:
+"تعذر إكمال تحليل الذكاء الاصطناعي حالياً.",
+
+endpointHint:
+"تأكد من إعداد /api/analyze-journal في مشروع Vercel.",
+
+journalRequired:
+"اكتب شيئاً قبل حفظ المذكرات.",
+
+visionSaved:
+"تم حفظ رؤيتك.",
+
+goalSaved:
+"تمت إضافة الهدف.",
+
+journalSaved:
+"تم حفظ المذكرات.",
+
+profileSaved:
+"تم حفظ الملف.",
+
+stepSaved:
+"تم حفظ خطوتك الصغيرة.",
+
+stepCompleted:
+"تم إنجاز الخطوة الصغيرة.",
+
+deleted:
+"تم الحذف.",
+
+goalTitle:"الهدف",
+goalDescription:"الوصف",
+targetDate:"التاريخ المستهدف",
+
+goalPlaceholder:
+"مثلاً: تطوير مهارة جديدة",
+
+goalDescriptionPlaceholder:
+"ما الذي تريد تحقيقه؟",
+
+save:"حفظ",
+cancel:"إلغاء",
+delete:"حذف",
+
+profileTitle:"الملف الشخصي",
+
+profileDescription:
+"معلوماتك الأساسية في مساحة رؤيتي الخاصة بك.",
+
+name:"الاسم",
+email:"البريد الإلكتروني",
+password:"كلمة المرور",
+
+saveProfile:"حفظ الملف",
+
+settingsTitle:"الإعدادات",
+
+settingsDescription:
+"تحكم في تجربة رؤيتي.",
+
+language:"اللغة",
+
+notifications:"الإشعارات",
+
+notificationsDescription:
+"السماح لرؤيتي باستخدام تذكيرات الإشعارات.",
+
+reminders:"تذكيرات الخطوات الصغيرة",
+
+remindersDescription:
+"السماح بالتذكيرات حول خطوتك الصغيرة.",
+
+accountCreated:
+"مساحة رؤيتي الخاصة بك جاهزة.",
+
+loginSuccess:
+"مرحباً بعودتك.",
+
+createAccount:"إنشاء حساب",
+welcomeBack:"مرحباً بعودتك",
+
+signupDescription:
+"أنشئ مساحتك الخاصة لرؤيتك ومذكراتك.",
+
+loginDescription:
+"واصل بناء رؤيتك خطوة صغيرة في كل مرة.",
+
+alreadyAccount:
+"لديك حساب بالفعل؟",
+
+noAccount:
+"ليس لديك حساب؟",
+
+useLogin:"تسجيل الدخول",
+useSignup:"إنشاء حساب",
+
+invalidEmail:
+"يرجى إدخال بريد إلكتروني صحيح.",
+
+passwordRequired:
+"يرجى إدخال كلمة المرور.",
+
+nameRequired:
+"يرجى إدخال اسمك.",
+
+english:"English",
+arabic:"العربية",
+
+close:"إغلاق",
+
+removeEntry:"حذف المذكرات",
+
+deleteGoal:"حذف الهدف",
+
+data:"بياناتك",
+
+exportData:"تصدير بياناتي",
+
+importData:"استيراد بياناتي",
+
+downloaded:"تم تصدير بياناتك.",
+
+imported:"تم استيراد بياناتك.",
+
+invalidFile:"هذا الملف ليس من بيانات رؤيتي الصحيحة.",
+
+resetData:"حذف جميع البيانات",
+
+resetWarning:
+"سيؤدي هذا إلى حذف رؤيتك وأهدافك ومذكراتك وبيانات ملفك الشخصي من المتصفح بشكل دائم.",
+
+resetConfirm:"حذف",
+
+resetDone:"تم حذف بياناتك المحلية.",
+
+progress:"التقدم",
+
+active:"نشط",
+
+reflect:"تأمل",
+
+startJournal:"اكتب أول مذكراتك",
+
+createGoal:"أنشئ هدفك الأول",
+
+chooseAction:"اختر خطوة اليوم",
+
+recentSteps:"خطوات ١٪ الأخيرة",
+
+noSteps:
+"ستظهر خطواتك الصغيرة المكتملة هنا.",
+
+goalProgress:"تقدم الهدف",
+
+goalComplete:"تم إنجاز الهدف",
+
+days:"أيام",
+
+localOnly:
+"يتم تخزين بياناتك محلياً في هذا المتصفح. هذا الإصدار التجريبي لا يوفر مصادقة حسابات آمنة.",
+
+privacyNote:
+"تبقى مذكراتك في هذا المتصفح ما لم تربط نظاماً خلفياً أو نقطة تحليل للذكاء الاصطناعي."
+
+}
 
 };
 
@@ -2362,49 +2735,30 @@ function loadData(){
       localStorage.getItem(STORAGE_KEY);
 
     if(!saved){
+
+      /* Migrate the user's previous V1 data if available */
+      const old =
+        localStorage.getItem(
+          "MY_VISION_APP_V1"
+        );
+
+      if(old){
+
+        const oldData =
+          JSON.parse(old);
+
+        return migrateOldData(oldData);
+
+      }
+
       return cloneDefault();
+
     }
 
     const parsed =
       JSON.parse(saved);
 
-    return {
-
-      ...cloneDefault(),
-
-      ...parsed,
-
-      user:{
-        ...defaultData.user,
-        ...(parsed.user || {})
-      },
-
-      vision:{
-        ...defaultData.vision,
-        ...(parsed.vision || {})
-      },
-
-      onePercent:{
-        ...defaultData.onePercent,
-        ...(parsed.onePercent || {})
-      },
-
-      settings:{
-        ...defaultData.settings,
-        ...(parsed.settings || {})
-      },
-
-      goals:
-        Array.isArray(parsed.goals)
-          ? parsed.goals
-          : [],
-
-      journal:
-        Array.isArray(parsed.journal)
-          ? parsed.journal
-          : []
-
-    };
+    return normalizeData(parsed);
 
   }catch(error){
 
@@ -2413,6 +2767,69 @@ function loadData(){
     return cloneDefault();
 
   }
+
+}
+
+
+function normalizeData(parsed){
+
+  const base =
+    cloneDefault();
+
+  return {
+
+    ...base,
+
+    ...parsed,
+
+    user:{
+      ...base.user,
+      ...(parsed.user || {})
+    },
+
+    vision:{
+      ...base.vision,
+      ...(parsed.vision || {})
+    },
+
+    onePercent:{
+      ...base.onePercent,
+      ...(parsed.onePercent || {})
+    },
+
+    settings:{
+      ...base.settings,
+      ...(parsed.settings || {})
+    },
+
+    goals:
+      Array.isArray(parsed.goals)
+        ? parsed.goals
+        : [],
+
+    journal:
+      Array.isArray(parsed.journal)
+        ? parsed.journal
+        : [],
+
+    onePercentHistory:
+      Array.isArray(parsed.onePercentHistory)
+        ? parsed.onePercentHistory
+        : []
+
+  };
+
+}
+
+
+function migrateOldData(oldData){
+
+  const migrated =
+    normalizeData(oldData);
+
+  migrated.onePercentHistory = [];
+
+  return migrated;
 
 }
 
@@ -2504,7 +2921,7 @@ function escapeAttribute(value=""){
 }
 
 
-function id(){
+function makeId(){
 
   return (
     Date.now().toString(36) +
@@ -2548,2561 +2965,150 @@ function toast(message){
 }
 
 
-/* ============================================================
-   LANGUAGE
-============================================================ */
+function visionCompletion(){
 
-function applyLanguage(){
+  const fields = [
+    data.vision.statement,
+    data.vision.why,
+    data.vision.future,
+    data.vision.values
+  ];
 
-  document.documentElement.lang =
-    data.language;
-
-  document.documentElement.dir =
-    data.language === "ar"
-      ? "rtl"
-      : "ltr";
-
-
-  document
-    .querySelectorAll("[data-i18n]")
-    .forEach(element => {
-
-      const key =
-        element.dataset.i18n;
-
-      if(I18N[data.language][key]){
-        element.textContent =
-          I18N[data.language][key];
-      }
-
-    });
-
-
-  document.getElementById(
-    "landingLanguage"
-  ).textContent =
-    data.language === "en"
-      ? "العربية"
-      : "English";
-
-
-  document.getElementById(
-    "appLanguage"
-  ).textContent =
-    data.language === "en"
-      ? "العربية"
-      : "English";
-
-
-  document.getElementById(
-    "currentDate"
-  ).textContent =
-    formatToday();
-
-
-  updateAuthText();
-
-}
-
-
-function toggleLanguage(){
-
-  data.language =
-    data.language === "en"
-      ? "ar"
-      : "en";
-
-  saveData();
-
-  applyLanguage();
-
-  if(!document
-    .getElementById("app")
-    .classList.contains("hidden")){
-
-    renderPage(currentPage);
-
-  }
-
-}
-
-
-/* ============================================================
-   AUTH
-============================================================ */
-
-function showLanding(){
-
-  document
-    .getElementById("landing")
-    .classList.remove("hidden");
-
-  document
-    .getElementById("authScreen")
-    .classList.add("hidden");
-
-  document
-    .getElementById("app")
-    .classList.add("hidden");
-
-  applyLanguage();
-
-}
-
-
-function showAuth(mode){
-
-  authMode = mode;
-
-  document
-    .getElementById("landing")
-    .classList.add("hidden");
-
-  document
-    .getElementById("authScreen")
-    .classList.remove("hidden");
-
-  document
-    .getElementById("app")
-    .classList.add("hidden");
-
-  updateAuthText();
-
-}
-
-
-function updateAuthText(){
-
-  if(!document.getElementById("authScreen")){
-    return;
-  }
-
-  const signup =
-    authMode === "signup";
-
-
-  document.getElementById(
-    "authTitle"
-  ).textContent =
-    signup
-      ? t("createAccount")
-      : t("welcomeBack");
-
-
-  document.getElementById(
-    "authDescription"
-  ).textContent =
-    signup
-      ? t("signupDescription")
-      : t("loginDescription");
-
-
-  document.getElementById(
-    "authNameWrapper"
-  ).classList.toggle(
-    "hidden",
-    !signup
+  return Math.round(
+    fields.filter(
+      value =>
+        String(value || "").trim()
+    ).length / fields.length * 100
   );
 
-
-  document.getElementById(
-    "authName"
-  ).required = signup;
+}
 
 
-  document.getElementById(
-    "authSubmit"
-  ).textContent =
-    signup
-      ? t("createAccount")
-      : t("login");
+function completedGoals(){
 
-
-  document.getElementById(
-    "authSwitchText"
-  ).textContent =
-    signup
-      ? t("alreadyAccount")
-      : t("noAccount");
-
-
-  document.getElementById(
-    "authSwitchButton"
-  ).textContent =
-    signup
-      ? t("useLogin")
-      : t("useSignup");
+  return data.goals.filter(
+    goal => goal.completed
+  );
 
 }
 
 
-function showApp(){
+function activeGoals(){
 
-  document
-    .getElementById("landing")
-    .classList.add("hidden");
-
-  document
-    .getElementById("authScreen")
-    .classList.add("hidden");
-
-  document
-    .getElementById("app")
-    .classList.remove("hidden");
-
-  applyLanguage();
-
-  renderPage(currentPage);
+  return data.goals.filter(
+    goal => !goal.completed
+  );
 
 }
 
 
 /* ============================================================
-   NAVIGATION
+   1% STATISTICS
 ============================================================ */
 
-function navigate(page){
+function completedStepDates(){
 
-  currentPage = page;
-
-  document
-    .querySelectorAll(".nav-item")
-    .forEach(button => {
-
-      button.classList.toggle(
-        "active",
-        button.dataset.page === page
-      );
-
-    });
-
-  renderPage(page);
-
-  closeSidebar();
+  return [
+    ...new Set(
+      data.onePercentHistory
+        .filter(x => x.completed)
+        .map(x => x.date)
+    )
+  ].sort();
 
 }
 
 
-function renderPage(page){
+function calculateCurrentStreak(){
 
-  const content =
-    document.getElementById(
-      "pageContent"
+  const dates =
+    new Set(
+      completedStepDates()
     );
 
-
-  document.getElementById(
-    "topbarTitle"
-  ).textContent =
-    {
-      home:t("home"),
-      vision:t("vision"),
-      journal:t("journal"),
-      profile:t("profile"),
-      settings:t("settings")
-    }[page];
-
-
-  document.getElementById(
-    "currentDate"
-  ).textContent =
-    formatToday();
-
-
-  if(page === "home"){
-    content.innerHTML =
-      renderHome();
-  }
-
-  if(page === "vision"){
-    content.innerHTML =
-      renderVision();
-  }
-
-  if(page === "journal"){
-    content.innerHTML =
-      renderJournal();
-  }
-
-  if(page === "profile"){
-    content.innerHTML =
-      renderProfile();
-  }
-
-  if(page === "settings"){
-    content.innerHTML =
-      renderSettings();
-  }
-
-
-  attachDynamicEvents();
-
-}
-
-
-/* ============================================================
-   HOME
-============================================================ */
-
-function renderHome(){
-
-  const name =
-    data.user.name ||
-    (
-      data.language === "ar"
-        ? "بك"
-        : "you"
-    );
-
-
-  const vision =
-    data.vision.statement.trim();
-
-
-  const activeGoals =
-    data.goals.filter(
-      goal => !goal.completed
-    );
-
-
-  const todayStep =
-    data.onePercent.date === today()
-      ? data.onePercent
-      : null;
-
-
-  return `
-
-    <div class="welcome">
-
-      <h1>
-        ${escapeHtml(t("welcome"))},
-        ${escapeHtml(name)} 🌱
-      </h1>
-
-      <p>
-        ${t("welcomeDescription")}
-      </p>
-
-    </div>
-
-
-    <div class="home-grid">
-
-
-      <div class="card vision-preview">
-
-        <div class="section-header">
-
-          <div>
-
-            <h2 class="card-title">
-              ${t("yourVision")}
-            </h2>
-
-            <p class="card-description">
-              ${t("visionPreviewDescription")}
-            </p>
-
-          </div>
-
-          <button
-            class="btn btn-secondary btn-small"
-            data-action="navigate"
-            data-page="vision">
-
-            ${
-              vision
-                ? t("edit")
-                : t("createVision")
-            }
-
-          </button>
-
-        </div>
-
-
-        ${
-          vision
-
-          ? `
-
-            <div class="vision-preview-text">
-              “${escapeHtml(vision)}”
-            </div>
-
-          `
-
-          : `
-
-            <div class="empty-state">
-
-              <div class="empty-icon">
-                🌱
-              </div>
-
-              ${t("startVision")}
-
-            </div>
-
-          `
-        }
-
-      </div>
-
-
-      <div>
-
-        <div class="stat-grid">
-
-          <div class="stat">
-
-            <strong>
-              ${activeGoals.length}
-            </strong>
-
-            <span>
-              ${t("activeGoals")}
-            </span>
-
-          </div>
-
-
-          <div class="stat">
-
-            <strong>
-              ${data.journal.length}
-            </strong>
-
-            <span>
-              ${t("journalEntries")}
-            </span>
-
-          </div>
-
-        </div>
-
-
-        <div class="card small-step-home">
-
-          <h2 class="card-title">
-            ${t("onePercent")}
-          </h2>
-
-          ${
-            todayStep && todayStep.action
-
-            ? `
-
-              <p class="card-description"
-                 style="margin-top:10px">
-
-                ${escapeHtml(
-                  todayStep.action
-                )}
-
-              </p>
-
-              <button
-                class="btn ${
-                  todayStep.completed
-                    ? "btn-secondary"
-                    : "btn-primary"
-                } btn-small"
-                data-action="complete-step"
-                ${
-                  todayStep.completed
-                    ? "disabled"
-                    : ""
-                }>
-
-                ${
-                  todayStep.completed
-                    ? "✓ " + t("completed")
-                    : t("complete")
-                }
-
-              </button>
-
-            `
-
-            : `
-
-              <p class="card-description">
-                ${t("onePercentDescription")}
-              </p>
-
-              <button
-                class="btn btn-primary btn-small"
-                data-action="open-step">
-
-                ${t("chooseStep")}
-
-              </button>
-
-            `
-          }
-
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <div style="margin-top:20px">
-
-      <div class="section-header">
-
-        <h2>
-          ${t("goals")}
-        </h2>
-
-        <button
-          class="btn btn-primary btn-small"
-          data-action="open-goal">
-
-          + ${t("addGoal")}
-
-        </button>
-
-      </div>
-
-
-      ${
-        activeGoals.length
-
-        ? `
-
-          <div class="goal-list">
-
-            ${activeGoals
-              .slice(0,4)
-              .map(renderGoal)
-              .join("")}
-
-          </div>
-
-        `
-
-        : `
-
-          <div class="card empty-state">
-
-            <div class="empty-icon">
-              🌱
-            </div>
-
-            ${t("noGoals")}
-
-          </div>
-
-        `
-      }
-
-    </div>
-
-
-    <div class="quick-grid">
-
-      <button
-        class="quick"
-        data-action="navigate"
-        data-page="vision">
-
-        🌱<br>
-        ${t("vision")}
-
-      </button>
-
-
-      <button
-        class="quick"
-        data-action="navigate"
-        data-page="journal">
-
-        📖<br>
-        ${t("journal")}
-
-      </button>
-
-
-      <button
-        class="quick"
-        data-action="open-step">
-
-        ١٪<br>
-        ${t("smallStep")}
-
-      </button>
-
-    </div>
-
-  `;
-
-}
-
-
-/* ============================================================
-   VISION
-============================================================ */
-
-function renderVision(){
-
-  return `
-
-    <div class="page-heading">
-
-      <h1>
-        ${t("visionPageTitle")}
-      </h1>
-
-      <p>
-        ${t("visionPageDescription")}
-      </p>
-
-    </div>
-
-
-    <div class="vision-intro">
-
-      <h2>
-        🌱 ${t("myVision")}
-      </h2>
-
-      <p>
-        ${
-          data.language === "ar"
-            ? "لا تبحث عن إجابة مثالية. اكتب ما تشعر أنه مهم لك الآن."
-            : "You don't need a perfect answer. Write what genuinely matters to you now."
-        }
-      </p>
-
-    </div>
-
-
-    <form
-      id="visionForm"
-      class="vision-form">
-
-
-      <div class="vision-field">
-
-        <h3>
-          ${t("myVision")}
-        </h3>
-
-        <p>
-          ${t("myVisionHint")}
-        </p>
-
-        <textarea
-          id="visionStatement"
-          placeholder="${escapeAttribute(
-            t("myVisionPlaceholder")
-          )}"
-        >${escapeHtml(
-          data.vision.statement
-        )}</textarea>
-
-      </div>
-
-
-      <div class="vision-field">
-
-        <h3>
-          ${t("why")}
-        </h3>
-
-        <p>
-          ${t("whyHint")}
-        </p>
-
-        <textarea
-          id="visionWhy"
-          placeholder="${escapeAttribute(
-            t("whyPlaceholder")
-          )}"
-        >${escapeHtml(
-          data.vision.why
-        )}</textarea>
-
-      </div>
-
-
-      <div class="vision-field">
-
-        <h3>
-          ${t("future")}
-        </h3>
-
-        <p>
-          ${t("futureHint")}
-        </p>
-
-        <textarea
-          id="visionFuture"
-          placeholder="${escapeAttribute(
-            t("futurePlaceholder")
-          )}"
-        >${escapeHtml(
-          data.vision.future
-        )}</textarea>
-
-      </div>
-
-
-      <div class="vision-field">
-
-        <h3>
-          ${t("values")}
-        </h3>
-
-        <p>
-          ${t("valuesHint")}
-        </p>
-
-        <textarea
-          id="visionValues"
-          placeholder="${escapeAttribute(
-            t("valuesPlaceholder")
-          )}"
-        >${escapeHtml(
-          data.vision.values
-        )}</textarea>
-
-      </div>
-
-
-      <div class="form-actions">
-
-        <button
-          class="btn btn-primary"
-          type="submit">
-
-          ${t("saveVision")}
-
-        </button>
-
-      </div>
-
-    </form>
-
-
-    <div style="margin-top:30px">
-
-      <div class="section-header">
-
-        <h2>
-          ${t("goals")}
-        </h2>
-
-        <button
-          class="btn btn-primary btn-small"
-          data-action="open-goal">
-
-          + ${t("addGoal")}
-
-        </button>
-
-      </div>
-
-
-      ${
-        data.goals.length
-
-        ? `
-
-          <div class="goal-list">
-
-            ${data.goals
-              .map(renderGoal)
-              .join("")}
-
-          </div>
-
-        `
-
-        : `
-
-          <div class="card empty-state">
-            ${t("noGoals")}
-          </div>
-
-        `
-      }
-
-    </div>
-
-
-    <div class="one-percent">
-
-      <h2>
-        ١٪ — ${t("onePercent")}
-      </h2>
-
-      <p>
-        ${t("onePercentDescription")}
-      </p>
-
-
-      ${
-        data.onePercent.date === today() &&
-        data.onePercent.action
-
-        ? `
-
-          <div class="step-box">
-
-            <div class="step-row">
-
-              <div class="step-text">
-                ${escapeHtml(
-                  data.onePercent.action
-                )}
-              </div>
-
-              <button
-                class="btn btn-secondary btn-small"
-                data-action="complete-step"
-                ${
-                  data.onePercent.completed
-                    ? "disabled"
-                    : ""
-                }>
-
-                ${
-                  data.onePercent.completed
-                    ? "✓ " + t("completed")
-                    : t("complete")
-                }
-
-              </button>
-
-            </div>
-
-          </div>
-
-        `
-
-        : `
-
-          <button
-            class="btn btn-secondary"
-            style="margin-top:17px"
-            data-action="open-step">
-
-            ${t("chooseStep")}
-
-          </button>
-
-        `
-      }
-
-    </div>
-
-  `;
-
-}
-
-
-/* ============================================================
-   GOAL
-============================================================ */
-
-function renderGoal(goal){
-
-  return `
-
-    <div class="goal ${
-      goal.completed
-        ? "completed"
-        : ""
-    }">
-
-      <button
-        class="goal-check"
-        data-action="toggle-goal"
-        data-id="${escapeAttribute(
-          goal.id
-        )}"
-        aria-label="${escapeAttribute(
-          t("complete")
-        )}">
-
-        ${
-          goal.completed
-            ? "✓"
-            : ""
-        }
-
-      </button>
-
-
-      <div class="goal-body">
-
-        <div class="goal-title">
-          ${escapeHtml(goal.title)}
-        </div>
-
-        ${
-          goal.description
-
-          ? `
-
-            <div class="goal-description">
-              ${escapeHtml(
-                goal.description
-              )}
-            </div>
-
-          `
-
-          : ""
-        }
-
-
-        ${
-          goal.targetDate
-
-          ? `
-
-            <div class="goal-date">
-              ${escapeHtml(
-                formatDate(
-                  goal.targetDate
-                )
-              )}
-            </div>
-
-          `
-
-          : ""
-        }
-
-      </div>
-
-
-      <button
-        class="btn btn-danger btn-small"
-        data-action="delete-goal"
-        data-id="${escapeAttribute(
-          goal.id
-        )}"
-        title="${escapeAttribute(
-          t("deleteGoal")
-        )}">
-
-        ×
-
-      </button>
-
-    </div>
-
-  `;
-
-}
-
-
-/* ============================================================
-   JOURNAL
-============================================================ */
-
-function renderJournal(){
-
-  const entries =
-    [...data.journal].sort(
-      (a,b) =>
-        new Date(b.createdAt) -
-        new Date(a.createdAt)
-    );
-
-
-  return `
-
-    <div class="page-heading">
-
-      <h1>
-        ${t("journalTitle")}
-      </h1>
-
-      <p>
-        ${t("journalDescription")}
-      </p>
-
-    </div>
-
-
-    <div class="journal-layout">
-
-
-      <div>
-
-        <div class="card journal-editor">
-
-          <h2 class="card-title">
-            ${t("whatsOnMind")}
-          </h2>
-
-          <p class="card-description">
-            ${t("journalPlaceholder")}
-          </p>
-
-
-          <div class="field">
-
-            <textarea
-              id="journalText"
-              style="min-height:240px"
-              placeholder="${escapeAttribute(
-                t("journalPlaceholder")
-              )}"
-            ></textarea>
-
-          </div>
-
-
-          <div class="field">
-
-            <label>
-              ${t("mood")}
-            </label>
-
-            <div class="mood-row">
-
-              ${moodButton(
-                "😞",
-                "low"
-              )}
-
-              ${moodButton(
-                "😐",
-                "okay"
-              )}
-
-              ${moodButton(
-                "🙂",
-                "good"
-              )}
-
-              ${moodButton(
-                "😊",
-                "great"
-              )}
-
-              ${moodButton(
-                "😌",
-                "calm"
-              )}
-
-            </div>
-
-          </div>
-
-
-          <div class="journal-actions">
-
-            <button
-              class="btn btn-primary"
-              data-action="save-journal">
-
-              ${t("saveJournal")}
-
-            </button>
-
-
-            <button
-              class="btn btn-secondary"
-              data-action="analyze-current">
-
-              ✨ ${t("analyze")}
-
-            </button>
-
-          </div>
-
-
-          <div id="analysisContainer"></div>
-
-        </div>
-
-      </div>
-
-
-      <div>
-
-        <div class="section-header">
-
-          <h2>
-            ${t("previousEntries")}
-          </h2>
-
-        </div>
-
-
-        ${
-          entries.length
-
-          ? `
-
-            <div class="journal-list">
-
-              ${entries
-                .map(renderJournalEntry)
-                .join("")}
-
-            </div>
-
-          `
-
-          : `
-
-            <div class="card empty-state">
-
-              <div class="empty-icon">
-                📖
-              </div>
-
-              ${t("noJournal")}
-
-            </div>
-
-          `
-        }
-
-      </div>
-
-    </div>
-
-  `;
-
-}
-
-
-function moodButton(emoji,value){
-
-  const labels = {
-
-    low:t("low"),
-    okay:t("okay"),
-    good:t("good"),
-    great:t("great"),
-    calm:t("calm")
-
-  };
-
-
-  return `
-
-    <button
-      type="button"
-      class="mood ${
-        selectedMood === value
-          ? "selected"
-          : ""
-      }"
-      data-action="select-mood"
-      data-mood="${value}">
-
-      ${emoji}
-
-      <span>
-        ${labels[value]}
-      </span>
-
-    </button>
-
-  `;
-
-}
-
-
-function renderJournalEntry(entry){
-
-  const moodEmoji = {
-
-    low:"😞",
-    okay:"😐",
-    good:"🙂",
-    great:"😊",
-    calm:"😌"
-
-  }[entry.mood] || "📖";
-
-
-  return `
-
-    <article class="journal-entry">
-
-      <div class="journal-top">
-
-        <div class="journal-date">
-
-          ${escapeHtml(
-            formatDate(
-              entry.date ||
-              String(
-                entry.createdAt
-              ).slice(0,10)
-            )
-          )}
-
-        </div>
-
-        <div class="journal-mood">
-          ${moodEmoji}
-        </div>
-
-      </div>
-
-
-      <div class="journal-text">
-
-        ${escapeHtml(entry.text)}
-
-      </div>
-
-
-      <div class="journal-actions-bottom">
-
-        <button
-          class="btn btn-secondary btn-small"
-          data-action="analyze-entry"
-          data-id="${escapeAttribute(
-            entry.id
-          )}">
-
-          ✨ ${t("analyze")}
-
-        </button>
-
-
-        <button
-          class="btn btn-danger btn-small"
-          data-action="delete-journal"
-          data-id="${escapeAttribute(
-            entry.id
-          )}">
-
-          ${t("delete")}
-
-        </button>
-
-      </div>
-
-    </article>
-
-  `;
-
-}
-
-
-/* ============================================================
-   AI ANALYSIS
-============================================================ */
-
-async function analyzeJournal(
-  text,
-  entry=null
-){
-
-  if(!text || !text.trim()){
-
-    toast(t("journalRequired"));
-
-    return;
-
-  }
-
-
-  const container =
-    document.getElementById(
-      "analysisContainer"
-    );
-
-
-  if(container){
-
-    container.innerHTML = `
-
-      <div class="ai-panel">
-
-        <div class="loading">
-
-          <div class="spinner"></div>
-
-          <span>
-            ${t("analyzing")}
-          </span>
-
-        </div>
-
-      </div>
-
-    `;
-
-  }
-
-
-  try{
-
-    const response =
-      await fetch(
-        "/api/analyze-journal",
-        {
-          method:"POST",
-
-          headers:{
-            "Content-Type":
-              "application/json"
-          },
-
-          body:JSON.stringify({
-
-            text:text.trim(),
-
-            language:data.language,
-
-            mood:
-              entry?.mood ||
-              selectedMood ||
-              "",
-
-            vision:{
-              statement:
-                data.vision.statement,
-
-              why:
-                data.vision.why,
-
-              future:
-                data.vision.future,
-
-              values:
-                data.vision.values
-            },
-
-            goals:
-              data.goals
-                .filter(
-                  goal =>
-                    !goal.completed
-                )
-                .slice(0,8)
-                .map(goal => ({
-                  title:goal.title,
-                  description:
-                    goal.description || ""
-                }))
-
-          })
-        }
-      );
-
-
-    let result = null;
-
-    try{
-      result =
-        await response.json();
-    }catch{
-      throw new Error(
-        "AI endpoint returned invalid JSON"
-      );
+  let current =
+    new Date();
+
+  let streak = 0;
+
+  while(true){
+
+    const date =
+      current.getFullYear() +
+      "-" +
+      String(
+        current.getMonth()+1
+      ).padStart(2,"0") +
+      "-" +
+      String(
+        current.getDate()
+      ).padStart(2,"0");
+
+    if(!dates.has(date)){
+      break;
     }
 
+    streak++;
 
-    if(!response.ok){
+    current.setDate(
+      current.getDate()-1
+    );
 
-      throw new Error(
-        result?.error ||
-        `HTTP ${response.status}`
+  }
+
+  return streak;
+
+}
+
+
+function calculateBestStreak(){
+
+  const dates =
+    completedStepDates();
+
+  if(!dates.length) return 0;
+
+  let best = 1;
+  let current = 1;
+
+  for(let i=1;i<dates.length;i++){
+
+    const previous =
+      new Date(
+        dates[i-1] + "T12:00:00"
       );
 
-    }
+    const currentDate =
+      new Date(
+        dates[i] + "T12:00:00"
+      );
 
+    const diff =
+      Math.round(
+        (
+          currentDate -
+          previous
+        ) / 86400000
+      );
 
-    currentAnalysis =
-      normalizeAnalysis(result);
+    if(diff === 1){
 
+      current++;
+      best =
+        Math.max(
+          best,
+          current
+        );
 
-    renderAnalysis(
-      currentAnalysis,
-      container
-    );
+    }else{
 
-
-  }catch(error){
-
-    console.error(
-      "Journal AI error:",
-      error
-    );
-
-
-    if(container){
-
-      container.innerHTML = `
-
-        <div class="ai-panel">
-
-          <div class="ai-header">
-
-            <div class="ai-icon">
-              ✨
-            </div>
-
-            <div>
-
-              <h3>
-                ${t("aiAnalysis")}
-              </h3>
-
-              <p>
-                ${t("analysisUnavailable")}
-              </p>
-
-            </div>
-
-          </div>
-
-          <div class="ai-note">
-
-            ${t("endpointHint")}
-
-          </div>
-
-        </div>
-
-      `;
+      current = 1;
 
     }
 
   }
 
-}
-
-
-function normalizeAnalysis(result){
-
-  const source =
-    result?.analysis ||
-    result?.data ||
-    result ||
-    {};
-
-
-  let noticed =
-    source.noticed ??
-    source.observations ??
-    source.whatINoticed ??
-    [];
-
-
-  if(!Array.isArray(noticed)){
-
-    noticed =
-      noticed
-        ? [noticed]
-        : [];
-
-  }
-
-
-  return {
-
-    noticed,
-
-    question:
-      source.question ??
-      source.reflectionQuestion ??
-      source.questionToConsider ??
-      "",
-
-    connection:
-      source.connection ??
-      source.visionConnection ??
-      source.connectionToVision ??
-      "",
-
-    nextStep:
-      source.nextStep ??
-      source.onePercentStep ??
-      source.action ??
-      ""
-
-  };
-
-}
-
-
-function renderAnalysis(
-  analysis,
-  container
-){
-
-  if(!container) return;
-
-
-  const noticed =
-    Array.isArray(
-      analysis.noticed
-    )
-      ? analysis.noticed
-      : [];
-
-
-  container.innerHTML = `
-
-    <div class="ai-panel">
-
-      <div class="ai-header">
-
-        <div class="ai-icon">
-          ✨
-        </div>
-
-        <div>
-
-          <h3>
-            ${t("aiAnalysis")}
-          </h3>
-
-          <p>
-            ${t("aiDescription")}
-          </p>
-
-        </div>
-
-      </div>
-
-
-      ${
-        noticed.length
-
-        ? `
-
-          <div class="analysis-section">
-
-            <h4>
-              ${t("noticed")}
-            </h4>
-
-            <ul>
-
-              ${noticed
-                .map(
-                  item =>
-                    `<li>${escapeHtml(
-                      item
-                    )}</li>`
-                )
-                .join("")}
-
-            </ul>
-
-          </div>
-
-        `
-
-        : ""
-      }
-
-
-      ${
-        analysis.question
-
-        ? `
-
-          <div class="analysis-section">
-
-            <h4>
-              ${t("question")}
-            </h4>
-
-            <p>
-              ${escapeHtml(
-                analysis.question
-              )}
-            </p>
-
-          </div>
-
-        `
-
-        : ""
-      }
-
-
-      ${
-        analysis.connection
-
-        ? `
-
-          <div class="analysis-section">
-
-            <h4>
-              ${t("connection")}
-            </h4>
-
-            <p>
-              ${escapeHtml(
-                analysis.connection
-              )}
-            </p>
-
-          </div>
-
-        `
-
-        : ""
-      }
-
-
-      ${
-        analysis.nextStep
-
-        ? `
-
-          <div class="analysis-section">
-
-            <h4>
-              ${t("nextStep")}
-            </h4>
-
-            <p>
-              ${escapeHtml(
-                analysis.nextStep
-              )}
-            </p>
-
-            <button
-              class="btn btn-primary btn-small"
-              data-action="use-ai-step"
-              data-step="${escapeAttribute(
-                analysis.nextStep
-              )}">
-
-              ${t("makeStep")}
-
-            </button>
-
-          </div>
-
-        `
-
-        : ""
-      }
-
-
-      <div class="ai-note">
-        ${t("aiNote")}
-      </div>
-
-    </div>
-
-  `;
-
-}
-
-
-/* ============================================================
-   PROFILE
-============================================================ */
-
-function renderProfile(){
-
-  return `
-
-    <div class="page-heading">
-
-      <h1>
-        ${t("profileTitle")}
-      </h1>
-
-      <p>
-        ${t("profileDescription")}
-      </p>
-
-    </div>
-
-
-    <div class="card">
-
-      <div class="avatar">
-
-        ${escapeHtml(
-          initials(
-            data.user.name
-          )
-        )}
-
-      </div>
-
-
-      <form id="profileForm">
-
-        <div class="field">
-
-          <label>
-            ${t("name")}
-          </label>
-
-          <input
-            id="profileName"
-            value="${escapeAttribute(
-              data.user.name
-            )}"
-          >
-
-        </div>
-
-
-        <div class="field">
-
-          <label>
-            ${t("email")}
-          </label>
-
-          <input
-            value="${escapeAttribute(
-              data.user.email
-            )}"
-            disabled
-          >
-
-        </div>
-
-
-        <button
-          class="btn btn-primary"
-          type="submit">
-
-          ${t("saveProfile")}
-
-        </button>
-
-      </form>
-
-    </div>
-
-  `;
-
-}
-
-
-/* ============================================================
-   SETTINGS
-============================================================ */
-
-function renderSettings(){
-
-  return `
-
-    <div class="page-heading">
-
-      <h1>
-        ${t("settingsTitle")}
-      </h1>
-
-      <p>
-        ${t("settingsDescription")}
-      </p>
-
-    </div>
-
-
-    <div class="card">
-
-
-      <div class="setting">
-
-        <div>
-
-          <strong>
-            ${t("language")}
-          </strong>
-
-          <small>
-            ${
-              data.language === "en"
-                ? t("english")
-                : t("arabic")
-            }
-          </small>
-
-        </div>
-
-
-        <button
-          class="btn btn-secondary btn-small"
-          data-action="toggle-language">
-
-          ${
-            data.language === "en"
-              ? "العربية"
-              : "English"
-          }
-
-        </button>
-
-      </div>
-
-
-      <div class="setting">
-
-        <div>
-
-          <strong>
-            ${t("notifications")}
-          </strong>
-
-          <small>
-            ${t("notificationsDescription")}
-          </small>
-
-        </div>
-
-
-        <button
-          class="toggle ${
-            data.settings.notifications
-              ? "on"
-              : ""
-          }"
-          data-action="toggle-notifications">
-        </button>
-
-      </div>
-
-
-      <div class="setting">
-
-        <div>
-
-          <strong>
-            ${t("reminders")}
-          </strong>
-
-          <small>
-            ${t("remindersDescription")}
-          </small>
-
-        </div>
-
-
-        <button
-          class="toggle ${
-            data.settings.reminders
-              ? "on"
-              : ""
-          }"
-          data-action="toggle-reminders">
-        </button>
-
-      </div>
-
-    </div>
-
-  `;
-
-}
-
-
-/* ============================================================
-   MODALS
-============================================================ */
-
-function openModal(
-  title,
-  content
-){
-
-  document.getElementById(
-    "modalTitle"
-  ).textContent = title;
-
-  document.getElementById(
-    "modalContent"
-  ).innerHTML = content;
-
-  document.getElementById(
-    "modalOverlay"
-  ).classList.remove(
-    "hidden"
-  );
-
-
-  attachModalEvents();
-
-}
-
-
-function closeModal(){
-
-  document.getElementById(
-    "modalOverlay"
-  ).classList.add(
-    "hidden"
-  );
-
-  document.getElementById(
-    "modalContent"
-  ).innerHTML = "";
-
-}
-
-
-function openGoalModal(){
-
-  openModal(
-
-    t("addGoal"),
-
-    `
-
-      <form id="goalForm">
-
-        <div class="field">
-
-          <label>
-            ${t("goalTitle")}
-          </label>
-
-          <input
-            id="goalTitle"
-            required
-            placeholder="${escapeAttribute(
-              t("goalPlaceholder")
-            )}"
-          >
-
-        </div>
-
-
-        <div class="field">
-
-          <label>
-            ${t("goalDescription")}
-          </label>
-
-          <textarea
-            id="goalDescription"
-            style="min-height:90px"
-            placeholder="${escapeAttribute(
-              t("goalDescriptionPlaceholder")
-            )}"
-          ></textarea>
-
-        </div>
-
-
-        <div class="field">
-
-          <label>
-            ${t("targetDate")}
-          </label>
-
-          <input
-            id="goalTargetDate"
-            type="date"
-          >
-
-        </div>
-
-
-        <div style="
-          display:flex;
-          justify-content:flex-end;
-          gap:8px;
-        ">
-
-          <button
-            type="button"
-            class="btn btn-ghost"
-            data-action="close-modal">
-
-            ${t("cancel")}
-
-          </button>
-
-
-          <button
-            type="submit"
-            class="btn btn-primary">
-
-            ${t("save")}
-
-          </button>
-
-        </div>
-
-      </form>
-
-    `
-
-  );
-
-}
-
-
-function openStepModal(){
-
-  const existing =
-    data.onePercent.date === today()
-      ? data.onePercent.action
-      : "";
-
-
-  openModal(
-
-    t("onePercent"),
-
-    `
-
-      <form id="stepForm">
-
-        <div class="field">
-
-          <label>
-            ${t("onePercentDescription")}
-          </label>
-
-          <textarea
-            id="stepInput"
-            required
-            style="min-height:130px"
-            placeholder="${
-              data.language === "ar"
-                ? "مثلاً: أرسل طلب وظيفة واحد اليوم"
-                : "e.g. Apply to one job today"
-            }"
-          >${escapeHtml(
-            existing
-          )}</textarea>
-
-        </div>
-
-
-        <div style="
-          display:flex;
-          justify-content:flex-end;
-          gap:8px;
-        ">
-
-          <button
-            type="button"
-            class="btn btn-ghost"
-            data-action="close-modal">
-
-            ${t("cancel")}
-
-          </button>
-
-
-          <button
-            type="submit"
-            class="btn btn-primary">
-
-            ${t("saveStep")}
-
-          </button>
-
-        </div>
-
-      </form>
-
-    `
-
-  );
-
-}
-
-
-/* ============================================================
-   DYNAMIC EVENTS
-============================================================ */
-
-function attachDynamicEvents(){
-
-  document
-    .querySelectorAll(
-      "[data-action]"
-    )
-    .forEach(element => {
-
-      element.addEventListener(
-        "click",
-        handleAction
-      );
-
-    });
-
-
-  const visionForm =
-    document.getElementById(
-      "visionForm"
-    );
-
-  if(visionForm){
-
-    visionForm.addEventListener(
-      "submit",
-      saveVision
-    );
-
-  }
-
-
-  const profileForm =
-    document.getElementById(
-      "profileForm"
-    );
-
-  if(profileForm){
-
-    profileForm.addEventListener(
-      "submit",
-      saveProfile
-    );
-
-  }
-
-}
-
-
-function attachModalEvents(){
-
-  const goalForm =
-    document.getElementById(
-      "goalForm"
-    );
-
-  if(goalForm){
-
-    goalForm.addEventListener(
-      "submit",
-      saveGoal
-    );
-
-  }
-
-
-  const stepForm =
-    document.getElementById(
-      "stepForm"
-    );
-
-  if(stepForm){
-
-    stepForm.addEventListener(
-      "submit",
-      saveStep
-    );
-
-  }
-
-
-  document
-    .querySelectorAll(
-      "[data-action='close-modal']"
-    )
-    .forEach(button => {
-
-      button.addEventListener(
-        "click",
-        closeModal
-      );
-
-    });
-
-}
-
-
-async function handleAction(event){
-
-  const element =
-    event.currentTarget;
-
-  const action =
-    element.dataset.action;
-
-
-  if(action === "navigate"){
-
-    navigate(
-      element.dataset.page
-    );
-
-    return;
-
-  }
-
-
-  if(action === "open-goal"){
-
-    openGoalModal();
-
-    return;
-
-  }
-
-
-  if(action === "open-step"){
-
-    openStepModal();
-
-    return;
-
-  }
-
-
-  if(action === "close-modal"){
-
-    closeModal();
-
-    return;
-
-  }
-
-
-  if(action === "toggle-goal"){
-
-    toggleGoal(
-      element.dataset.id
-    );
-
-    return;
-
-  }
-
-
-  if(action === "delete-goal"){
-
-    deleteGoal(
-      element.dataset.id
-    );
-
-    return;
-
-  }
-
-
-  if(action === "complete-step"){
-
-    completeStep();
-
-    return;
-
-  }
-
-
-  if(action === "save-journal"){
-
-    saveJournal();
-
-    return;
-
-  }
-
-
-  if(action === "select-mood"){
-
-    selectedMood =
-      element.dataset.mood;
-
-    renderPage("journal");
-
-    return;
-
-  }
-
-
-  if(action === "delete-journal"){
-
-    deleteJournal(
-      element.dataset.id
-    );
-
-    return;
-
-  }
-
-
-  if(action === "analyze-current"){
-
-    const text =
-      document.getElementById(
-        "journalText"
-      )?.value || "";
-
-    await analyzeJournal(
-      text
-    );
-
-    return;
-
-  }
-
-
-  if(action === "analyze-entry"){
-
-    const entry =
-      data.journal.find(
-        item =>
-          item.id ===
-          element.dataset.id
-      );
-
-    if(!entry) return;
-
-    await analyzeJournal(
-      entry.text,
-      entry
-    );
-
-    return;
-
-  }
-
-
-  if(action === "use-ai-step"){
-
-    const step =
-      element.dataset.step;
-
-    if(!step) return;
-
-    data.onePercent = {
-
-      action:step,
-
-      date:today(),
-
-      completed:false
-
-    };
-
-    saveData();
-
-    toast(t("stepSaved"));
-
-    return;
-
-  }
-
-
-  if(action === "toggle-language"){
-
-    toggleLanguage();
-
-    return;
-
-  }
-
-
-  if(action === "toggle-notifications"){
-
-    data.settings.notifications =
-      !data.settings.notifications;
-
-    saveData();
-
-    renderPage(currentPage);
-
-    return;
-
-  }
-
-
-  if(action === "toggle-reminders"){
-
-    data.settings.reminders =
-      !data.settings.reminders;
-
-    saveData();
-
-    renderPage(currentPage);
-
-    return;
-
-  }
-
-}
-
-
-/* ============================================================
-   SAVE VISION
-============================================================ */
-
-function saveVision(event){
-
-  event.preventDefault();
-
-
-  data.vision.statement =
-    document.getElementById(
-      "visionStatement"
-    ).value.trim();
-
-
-  data.vision.why =
-    document.getElementById(
-      "visionWhy"
-    ).value.trim();
-
-
-  data.vision.future =
-    document.getElementById(
-      "visionFuture"
-    ).value.trim();
-
-
-  data.vision.values =
-    document.getElementById(
-      "visionValues"
-    ).value.trim();
-
-
-  saveData();
-
-  toast(t("visionSaved"));
-
-  renderPage("vision");
-
-}
-
-
-/* ============================================================
-   GOALS
-============================================================ */
-
-function saveGoal(event){
-
-  event.preventDefault();
-
-
-  const title =
-    document.getElementById(
-      "goalTitle"
-    ).value.trim();
-
-
-  if(!title) return;
-
-
-  data.goals.unshift({
-
-    id:id(),
-
-    title,
-
-    description:
-      document.getElementById(
-        "goalDescription"
-      ).value.trim(),
-
-    targetDate:
-      document.getElementById(
-        "goalTargetDate"
-      ).value,
-
-    completed:false,
-
-    createdAt:
-      new Date().toISOString()
-
-  });
-
-
-  saveData();
-
-  closeModal();
-
-  toast(t("goalSaved"));
-
-  renderPage(currentPage);
-
-}
-
-
-function toggleGoal(goalId){
-
-  const goal =
-    data.goals.find(
-      item =>
-        item.id === goalId
-    );
-
-
-  if(!goal) return;
-
-
-  goal.completed =
-    !goal.completed;
-
-
-  saveData();
-
-  renderPage(currentPage);
-
-}
-
-
-function deleteGoal(goalId){
-
-  data.goals =
-    data.goals.filter(
-      item =>
-        item.id !== goalId
-    );
-
-
-  saveData();
-
-  toast(t("deleted"));
-
-  renderPage(currentPage);
-
-}
-
-
-/* ============================================================
-   ONE PERCENT
-============================================================ */
-
-function saveStep(event){
-
-  event.preventDefault();
-
-
-  const action =
-    document.getElementById(
-      "stepInput"
-    ).value.trim();
-
-
-  if(!action) return;
-
-
-  data.onePercent = {
-
-    action,
-
-    date:today(),
-
-    completed:false
-
-  };
-
-
-  saveData();
-
-  closeModal();
-
-  toast(t("stepSaved"));
-
-  renderPage(currentPage);
+  return best;
 
 }
 
@@ -5120,455 +3126,23 @@ function completeStep(){
 
   }
 
+  if(
+    data.onePercent.completed
+  ){
+    return;
+  }
 
   data.onePercent.completed =
     true;
 
+  data.onePercentHistory.unshift({
 
-  saveData();
+    id:makeId(),
 
-  toast(t("stepCompleted"));
-
-  renderPage(currentPage);
-
-}
-
-
-/* ============================================================
-   JOURNAL
-============================================================ */
-
-function saveJournal(){
-
-  const textarea =
-    document.getElementById(
-      "journalText"
-    );
-
-
-  if(!textarea) return;
-
-
-  const text =
-    textarea.value.trim();
-
-
-  if(!text){
-
-    toast(
-      t("journalRequired")
-    );
-
-    return;
-
-  }
-
-
-  data.journal.unshift({
-
-    id:id(),
-
-    text,
-
-    mood:selectedMood,
+    action:
+      data.onePercent.action,
 
     date:today(),
 
-    createdAt:
-      new Date().toISOString()
-
-  });
-
-
-  saveData();
-
-  selectedMood = "";
-
-  toast(t("journalSaved"));
-
-  renderPage("journal");
-
-}
-
-
-function deleteJournal(entryId){
-
-  data.journal =
-    data.journal.filter(
-      entry =>
-        entry.id !== entryId
-    );
-
-
-  saveData();
-
-  toast(t("deleted"));
-
-  renderPage("journal");
-
-}
-
-
-/* ============================================================
-   PROFILE
-============================================================ */
-
-function saveProfile(event){
-
-  event.preventDefault();
-
-
-  const name =
-    document.getElementById(
-      "profileName"
-    ).value.trim();
-
-
-  if(!name){
-
-    toast(
-      t("nameRequired")
-    );
-
-    return;
-
-  }
-
-
-  data.user.name = name;
-
-  saveData();
-
-  toast(t("profileSaved"));
-
-  renderPage("profile");
-
-}
-
-
-/* ============================================================
-   SIDEBAR
-============================================================ */
-
-function openSidebar(){
-
-  document
-    .getElementById("sidebar")
-    .classList.add("open");
-
-  document
-    .getElementById("sidebarOverlay")
-    .classList.add("visible");
-
-}
-
-
-function closeSidebar(){
-
-  document
-    .getElementById("sidebar")
-    .classList.remove("open");
-
-  document
-    .getElementById("sidebarOverlay")
-    .classList.remove("visible");
-
-}
-
-
-/* ============================================================
-   AUTH SUBMIT
-============================================================ */
-
-document
-  .getElementById("authForm")
-  .addEventListener(
-    "submit",
-    event => {
-
-      event.preventDefault();
-
-
-      const signup =
-        authMode === "signup";
-
-
-      const name =
-        document.getElementById(
-          "authName"
-        ).value.trim();
-
-
-      const email =
-        document.getElementById(
-          "authEmail"
-        ).value.trim();
-
-
-      const password =
-        document.getElementById(
-          "authPassword"
-        ).value;
-
-
-      if(!email){
-
-        toast(t("invalidEmail"));
-
-        return;
-
-      }
-
-
-      if(!password){
-
-        toast(
-          t("passwordRequired")
-        );
-
-        return;
-
-      }
-
-
-      if(signup && !name){
-
-        toast(
-          t("nameRequired")
-        );
-
-        return;
-
-      }
-
-
-      /*
-        IMPORTANT:
-
-        This is only local demo authentication.
-        Passwords are NOT stored here.
-        For real production accounts, use
-        Supabase/Auth or another secure auth system.
-      */
-
-
-      if(signup){
-
-        data.user = {
-
-          name,
-
-          email,
-
-          joinedAt:
-            new Date().toISOString()
-
-        };
-
-        data.loggedIn = true;
-
-        saveData();
-
-        toast(
-          t("accountCreated")
-        );
-
-      }else{
-
-        data.user.email =
-          email;
-
-        if(name){
-          data.user.name =
-            name;
-        }
-
-        data.loggedIn = true;
-
-        saveData();
-
-        toast(
-          t("loginSuccess")
-        );
-
-      }
-
-
-      showApp();
-
-    }
-  );
-
-
-/* ============================================================
-   LANDING EVENTS
-============================================================ */
-
-document
-  .getElementById("startButton")
-  .addEventListener(
-    "click",
-    () => showAuth("signup")
-  );
-
-
-document
-  .getElementById("landingLogin")
-  .addEventListener(
-    "click",
-    () => showAuth("login")
-  );
-
-
-document
-  .getElementById("heroLogin")
-  .addEventListener(
-    "click",
-    () => showAuth("login")
-  );
-
-
-document
-  .getElementById("landingLanguage")
-  .addEventListener(
-    "click",
-    toggleLanguage
-  );
-
-
-document
-  .getElementById("authSwitchButton")
-  .addEventListener(
-    "click",
-    () => {
-
-      showAuth(
-        authMode === "signup"
-          ? "login"
-          : "signup"
-      );
-
-    }
-  );
-
-
-document
-  .getElementById("backButton")
-  .addEventListener(
-    "click",
-    showLanding
-  );
-
-
-/* ============================================================
-   APP EVENTS
-============================================================ */
-
-document
-  .getElementById("appLanguage")
-  .addEventListener(
-    "click",
-    toggleLanguage
-  );
-
-
-document
-  .getElementById("logoutButton")
-  .addEventListener(
-    "click",
-    () => {
-
-      data.loggedIn = false;
-
-      saveData();
-
-      currentPage = "home";
-
-      showLanding();
-
-    }
-  );
-
-
-document
-  .getElementById("mobileMenu")
-  .addEventListener(
-    "click",
-    openSidebar
-  );
-
-
-document
-  .getElementById("sidebarOverlay")
-  .addEventListener(
-    "click",
-    closeSidebar
-  );
-
-
-document
-  .querySelectorAll(".nav-item")
-  .forEach(button => {
-
-    button.addEventListener(
-      "click",
-      () => {
-
-        navigate(
-          button.dataset.page
-        );
-
-      }
-    );
-
-  });
-
-
-document
-  .getElementById("modalClose")
-  .addEventListener(
-    "click",
-    closeModal
-  );
-
-
-document
-  .getElementById("modalOverlay")
-  .addEventListener(
-    "click",
-    event => {
-
-      if(
-        event.target.id ===
-        "modalOverlay"
-      ){
-
-        closeModal();
-
-      }
-
-    }
-  );
-
-
-/* ============================================================
-   INITIALIZE
-============================================================ */
-
-applyLanguage();
-
-
-if(data.loggedIn){
-
-  showApp();
-
-}else{
-
-  showLanding();
-
-}
-
-</script>
-
-</body>
-</html>
+    completed:tru
+```
