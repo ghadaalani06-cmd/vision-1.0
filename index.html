@@ -888,6 +888,15 @@ select:focus{
   color:var(--text);
 }
 
+
+.ai-coach-chat{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.ai-coach-chat textarea{width:100%;resize:vertical;min-height:82px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:12px 14px;outline:none}
+.ai-coach-chat textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.ai-coach-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ai-coach-answer{margin-top:12px;padding:15px;border:1px solid var(--border);background:var(--surface);border-radius:14px;line-height:1.75;white-space:pre-wrap}
+.ai-coach-answer.loading{opacity:.75}
+@media(max-width:600px){.ai-coach-actions{display:grid;grid-template-columns:1fr}.ai-coach-actions .btn{width:100%}}
+
 /* =========================
    EMPTY
 ========================= */
@@ -1013,6 +1022,22 @@ select:focus{
 .vision-image-body{padding:10px;display:grid;gap:8px}
 .vision-image-body input{font-size:13px}
 .vision-empty{grid-column:1/-1;padding:30px 15px}
+.vision-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.vision-board{align-items:stretch}
+.vision-board-item{position:relative;min-height:150px;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface2);padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.vision-board-item.quote{background:linear-gradient(135deg,var(--primary-light),var(--surface2))}
+.vision-board-item.note{background:var(--surface2)}
+.vision-board-item.affirmation{background:linear-gradient(135deg,var(--surface2),var(--primary-light))}
+.vision-board-item.goal-card{background:var(--surface2)}
+.vision-board-item .board-text{font-size:17px;line-height:1.65;font-weight:750;white-space:pre-wrap;word-break:break-word}
+.vision-board-item.quote .board-text{font-size:20px;font-style:italic}
+.vision-board-item .board-meta{font-size:11px;color:var(--muted);margin-top:12px}
+.board-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.board-actions .btn{padding:6px 9px;font-size:11px}
+.vision-image-card{position:relative}
+.vision-image-card .board-actions{padding:0 10px 10px;margin-top:0}
+@media(max-width:600px){.vision-tools{justify-content:stretch}.vision-tools .btn,.vision-tools .upload-btn{flex:1 1 calc(50% - 8px);text-align:center}.vision-board{grid-template-columns:1fr}.vision-board-item{min-height:135px}}
+
 .empty-icon{font-size:30px;margin-bottom:8px}
 
 @media(max-width:850px){
@@ -1486,10 +1511,19 @@ select:focus{
         <!-- SMART COACH -->
         <div class="card coach-card" style="margin-bottom:20px">
           <div class="section-title">
-            <h2>🧭 <span data-i18n="smartCoach">VISION Coach</span></h2>
-            <span class="coach-live" data-i18n="coachLocalShort">Works with your VISION data</span>
+            <h2>🧭 <span data-i18n="smartCoach">VISION AI Coach</span></h2>
+            <span class="coach-live" data-i18n="coachAiShort">AI + your VISION data</span>
           </div>
           <div id="homeCoachContent"></div>
+          <div class="ai-coach-chat">
+            <textarea id="aiCoachQuestion" rows="3" data-i18n-placeholder="coachQuestionPlaceholder" placeholder="Ask your coach something about your goals, habits or next step..."></textarea>
+            <div class="ai-coach-actions">
+              <button class="btn btn-primary" onclick="askAICoach()">✨ <span data-i18n="askCoach">Ask AI Coach</span></button>
+              <button class="btn btn-secondary" onclick="askAICoach('What should I focus on today?')" data-i18n="todayCoach">Focus my day</button>
+              <button class="btn btn-secondary" onclick="askAICoach('Help me turn my vision into one realistic goal.')" data-i18n="goalCoach">Improve my plan</button>
+            </div>
+            <div id="aiCoachAnswer" class="ai-coach-answer hidden"></div>
+          </div>
         </div>
 
 
@@ -1977,10 +2011,17 @@ select:focus{
               <h2>🖼️ <span data-i18n="visualize">Visualize Your Future</span></h2>
               <p class="section-help" data-i18n="visualizeHelp">Add a few images that represent the life you are building. They stay on this device.</p>
             </div>
-            <label class="btn btn-primary btn-small upload-btn">
-              + <span data-i18n="addImage">Add image</span>
-              <input id="visionImageInput" type="file" accept="image/*" multiple onchange="addVisionImages(event)">
-            </label>
+            <div class="vision-tools">
+              <label class="btn btn-primary btn-small upload-btn">
+                🖼️ <span data-i18n="addImage">Add image</span>
+                <input id="visionImageInput" type="file" accept="image/*" multiple onchange="addVisionImages(event)">
+              </label>
+              <button class="btn btn-secondary btn-small" onclick="addVisionBoardText('quote')">💬 <span data-i18n="addQuote">Add quote</span></button>
+              <button class="btn btn-secondary btn-small" onclick="addVisionBoardText('note')">📝 <span data-i18n="addNote">Add note</span></button>
+              <button class="btn btn-secondary btn-small" onclick="addVisionBoardText('affirmation')">✨ <span data-i18n="addAffirmation">Add affirmation</span></button>
+              <button class="btn btn-ghost btn-small" onclick="addVisionGoalCard()">🎯 <span data-i18n="addGoalCard">Add goal</span></button>
+              <button class="btn btn-ghost btn-small" onclick="clearVisionBoard()">🗑️ <span data-i18n="clearBoard">Clear board</span></button>
+            </div>
           </div>
           <div id="visionBoard" class="vision-board"></div>
         </div>
@@ -2724,6 +2765,15 @@ const translations = {
 
     coachLocalShort:"Works with your VISION data",
 
+    coachAiShort:"AI + your VISION data",
+    askCoach:"Ask AI Coach",
+    todayCoach:"Focus my day",
+    goalCoach:"Improve my plan",
+    coachQuestionPlaceholder:"Ask your coach something about your goals, habits or next step...",
+    aiThinking:"Your AI coach is thinking...",
+    aiUnavailable:"AI coach is unavailable right now. Your local VISION coach is still available below.",
+    aiSetup:"Add GEMINI_API_KEY to Vercel Environment Variables to enable the AI coach.",
+
     visualize:"Visualize Your Future",
 
     visualizeHelp:
@@ -2739,7 +2789,27 @@ const translations = {
 
     imageTooLarge:"This image is too large. Please choose a smaller image.",
 
-    noVisionImages:"Your vision board is empty. Add images that make your future feel real.",
+    noVisionImages:"Your vision board is empty. Add images, quotes, notes, affirmations or goals that make your future feel real.",
+
+    addQuote:"Add quote",
+    addNote:"Add note",
+    addAffirmation:"Add affirmation",
+    addGoalCard:"Add goal",
+    clearBoard:"Clear board",
+    quotePrompt:"Write a quote for your future:",
+    notePrompt:"Write a note for your future:",
+    affirmationPrompt:"Write an affirmation:",
+    boardTextPrompt:"Write something for your vision board:",
+    quoteLabel:"QUOTE",
+    noteLabel:"NOTE",
+    affirmationLabel:"AFFIRMATION",
+    goalLabel:"GOAL",
+    noGoalsForBoard:"Create a goal first, then add it to your vision board.",
+    chooseGoalPrompt:"Enter the number of the goal you want to visualize:",
+    editBoardPrompt:"Edit this vision board item:",
+    editGoalCardPrompt:"Edit the goal title:",
+    deleteBoardItemConfirm:"Delete this item from your vision board?",
+    clearBoardConfirm:"Clear your entire vision board? This cannot be undone.",
 
     goalsIntro:
       "Turn your vision into concrete milestones and repeatable actions.",
@@ -3228,6 +3298,15 @@ const translations = {
 
     coachLocalShort:"يعمل باستخدام بيانات رؤيتك",
 
+    coachAiShort:"ذكاء اصطناعي + بيانات رؤيتك",
+    askCoach:"اسأل مدرب VISION بالذكاء الاصطناعي",
+    todayCoach:"ركّز يومي",
+    goalCoach:"حسّن خطتي",
+    coachQuestionPlaceholder:"اسأل مدربك عن أهدافك أو عاداتك أو خطوتك التالية...",
+    aiThinking:"مدربك بالذكاء الاصطناعي يفكر...",
+    aiUnavailable:"مدرب الذكاء الاصطناعي غير متاح الآن. لا يزال مدرب VISION المحلي متاحًا.",
+    aiSetup:"أضف GEMINI_API_KEY إلى متغيرات البيئة في Vercel لتفعيل مدرب الذكاء الاصطناعي.",
+
     visualize:"تخيّل مستقبلك",
 
     visualizeHelp:
@@ -3243,7 +3322,27 @@ const translations = {
 
     imageTooLarge:"الصورة كبيرة جداً. اختر صورة أصغر.",
 
-    noVisionImages:"لوحة رؤيتك فارغة. أضف صوراً تجعل مستقبلك أكثر واقعية.",
+    noVisionImages:"لوحة رؤيتك فارغة. أضف صوراً أو اقتباسات أو ملاحظات أو تأكيدات أو أهدافاً تجعل مستقبلك أكثر واقعية.",
+
+    addQuote:"إضافة اقتباس",
+    addNote:"إضافة ملاحظة",
+    addAffirmation:"إضافة تأكيد",
+    addGoalCard:"إضافة هدف",
+    clearBoard:"مسح اللوحة",
+    quotePrompt:"اكتب اقتباساً لمستقبلك:",
+    notePrompt:"اكتب ملاحظة لمستقبلك:",
+    affirmationPrompt:"اكتب تأكيداً إيجابياً:",
+    boardTextPrompt:"اكتب شيئاً للوحة رؤيتك:",
+    quoteLabel:"اقتباس",
+    noteLabel:"ملاحظة",
+    affirmationLabel:"تأكيد",
+    goalLabel:"هدف",
+    noGoalsForBoard:"أنشئ هدفاً أولاً، ثم أضفه إلى لوحة رؤيتك.",
+    chooseGoalPrompt:"أدخل رقم الهدف الذي تريد تصوره:",
+    editBoardPrompt:"عدّل هذا العنصر في لوحة رؤيتك:",
+    editGoalCardPrompt:"عدّل عنوان الهدف:",
+    deleteBoardItemConfirm:"هل تريد حذف هذا العنصر من لوحة رؤيتك؟",
+    clearBoardConfirm:"هل تريد مسح لوحة رؤيتك بالكامل؟ لا يمكن التراجع عن ذلك.",
 
     goalsIntro:
       "حوّل رؤيتك إلى مراحل واضحة وأفعال قابلة للتكرار.",
@@ -3672,7 +3771,8 @@ function defaultData(){
       why:"",
       future:"",
       values:"",
-      images:[]
+      images:[],
+      boardItems:[]
     },
 
     goals:[],
@@ -3775,7 +3875,8 @@ function normalizeData(d){
     vision:{
       ...fresh.vision,
       ...(d.vision || {}),
-      images:Array.isArray(d.vision?.images) ? d.vision.images : []
+      images:Array.isArray(d.vision?.images) ? d.vision.images : [],
+      boardItems:Array.isArray(d.vision?.boardItems) ? d.vision.boardItems : []
     },
 
     settings:{
@@ -3848,6 +3949,12 @@ function applyTranslations(){
       el.textContent =
         t(el.dataset.i18n);
 
+    });
+
+
+  document.querySelectorAll("[data-i18n-placeholder]")
+    .forEach(el => {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
     });
 
 
@@ -4475,23 +4582,88 @@ function removeVisionImage(id){
   renderVisionBoard();
 }
 
+function addVisionBoardText(type){
+  const labels={quote:t("quotePrompt"),note:t("notePrompt"),affirmation:t("affirmationPrompt")};
+  const text=prompt(labels[type]||t("boardTextPrompt"));
+  if(!text || !text.trim()) return;
+  data.vision.boardItems.push({id:Date.now()+Math.random().toString(16).slice(2),type,text:text.trim()});
+  saveData();
+  renderVisionBoard();
+}
+
+function addVisionGoalCard(){
+  const goals=Array.isArray(data.goals)?data.goals:[];
+  if(!goals.length){toast(t("noGoalsForBoard"));return;}
+  const options=goals.map((g,i)=>`${i+1}. ${g.title||g.name||t("goal")}`).join("\\n");
+  const answer=prompt(t("chooseGoalPrompt")+"\\n\\n"+options);
+  const index=Number(answer)-1;
+  if(!Number.isInteger(index)||!goals[index]) return;
+  const g=goals[index];
+  data.vision.boardItems.push({id:Date.now()+Math.random().toString(16).slice(2),type:"goal-card",goalId:g.id,title:g.title||g.name||t("goal"),text:g.description||""});
+  saveData(); renderVisionBoard();
+}
+
+function editVisionBoardItem(id){
+  const item=data.vision.boardItems.find(x=>x.id===id);
+  if(!item) return;
+  if(item.type==='goal-card'){
+    const text=prompt(t("editGoalCardPrompt"),item.title||"");
+    if(text===null) return;
+    item.title=text.trim()||item.title;
+  }else{
+    const text=prompt(t("editBoardPrompt"),item.text||"");
+    if(text===null) return;
+    if(!text.trim()) return;
+    item.text=text.trim();
+  }
+  saveData(); renderVisionBoard();
+}
+
+function removeVisionBoardItem(id){
+  if(!confirm(t("deleteBoardItemConfirm"))) return;
+  data.vision.boardItems=data.vision.boardItems.filter(x=>x.id!==id);
+  saveData(); renderVisionBoard();
+}
+
+function clearVisionBoard(){
+  const count=(data.vision.images?.length||0)+(data.vision.boardItems?.length||0);
+  if(!count) return;
+  if(!confirm(t("clearBoardConfirm"))) return;
+  data.vision.images=[];
+  data.vision.boardItems=[];
+  saveData(); renderVisionBoard();
+}
+
 function renderVisionBoard(){
   const board=document.getElementById("visionBoard");
   if(!board) return;
   const images=Array.isArray(data.vision.images)?data.vision.images:[];
-  if(!images.length){
+  const items=Array.isArray(data.vision.boardItems)?data.vision.boardItems:[];
+  if(!images.length&&!items.length){
     board.innerHTML=`<div class="empty-state vision-empty"><div class="empty-icon">🖼️</div><p>${escapeHtml(t("noVisionImages"))}</p></div>`;
     return;
   }
-  board.innerHTML=images.map(item=>`
+  const imageHtml=images.map(item=>`
     <article class="vision-image-card">
       <img src="${item.src}" alt="">
       <div class="vision-image-body">
         <input value="${escapeAttr(item.caption||"")}" placeholder="${escapeAttr(t("imageCaption"))}" onchange="updateVisionImageCaption('${item.id}',this.value)">
-        <button class="btn btn-ghost btn-small" onclick="removeVisionImage('${item.id}')">× ${escapeHtml(t("removeImage"))}</button>
       </div>
-    </article>
-  `).join("");
+      <div class="board-actions">
+        <button class="btn btn-ghost btn-small" onclick="removeVisionImage('${item.id}')">🗑️ ${escapeHtml(t("delete"))}</button>
+      </div>
+    </article>`).join("");
+  const itemHtml=items.map(item=>{
+    const title=item.type==='quote'?t('quoteLabel'):item.type==='affirmation'?t('affirmationLabel'):item.type==='goal-card'?t('goalLabel'):t('noteLabel');
+    return `<article class="vision-board-item ${escapeAttr(item.type)}">
+      <div><div class="board-meta">${escapeHtml(title)}</div><div class="board-text">${escapeHtml(item.type==='goal-card'?(item.title||item.text||""):item.text||"")}</div>${item.type==='goal-card'&&item.text?`<div class="board-meta">${escapeHtml(item.text)}</div>`:''}</div>
+      <div class="board-actions">
+        <button class="btn btn-ghost btn-small" onclick="editVisionBoardItem('${item.id}')">✏️ ${escapeHtml(t("edit"))}</button>
+        <button class="btn btn-ghost btn-small" onclick="removeVisionBoardItem('${item.id}')">🗑️ ${escapeHtml(t("delete"))}</button>
+      </div>
+    </article>`;
+  }).join("");
+  board.innerHTML=imageHtml+itemHtml;
 }
 
 
@@ -5510,6 +5682,49 @@ function generateCoachAnalysis(){
 
 }
 
+
+async function askAICoach(preset){
+  const input=document.getElementById("aiCoachQuestion");
+  const answer=document.getElementById("aiCoachAnswer");
+  if(!input||!answer) return;
+  const question=(preset||input.value||"").trim();
+  if(!question){
+    input.focus();
+    return;
+  }
+  answer.classList.remove("hidden");
+  answer.classList.add("loading");
+  answer.textContent=t("aiThinking");
+
+  const context={
+    language:data.language,
+    vision:data.vision,
+    goals:data.goals,
+    habits:data.habits,
+    onePercent:data.onePercent,
+    reflections:data.reflections.slice(0,5),
+    gamification:{level:data.gamification.level,xp:data.gamification.xp,streak:data.gamification.streak},
+    today:localDateKey()
+  };
+
+  try{
+    const res=await fetch("/api/coach",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({question,context})
+    });
+    const payload=await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(payload.error||"AI request failed");
+    answer.classList.remove("loading");
+    answer.textContent=payload.answer||t("aiUnavailable");
+    input.value="";
+  }catch(err){
+    answer.classList.remove("loading");
+    const local=generateCoachAnalysis();
+    const setup=/GEMINI_API_KEY|not configured|missing/i.test(String(err.message||""));
+    answer.textContent=(setup?t("aiSetup"):t("aiUnavailable"))+"\n\n"+local.title+"\n"+local.message+"\n\n"+t("suggestedStep")+": "+local.recommendation;
+  }
+}
 
 function renderCoach(){
 
