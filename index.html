@@ -134,7 +134,9 @@ a{text-decoration:none;color:inherit}
   transition:.2s;
 }
 
-[dir="rtl"] .nav button{text-align:right}
+[dir="rtl"] .nav button{
+  text-align:right;
+}
 
 .nav button:hover{
   background:var(--surface2);
@@ -171,6 +173,11 @@ a{text-decoration:none;color:inherit}
   background:var(--surface2);
 }
 
+.language-btn{
+  font-size:13px;
+  font-weight:800;
+}
+
 .main{
   margin-left:245px;
   width:calc(100% - 245px);
@@ -199,7 +206,9 @@ a{text-decoration:none;color:inherit}
   padding:35px 28px 60px;
 }
 
-.page.active{display:block}
+.page.active{
+  display:block;
+}
 
 .topbar{
   display:flex;
@@ -255,9 +264,13 @@ p{
   margin-bottom:22px;
 }
 
-.hero h1{font-size:36px}
+.hero h1{
+  font-size:36px;
+}
 
-.hero p{max-width:650px}
+.hero p{
+  max-width:650px;
+}
 
 .action-card{
   position:relative;
@@ -364,7 +377,9 @@ p{
   margin:28px 0 13px;
 }
 
-.section-head h2{margin:0}
+.section-head h2{
+  margin:0;
+}
 
 .stat{
   padding:20px;
@@ -448,7 +463,9 @@ p{
   font-weight:700;
 }
 
-.muted{color:var(--muted)}
+.muted{
+  color:var(--muted);
+}
 
 .empty{
   padding:30px;
@@ -545,7 +562,9 @@ label{
   margin-bottom:7px;
 }
 
-input,textarea,select{
+input,
+textarea,
+select{
   width:100%;
   border:1px solid var(--border);
   background:var(--surface);
@@ -555,7 +574,9 @@ input,textarea,select{
   outline:none;
 }
 
-input:focus,textarea:focus,select:focus{
+input:focus,
+textarea:focus,
+select:focus{
   border-color:var(--primary);
 }
 
@@ -569,6 +590,10 @@ textarea{
   justify-content:flex-end;
   gap:8px;
   margin-top:20px;
+}
+
+[dir="rtl"] .form-actions{
+  justify-content:flex-start;
 }
 
 .modal{
@@ -656,6 +681,7 @@ textarea{
   align-items:center;
   justify-content:center;
   font-size:22px;
+  flex-shrink:0;
 }
 
 .mobile-nav{
@@ -663,7 +689,10 @@ textarea{
 }
 
 @media(max-width:850px){
-  .sidebar{display:none}
+
+  .sidebar{
+    display:none;
+  }
 
   .main{
     margin:0!important;
@@ -719,14 +748,21 @@ textarea{
     margin-bottom:2px;
   }
 
-  h1{font-size:29px}
+  h1{
+    font-size:29px;
+  }
 
-  .hero h1{font-size:30px}
+  .hero h1{
+    font-size:30px;
+  }
 
-  .action-text{font-size:22px}
+  .action-text{
+    font-size:22px;
+  }
 }
 
 @media(max-width:500px){
+
   .hero,
   .action-card,
   .card{
@@ -736,6 +772,7 @@ textarea{
   .topbar{
     margin-bottom:20px;
   }
+
 }
 </style>
 </head>
@@ -744,667 +781,869 @@ textarea{
 
 <div id="app">
 
-  <header class="mobile-header">
+<header class="mobile-header">
+
+  <div class="brand-row">
+
+    <div class="brand-mark">🌱</div>
+
+    <div>
+      <div class="brand-name" data-i18n="appName">VISION</div>
+      <div class="brand-sub" data-i18n="appTagline">
+        1% Better Every Day
+      </div>
+    </div>
+
+  </div>
+
+  <div style="display:flex;gap:6px">
+
+    <button
+      class="icon-btn language-btn"
+      onclick="toggleLanguage()"
+      id="mobileLanguageButton"
+    >
+      العربية
+    </button>
+
+    <button
+      class="icon-btn"
+      onclick="toggleTheme()"
+      aria-label="Toggle theme"
+    >
+      ☼
+    </button>
+
+  </div>
+
+</header>
+
+
+<aside class="sidebar">
+
+  <div class="brand">
+
     <div class="brand-row">
+
       <div class="brand-mark">🌱</div>
+
       <div>
-        <div class="brand-name" data-i18n="appName">VISION</div>
-        <div class="brand-sub" data-i18n="appTagline">1% Better Every Day</div>
+        <div class="brand-name" data-i18n="appName">
+          VISION
+        </div>
+
+        <div class="brand-sub" data-i18n="appTagline">
+          1% Better Every Day
+        </div>
       </div>
+
     </div>
 
-    <div style="display:flex;gap:6px">
-      <button class="icon-btn" onclick="toggleLanguage()">文</button>
-      <button class="icon-btn" onclick="toggleTheme()">☼</button>
+  </div>
+
+
+  <nav class="nav">
+
+    <button data-page="home" onclick="showPage('home')">
+      <span class="nav-icon">🏠</span>
+      <span data-i18n="home">Home</span>
+    </button>
+
+    <button data-page="vision" onclick="showPage('vision')">
+      <span class="nav-icon">🌱</span>
+      <span data-i18n="myVision">My Vision</span>
+    </button>
+
+    <button data-page="plan" onclick="showPage('plan')">
+      <span class="nav-icon">⭐</span>
+      <span data-i18n="plan">Plan</span>
+    </button>
+
+    <button data-page="reflections" onclick="showPage('reflections')">
+      <span class="nav-icon">📝</span>
+      <span data-i18n="reflections">Reflections</span>
+    </button>
+
+    <button data-page="settings" onclick="showPage('settings')">
+      <span class="nav-icon">⚙️</span>
+      <span data-i18n="settings">Settings</span>
+    </button>
+
+  </nav>
+
+
+  <div class="sidebar-bottom">
+
+    <button
+      class="icon-btn language-btn"
+      onclick="toggleLanguage()"
+      id="sidebarLanguageButton"
+    >
+      العربية
+    </button>
+
+    <button
+      class="icon-btn"
+      onclick="toggleTheme()"
+    >
+      ☼
+    </button>
+
+  </div>
+
+</aside>
+
+
+<main class="main">
+
+
+<!-- ======================================================
+     HOME
+====================================================== -->
+
+<section id="page-home" class="page active">
+
+  <div class="topbar">
+
+    <div>
+
+      <div class="eyebrow" data-i18n="yourJourney">
+        Your Journey
+      </div>
+
+      <h1 id="homeGreeting">
+        Welcome back 🌱
+      </h1>
+
+      <p data-i18n="homeSubtitle">
+        One meaningful action at a time.
+      </p>
+
     </div>
-  </header>
 
-  <aside class="sidebar">
+  </div>
 
-    <div class="brand">
-      <div class="brand-row">
-        <div class="brand-mark">🌱</div>
-        <div>
-          <div class="brand-name" data-i18n="appName">VISION</div>
-          <div class="brand-sub" data-i18n="appTagline">1% Better Every Day</div>
-        </div>
-      </div>
+
+  <div class="hero">
+
+    <div class="eyebrow" data-i18n="yourVision">
+      Your Vision
     </div>
 
-    <nav class="nav">
+    <h1 id="homeVision">
+      Your life, one step at a time.
+    </h1>
 
-      <button data-page="home" onclick="showPage('home')">
-        <span class="nav-icon">🏠</span>
-        <span data-i18n="home">Home</span>
-      </button>
+    <p id="homeVisionDescription">
+      Turn what matters to you into small actions you can actually take.
+    </p>
 
-      <button data-page="vision" onclick="showPage('vision')">
-        <span class="nav-icon">🌱</span>
-        <span data-i18n="myVision">My Vision</span>
-      </button>
+  </div>
 
-      <button data-page="plan" onclick="showPage('plan')">
-        <span class="nav-icon">⭐</span>
-        <span data-i18n="plan">Plan</span>
-      </button>
 
-      <button data-page="reflections" onclick="showPage('reflections')">
-        <span class="nav-icon">📝</span>
-        <span data-i18n="reflections">Reflections</span>
-      </button>
+  <div class="action-card card">
 
-      <button data-page="settings" onclick="showPage('settings')">
-        <span class="nav-icon">⚙️</span>
-        <span data-i18n="settings">Settings</span>
-      </button>
-
-    </nav>
-
-    <div class="sidebar-bottom">
-      <button class="icon-btn" onclick="toggleLanguage()">文</button>
-      <button class="icon-btn" onclick="toggleTheme()">☼</button>
+    <div class="action-label">
+      ⭐
+      <span data-i18n="todaysOnePercent">
+        Today's 1%
+      </span>
     </div>
 
-  </aside>
+    <div id="todayActionText" class="action-text">
+      Choose one small action that moves your life forward.
+    </div>
 
-  <main class="main">
+    <div class="action-meta">
 
-    <!-- HOME -->
-    <section id="page-home" class="page active">
+      <span id="actionGoalTag" class="tag">
+        🌱 Personal growth
+      </span>
 
-      <div class="topbar">
-        <div>
-          <div class="eyebrow" data-i18n="yourJourney">Your Journey</div>
-          <h1 id="homeGreeting">Welcome back 🌱</h1>
-          <p data-i18n="homeSubtitle">One meaningful action at a time.</p>
-        </div>
+      <span id="actionDateTag" class="tag"></span>
+
+    </div>
+
+    <div id="actionButtons"></div>
+
+  </div>
+
+
+  <div class="grid grid-3">
+
+    <div class="stat card">
+
+      <div>🔥</div>
+
+      <div class="stat-value" id="statStreak">
+        0
       </div>
 
-      <div class="hero">
+      <div class="stat-label" data-i18n="dayStreak">
+        Day streak
+      </div>
 
-        <div class="eyebrow" data-i18n="yourVision">Your Vision</div>
+    </div>
 
-        <h1 id="homeVision">
-          Your life, one step at a time.
-        </h1>
 
-        <p id="homeVisionDescription">
-          Turn what matters to you into small actions you can actually take.
+    <div class="stat card">
+
+      <div>⭐</div>
+
+      <div class="stat-value" id="statActions">
+        0
+      </div>
+
+      <div class="stat-label" data-i18n="actionsThisWeek">
+        Actions this week
+      </div>
+
+    </div>
+
+
+    <div class="stat card">
+
+      <div>🏆</div>
+
+      <div class="stat-value" id="statLevel">
+        1
+      </div>
+
+      <div class="stat-label" data-i18n="level">
+        Level
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="section-head">
+
+    <h2 data-i18n="yourGoals">
+      Your Goals
+    </h2>
+
+    <button
+      class="btn btn-secondary btn-small"
+      onclick="showPage('vision')"
+      data-i18n="viewAll"
+    >
+      View all
+    </button>
+
+  </div>
+
+  <div id="homeGoals"></div>
+
+
+  <div class="section-head">
+
+    <h2 data-i18n="yourJourney">
+      Your Journey
+    </h2>
+
+    <button
+      class="btn btn-secondary btn-small"
+      onclick="showPage('reflections')"
+      data-i18n="reflect"
+    >
+      Reflect
+    </button>
+
+  </div>
+
+  <div id="homeJourney"></div>
+
+</section>
+
+
+<!-- ======================================================
+     MY VISION
+====================================================== -->
+
+<section id="page-vision" class="page">
+
+  <div class="topbar">
+
+    <div>
+
+      <div class="eyebrow" data-i18n="direction">
+        Direction
+      </div>
+
+      <h1 data-i18n="myVision">
+        My Vision
+      </h1>
+
+      <p data-i18n="visionSubtitle">
+        Know where you're going before deciding what to do today.
+      </p>
+
+    </div>
+
+    <button
+      class="btn btn-primary"
+      onclick="openVisionModal()"
+    >
+      + <span data-i18n="addVision">Add vision</span>
+    </button>
+
+  </div>
+
+
+  <div class="card" style="margin-bottom:20px">
+
+    <div class="section-head" style="margin-top:0">
+
+      <h2 data-i18n="lifeVision">
+        Life Vision
+      </h2>
+
+      <button
+        class="btn btn-secondary btn-small"
+        onclick="editMainVision()"
+        data-i18n="edit"
+      >
+        Edit
+      </button>
+
+    </div>
+
+    <h2 id="mainVisionText">
+      Your life, one step at a time.
+    </h2>
+
+    <p id="mainVisionDescription">
+      Describe the life you want to build.
+    </p>
+
+  </div>
+
+
+  <div class="section-head">
+
+    <h2 data-i18n="goals">
+      Goals
+    </h2>
+
+    <button
+      class="btn btn-primary btn-small"
+      onclick="openGoalModal()"
+    >
+      + <span data-i18n="addGoal">Add goal</span>
+    </button>
+
+  </div>
+
+  <div id="goalsList"></div>
+
+
+  <div class="section-head">
+
+    <h2 data-i18n="visionBoard">
+      Vision Board
+    </h2>
+
+    <button
+      class="btn btn-primary btn-small"
+      onclick="openVisionBoardModal()"
+    >
+      + <span data-i18n="addItem">Add item</span>
+    </button>
+
+  </div>
+
+  <div id="visionBoardList"></div>
+
+</section>
+
+
+<!-- ======================================================
+     PLAN
+====================================================== -->
+
+<section id="page-plan" class="page">
+
+  <div class="topbar">
+
+    <div>
+
+      <div class="eyebrow" data-i18n="takeAction">
+        Take Action
+      </div>
+
+      <h1 data-i18n="plan">
+        Plan
+      </h1>
+
+      <p data-i18n="planSubtitle">
+        Turn your vision into small actions you can repeat.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="card" style="margin-bottom:20px">
+
+    <div class="eyebrow">
+      🧠
+      <span data-i18n="actionEngine">
+        1% Action Engine
+      </span>
+    </div>
+
+    <h2 style="margin-top:7px" data-i18n="makeProgress">
+      Make progress smaller.
+    </h2>
+
+    <p data-i18n="actionEngineText">
+      Choose a goal and VISION will help you create one realistic action for today.
+    </p>
+
+
+    <div style="margin-top:18px">
+
+      <label data-i18n="chooseGoal">
+        Choose a goal
+      </label>
+
+      <select id="engineGoal"></select>
+
+    </div>
+
+
+    <div style="margin-top:12px">
+
+      <label data-i18n="whatCanYouDo">
+        What can you realistically do today?
+      </label>
+
+      <input
+        id="engineInput"
+        data-i18n-placeholder="actionPlaceholder"
+        placeholder="Example: spend 15 minutes..."
+      >
+
+    </div>
+
+
+    <div class="form-actions">
+
+      <button
+        class="btn btn-primary"
+        onclick="generateOnePercent()"
+        data-i18n="createAction"
+      >
+        Create my 1%
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <div class="section-head">
+
+    <h2 data-i18n="habits">
+      Habits
+    </h2>
+
+    <button
+      class="btn btn-primary btn-small"
+      onclick="openHabitModal()"
+    >
+      + <span data-i18n="addHabit">Add habit</span>
+    </button>
+
+  </div>
+
+  <div id="habitsList"></div>
+
+
+  <div class="section-head">
+
+    <h2 data-i18n="coach">
+      VISION Coach
+    </h2>
+
+  </div>
+
+
+  <div class="coach-card">
+
+    <div class="eyebrow">
+      🤖
+      <span data-i18n="coach">
+        VISION Coach
+      </span>
+    </div>
+
+    <h2 data-i18n="coachTitle">
+      Need help choosing your 1%?
+    </h2>
+
+    <p data-i18n="coachDescription">
+      Use your VISION data to get a more useful coaching conversation.
+    </p>
+
+
+    <div id="coachQuestion" class="coach-question"></div>
+
+
+    <div class="coach-actions">
+
+      <button
+        class="btn btn-secondary btn-small"
+        onclick="newCoachQuestion()"
+        data-i18n="anotherQuestion"
+      >
+        Another question
+      </button>
+
+      <button
+        class="btn btn-primary btn-small"
+        onclick="askChatGPT()"
+        data-i18n="askChatGPT"
+      >
+        🤖 Ask ChatGPT
+      </button>
+
+    </div>
+
+
+    <div class="coach-note">
+
+      🔒
+
+      <span data-i18n="chatGPTNote">
+        Your VISION data will be included in the prompt sent to ChatGPT.
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <div class="section-head">
+
+    <h2 data-i18n="tools">
+      Tools
+    </h2>
+
+    <button
+      class="btn btn-primary btn-small"
+      onclick="openToolModal()"
+    >
+      + <span data-i18n="addTool">Add tool</span>
+    </button>
+
+  </div>
+
+  <div id="toolsList"></div>
+
+</section>
+
+
+<!-- ======================================================
+     REFLECTIONS
+====================================================== -->
+
+<section id="page-reflections" class="page">
+
+  <div class="topbar">
+
+    <div>
+
+      <div class="eyebrow" data-i18n="lookBack">
+        Look Back
+      </div>
+
+      <h1 data-i18n="reflections">
+        Reflections
+      </h1>
+
+      <p data-i18n="reflectionSubtitle">
+        Notice what is changing, not just what is unfinished.
+      </p>
+
+    </div>
+
+    <button
+      class="btn btn-primary"
+      onclick="openReflectionModal()"
+    >
+      + <span data-i18n="reflect">Reflect</span>
+    </button>
+
+  </div>
+
+
+  <div class="grid grid-3" style="margin-bottom:25px">
+
+    <div class="stat card">
+
+      <div>⭐</div>
+
+      <div class="stat-value" id="reflectionActions">
+        0
+      </div>
+
+      <div class="stat-label" data-i18n="completedActions">
+        Completed actions
+      </div>
+
+    </div>
+
+
+    <div class="stat card">
+
+      <div>📝</div>
+
+      <div class="stat-value" id="reflectionCount">
+        0
+      </div>
+
+      <div class="stat-label" data-i18n="reflectionsCount">
+        Reflections
+      </div>
+
+    </div>
+
+
+    <div class="stat card">
+
+      <div>🌱</div>
+
+      <div class="stat-value" id="reflectionLevel">
+        1
+      </div>
+
+      <div class="stat-label" data-i18n="growthLevel">
+        Growth level
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="card" style="margin-bottom:22px">
+
+    <div class="eyebrow" data-i18n="yourJourney">
+      Your Journey
+    </div>
+
+    <h2 data-i18n="progressOverPerfection">
+      Progress over perfection.
+    </h2>
+
+    <p data-i18n="journeyText">
+      Every completed action is evidence that you are moving.
+    </p>
+
+  </div>
+
+
+  <div id="reflectionsList"></div>
+
+</section>
+
+
+<!-- ======================================================
+     SETTINGS
+====================================================== -->
+
+<section id="page-settings" class="page">
+
+  <div class="topbar">
+
+    <div>
+
+      <div class="eyebrow" data-i18n="personalize">
+        Personalize
+      </div>
+
+      <h1 data-i18n="settings">
+        Profile & Settings
+      </h1>
+
+    </div>
+
+  </div>
+
+
+  <div class="grid grid-2">
+
+    <div class="card">
+
+      <h2 data-i18n="profile">
+        Profile
+      </h2>
+
+
+      <div class="form-group">
+
+        <label data-i18n="name">
+          Name
+        </label>
+
+        <input id="profileName">
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label data-i18n="mainVision">
+          Main Vision
+        </label>
+
+        <input id="profileVision">
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label data-i18n="visionDescription">
+          Vision Description
+        </label>
+
+        <textarea id="profileVisionDescription"></textarea>
+
+      </div>
+
+
+      <button
+        class="btn btn-primary"
+        onclick="saveProfile()"
+        data-i18n="save"
+      >
+        Save
+      </button>
+
+    </div>
+
+
+    <div class="card">
+
+      <h2 data-i18n="yourProgress">
+        Your Progress
+      </h2>
+
+
+      <div style="margin-top:18px">
+
+        <div class="muted" data-i18n="level">
+          Level
+        </div>
+
+        <div class="stat-value" id="settingsLevel">
+          1
+        </div>
+
+      </div>
+
+
+      <div style="margin-top:18px">
+
+        <div class="muted" data-i18n="xp">
+          XP
+        </div>
+
+        <div class="stat-value" id="settingsXP">
+          0
+        </div>
+
+        <div class="progress">
+
+          <div
+            class="progress-bar"
+            id="xpProgress"
+          ></div>
+
+        </div>
+
+      </div>
+
+
+      <div style="margin-top:18px">
+
+        <div class="muted" data-i18n="streak">
+          Streak
+        </div>
+
+        <div class="stat-value" id="settingsStreak">
+          0
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="section-head">
+
+    <h2 data-i18n="account">
+      Account
+    </h2>
+
+  </div>
+
+
+  <div class="card">
+
+    <div class="item-top">
+
+      <div>
+
+        <h3 data-i18n="localAccount">
+          Local account
+        </h3>
+
+        <p data-i18n="localAccountText">
+          Your VISION data is stored privately in this browser.
         </p>
 
       </div>
 
-      <!-- TODAY'S 1% -->
-      <div class="action-card card">
+      <span class="tag" data-i18n="localStorage">
+        💾 LocalStorage
+      </span>
 
-        <div class="action-label">
-          ⭐ <span data-i18n="todaysOnePercent">Today's 1%</span>
-        </div>
+    </div>
 
-        <div id="todayActionText" class="action-text">
-          Choose one small action that moves your life forward.
-        </div>
 
-        <div class="action-meta">
+    <div style="margin-top:18px">
 
-          <span id="actionGoalTag" class="tag">
-            🌱 Personal growth
-          </span>
+      <button
+        class="btn btn-danger"
+        onclick="resetAllData()"
+        data-i18n="resetData"
+      >
+        Reset all data
+      </button>
 
-          <span id="actionDateTag" class="tag"></span>
+    </div>
 
-        </div>
+  </div>
 
-        <div id="actionButtons"></div>
+</section>
 
-      </div>
-
-      <div class="grid grid-3">
-
-        <div class="stat card">
-          <div>🔥</div>
-          <div class="stat-value" id="statStreak">0</div>
-          <div class="stat-label" data-i18n="dayStreak">Day streak</div>
-        </div>
-
-        <div class="stat card">
-          <div>⭐</div>
-          <div class="stat-value" id="statActions">0</div>
-          <div class="stat-label" data-i18n="actionsThisWeek">Actions this week</div>
-        </div>
-
-        <div class="stat card">
-          <div>🏆</div>
-          <div class="stat-value" id="statLevel">1</div>
-          <div class="stat-label" data-i18n="level">Level</div>
-        </div>
-
-      </div>
-
-      <div class="section-head">
-
-        <h2 data-i18n="yourGoals">Your Goals</h2>
-
-        <button
-          class="btn btn-secondary btn-small"
-          onclick="showPage('vision')"
-          data-i18n="viewAll"
-        >
-          View all
-        </button>
-
-      </div>
-
-      <div id="homeGoals"></div>
-
-      <div class="section-head">
-
-        <h2 data-i18n="yourJourney">Your Journey</h2>
-
-        <button
-          class="btn btn-secondary btn-small"
-          onclick="showPage('reflections')"
-          data-i18n="reflect"
-        >
-          Reflect
-        </button>
-
-      </div>
-
-      <div id="homeJourney"></div>
-
-    </section>
-
-
-    <!-- MY VISION -->
-    <section id="page-vision" class="page">
-
-      <div class="topbar">
-
-        <div>
-          <div class="eyebrow" data-i18n="direction">Direction</div>
-          <h1 data-i18n="myVision">My Vision</h1>
-          <p data-i18n="visionSubtitle">
-            Know where you're going before deciding what to do today.
-          </p>
-        </div>
-
-        <button
-          class="btn btn-primary"
-          onclick="openVisionModal()"
-        >
-          + <span data-i18n="addVision">Add vision</span>
-        </button>
-
-      </div>
-
-      <div class="card" style="margin-bottom:20px">
-
-        <div class="section-head" style="margin-top:0">
-
-          <h2 data-i18n="lifeVision">Life Vision</h2>
-
-          <button
-            class="btn btn-secondary btn-small"
-            onclick="editMainVision()"
-            data-i18n="edit"
-          >
-            Edit
-          </button>
-
-        </div>
-
-        <h2 id="mainVisionText">
-          Your life, one step at a time.
-        </h2>
-
-        <p id="mainVisionDescription">
-          Describe the life you want to build.
-        </p>
-
-      </div>
-
-      <div class="section-head">
-
-        <h2 data-i18n="goals">Goals</h2>
-
-        <button
-          class="btn btn-primary btn-small"
-          onclick="openGoalModal()"
-        >
-          + <span data-i18n="addGoal">Add goal</span>
-        </button>
-
-      </div>
-
-      <div id="goalsList"></div>
-
-      <div class="section-head">
-
-        <h2 data-i18n="visionBoard">Vision Board</h2>
-
-        <button
-          class="btn btn-primary btn-small"
-          onclick="openVisionBoardModal()"
-        >
-          + <span data-i18n="addItem">Add item</span>
-        </button>
-
-      </div>
-
-      <div id="visionBoardList"></div>
-
-    </section>
-
-
-    <!-- PLAN -->
-    <section id="page-plan" class="page">
-
-      <div class="topbar">
-
-        <div>
-          <div class="eyebrow" data-i18n="takeAction">Take Action</div>
-          <h1 data-i18n="plan">Plan</h1>
-          <p data-i18n="planSubtitle">
-            Turn your vision into small actions you can repeat.
-          </p>
-        </div>
-
-      </div>
-
-
-      <!-- ACTION ENGINE -->
-      <div class="card" style="margin-bottom:20px">
-
-        <div class="eyebrow">
-          🧠 <span data-i18n="actionEngine">1% Action Engine</span>
-        </div>
-
-        <h2 style="margin-top:7px" data-i18n="makeProgress">
-          Make progress smaller.
-        </h2>
-
-        <p data-i18n="actionEngineText">
-          Choose a goal and VISION will help you create one realistic action for today.
-        </p>
-
-        <div style="margin-top:18px">
-
-          <label data-i18n="chooseGoal">
-            Choose a goal
-          </label>
-
-          <select id="engineGoal"></select>
-
-        </div>
-
-        <div style="margin-top:12px">
-
-          <label data-i18n="whatCanYouDo">
-            What can you realistically do today?
-          </label>
-
-          <input
-            id="engineInput"
-            data-i18n-placeholder="actionPlaceholder"
-            placeholder="Example: spend 15 minutes..."
-          >
-
-        </div>
-
-        <div class="form-actions">
-
-          <button
-            class="btn btn-primary"
-            onclick="generateOnePercent()"
-            data-i18n="createAction"
-          >
-            Create my 1%
-          </button>
-
-        </div>
-
-      </div>
-
-
-      <!-- HABITS -->
-      <div class="section-head">
-
-        <h2 data-i18n="habits">Habits</h2>
-
-        <button
-          class="btn btn-primary btn-small"
-          onclick="openHabitModal()"
-        >
-          + <span data-i18n="addHabit">Add habit</span>
-        </button>
-
-      </div>
-
-      <div id="habitsList"></div>
-
-
-      <!-- AI COACH -->
-      <div class="section-head">
-
-        <h2 data-i18n="coach">VISION Coach</h2>
-
-      </div>
-
-      <div class="coach-card">
-
-        <div class="eyebrow">
-          🤖 <span data-i18n="coach">VISION Coach</span>
-        </div>
-
-        <h2 data-i18n="coachTitle">
-          Need help choosing your 1%?
-        </h2>
-
-        <p data-i18n="coachDescription">
-          Use your VISION data to get a more useful coaching conversation.
-        </p>
-
-        <div id="coachQuestion" class="coach-question">
-          What is one thing you could do today that would make tomorrow slightly easier?
-        </div>
-
-        <div class="coach-actions">
-
-          <button
-            class="btn btn-secondary btn-small"
-            onclick="newCoachQuestion()"
-            data-i18n="anotherQuestion"
-          >
-            Another question
-          </button>
-
-          <button
-            class="btn btn-primary btn-small"
-            onclick="askChatGPT()"
-            data-i18n="askChatGPT"
-          >
-            🤖 Ask ChatGPT
-          </button>
-
-        </div>
-
-        <div class="coach-note">
-          🔒
-          <span data-i18n="chatGPTNote">
-            Your VISION data will be included in the prompt sent to ChatGPT.
-          </span>
-        </div>
-
-      </div>
-
-
-      <!-- TOOLS -->
-      <div class="section-head">
-
-        <h2 data-i18n="tools">Tools</h2>
-
-        <button
-          class="btn btn-primary btn-small"
-          onclick="openToolModal()"
-        >
-          + <span data-i18n="addTool">Add tool</span>
-        </button>
-
-      </div>
-
-      <div id="toolsList"></div>
-
-    </section>
-
-
-    <!-- REFLECTIONS -->
-    <section id="page-reflections" class="page">
-
-      <div class="topbar">
-
-        <div>
-          <div class="eyebrow" data-i18n="lookBack">Look Back</div>
-
-          <h1 data-i18n="reflections">
-            Reflections
-          </h1>
-
-          <p data-i18n="reflectionSubtitle">
-            Notice what is changing, not just what is unfinished.
-          </p>
-        </div>
-
-        <button
-          class="btn btn-primary"
-          onclick="openReflectionModal()"
-        >
-          + <span data-i18n="reflect">Reflect</span>
-        </button>
-
-      </div>
-
-      <div class="grid grid-3" style="margin-bottom:25px">
-
-        <div class="stat card">
-          <div>⭐</div>
-          <div class="stat-value" id="reflectionActions">0</div>
-          <div class="stat-label" data-i18n="completedActions">
-            Completed actions
-          </div>
-        </div>
-
-        <div class="stat card">
-          <div>📝</div>
-          <div class="stat-value" id="reflectionCount">0</div>
-          <div class="stat-label" data-i18n="reflectionsCount">
-            Reflections
-          </div>
-        </div>
-
-        <div class="stat card">
-          <div>🌱</div>
-          <div class="stat-value" id="reflectionLevel">1</div>
-          <div class="stat-label" data-i18n="growthLevel">
-            Growth level
-          </div>
-        </div>
-
-      </div>
-
-      <div class="card" style="margin-bottom:22px">
-
-        <div class="eyebrow" data-i18n="yourJourney">
-          Your Journey
-        </div>
-
-        <h2 data-i18n="progressOverPerfection">
-          Progress over perfection.
-        </h2>
-
-        <p data-i18n="journeyText">
-          Every completed action is evidence that you are moving.
-        </p>
-
-      </div>
-
-      <div id="reflectionsList"></div>
-
-    </section>
-
-
-    <!-- SETTINGS -->
-    <section id="page-settings" class="page">
-
-      <div class="topbar">
-
-        <div>
-          <div class="eyebrow" data-i18n="personalize">
-            Personalize
-          </div>
-
-          <h1 data-i18n="settings">
-            Profile & Settings
-          </h1>
-        </div>
-
-      </div>
-
-      <div class="grid grid-2">
-
-        <div class="card">
-
-          <h2 data-i18n="profile">Profile</h2>
-
-          <div class="form-group">
-
-            <label data-i18n="name">
-              Name
-            </label>
-
-            <input id="profileName">
-
-          </div>
-
-          <div class="form-group">
-
-            <label data-i18n="mainVision">
-              Main Vision
-            </label>
-
-            <input id="profileVision">
-
-          </div>
-
-          <div class="form-group">
-
-            <label data-i18n="visionDescription">
-              Vision Description
-            </label>
-
-            <textarea id="profileVisionDescription"></textarea>
-
-          </div>
-
-          <button
-            class="btn btn-primary"
-            onclick="saveProfile()"
-            data-i18n="save"
-          >
-            Save
-          </button>
-
-        </div>
-
-
-        <div class="card">
-
-          <h2 data-i18n="yourProgress">
-            Your Progress
-          </h2>
-
-          <div style="margin-top:18px">
-
-            <div class="muted" data-i18n="level">
-              Level
-            </div>
-
-            <div class="stat-value" id="settingsLevel">
-              1
-            </div>
-
-          </div>
-
-          <div style="margin-top:18px">
-
-            <div class="muted">
-              XP
-            </div>
-
-            <div class="stat-value" id="settingsXP">
-              0
-            </div>
-
-            <div class="progress">
-
-              <div
-                class="progress-bar"
-                id="xpProgress"
-              ></div>
-
-            </div>
-
-          </div>
-
-          <div style="margin-top:18px">
-
-            <div class="muted" data-i18n="streak">
-              Streak
-            </div>
-
-            <div class="stat-value" id="settingsStreak">
-              0
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <div class="section-head">
-
-        <h2 data-i18n="account">
-          Account
-        </h2>
-
-      </div>
-
-      <div class="card">
-
-        <div class="item-top">
-
-          <div>
-
-            <h3 data-i18n="localAccount">
-              Local account
-            </h3>
-
-            <p data-i18n="localAccountText">
-              Your VISION data is stored privately in this browser.
-            </p>
-
-          </div>
-
-          <span class="tag">
-            💾 LocalStorage
-          </span>
-
-        </div>
-
-        <div style="margin-top:18px">
-
-          <button
-            class="btn btn-danger"
-            onclick="resetAllData()"
-            data-i18n="resetData"
-          >
-            Reset all data
-          </button>
-
-        </div>
-
-      </div>
-
-    </section>
-
-  </main>
+</main>
 
 </div>
 
 
-<!-- MOBILE NAV -->
+<!-- ======================================================
+     MOBILE NAV
+====================================================== -->
+
 <nav class="mobile-nav">
 
   <button
@@ -1450,7 +1689,10 @@ textarea{
 </nav>
 
 
-<!-- MODAL -->
+<!-- ======================================================
+     MODAL
+====================================================== -->
+
 <div id="modal" class="modal hidden">
 
   <div class="modal-box">
@@ -1482,17 +1724,13 @@ textarea{
 
 /* =========================================================
    VISION 2.0
+   FULL BILINGUAL ENGLISH / ARABIC
    LOCALSTORAGE ONLY
-   NO SUPABASE
-   NO API KEY
-   NO CHATGPT API COST
-
-   ChatGPT is opened with the user's VISION data
-   included in the generated prompt.
 ========================================================= */
 
 const STORAGE_KEY="visionAppDataV2";
 const LANGUAGE_KEY="visionLanguage";
+
 
 
 /* =========================================================
@@ -1518,13 +1756,16 @@ yourVision:"Your Vision",
 homeSubtitle:"One meaningful action at a time.",
 
 direction:"Direction",
-visionSubtitle:"Know where you're going before deciding what to do today.",
+visionSubtitle:
+"Know where you're going before deciding what to do today.",
 
 takeAction:"Take Action",
-planSubtitle:"Turn your vision into small actions you can repeat.",
+planSubtitle:
+"Turn your vision into small actions you can repeat.",
 
 lookBack:"Look Back",
-reflectionSubtitle:"Notice what is changing, not just what is unfinished.",
+reflectionSubtitle:
+"Notice what is changing, not just what is unfinished.",
 
 personalize:"Personalize",
 
@@ -1535,7 +1776,8 @@ todaysOnePercent:"Today's 1%",
 
 personalGrowth:"Personal growth",
 
-chooseOne:"Choose one small action that moves your life forward.",
+chooseOne:
+"Choose one small action that moves your life forward.",
 
 markComplete:"Mark complete",
 changeAction:"Change action",
@@ -1569,12 +1811,16 @@ completedActions:"Completed actions",
 reflectionsCount:"Reflections",
 growthLevel:"Growth level",
 
-progressOverPerfection:"Progress over perfection.",
+progressOverPerfection:
+"Progress over perfection.",
 
-journeyText:"Every completed action is evidence that you are moving.",
+journeyText:
+"Every completed action is evidence that you are moving.",
 
 actionEngine:"1% Action Engine",
-makeProgress:"Make progress smaller.",
+
+makeProgress:
+"Make progress smaller.",
 
 actionEngineText:
 "Choose a goal and VISION will help you create one realistic action for today.",
@@ -1601,8 +1847,10 @@ askChatGPT:"Ask ChatGPT",
 chatGPTNote:
 "Your VISION data will be included in the prompt sent to ChatGPT.",
 
-profile:"Profile",
+chatGPTDescription:
+"Use your VISION data for personalized coaching.",
 
+profile:"Profile",
 name:"Name",
 
 save:"Save",
@@ -1610,6 +1858,7 @@ save:"Save",
 yourProgress:"Your Progress",
 
 level:"Level",
+xp:"XP",
 streak:"Streak",
 
 dayStreak:"Day streak",
@@ -1622,6 +1871,8 @@ localAccount:"Local account",
 
 localAccountText:
 "Your VISION data is stored privately in this browser.",
+
+localStorage:"💾 LocalStorage",
 
 resetData:"Reset all data",
 
@@ -1647,6 +1898,8 @@ good:"Good",
 okay:"Okay",
 difficult:"Difficult",
 
+reflection:"Reflection",
+reflectionText:"What happened?",
 learned:"What did you learn?",
 
 actionPlaceholder:
@@ -1715,13 +1968,47 @@ toolSaved:
 visionSaved:
 "Vision saved.",
 
-deleted:"Deleted.",
+deleted:
+"Deleted.",
 
-welcome:"Welcome back",
+welcome:
+"Welcome back",
 
-levelUp:"You reached a new level! 🎉",
+levelUp:
+"You reached a new level! 🎉",
 
-completedDays:"completed days"
+completedDays:
+"completed days",
+
+noAction:
+"No 1% action is currently set.",
+
+language:
+"Language",
+
+english:
+"English",
+
+arabic:
+"العربية",
+
+url:
+"URL",
+
+open:
+"Open",
+
+personalGrowthAction:
+"Spend 15 minutes on one small action that moves your life forward.",
+
+goalAction:
+"Spend 15 minutes taking one small step toward",
+
+deleteQuestion:
+"Are you sure you want to delete this?",
+
+saved:
+"Saved."
 
 },
 
@@ -1746,17 +2033,17 @@ homeSubtitle:
 direction:"الاتجاه",
 
 visionSubtitle:
-"اعرف إلى أين تتجه قبل أن تقرر ماذا تفعل اليوم.",
+"اعرفي إلى أين تتجهين قبل أن تقرري ماذا تفعلين اليوم.",
 
-takeAction:"اتخذ خطوة",
+takeAction:"اتخذي خطوة",
 
 planSubtitle:
-"حوّل رؤيتك إلى خطوات صغيرة يمكنك تكرارها.",
+"حوّلي رؤيتك إلى خطوات صغيرة يمكنك تكرارها.",
 
 lookBack:"تأمل",
 
 reflectionSubtitle:
-"لاحظ ما يتغير، وليس فقط ما لم يكتمل.",
+"لاحظي ما يتغير، وليس فقط ما لم يكتمل.",
 
 personalize:"تخصيص",
 
@@ -1770,7 +2057,7 @@ personalGrowth:
 "النمو الشخصي",
 
 chooseOne:
-"اختر خطوة صغيرة تحرك حياتك إلى الأمام.",
+"اختاري خطوة صغيرة تحرك حياتك إلى الأمام.",
 
 markComplete:
 "تم الإنجاز",
@@ -1829,22 +2116,22 @@ progressOverPerfection:
 "التقدم أهم من الكمال.",
 
 journeyText:
-"كل خطوة مكتملة دليل على أنك تتحرك إلى الأمام.",
+"كل خطوة مكتملة دليل على أنك تتحركين إلى الأمام.",
 
 actionEngine:
 "محرك خطوة 1%",
 
 makeProgress:
-"اجعل التقدم أصغر.",
+"اجعلي التقدم أصغر.",
 
 actionEngineText:
-"اختر هدفاً وسيساعدك VISION على إنشاء خطوة واقعية لليوم.",
+"اختاري هدفاً وسيساعدك VISION على إنشاء خطوة واقعية لليوم.",
 
 chooseGoal:
-"اختر هدفاً",
+"اختاري هدفاً",
 
 whatCanYouDo:
-"ماذا يمكنك أن تفعل بشكل واقعي اليوم؟",
+"ماذا يمكنك أن تفعلي بشكل واقعي اليوم؟",
 
 createAction:
 "إنشاء خطوتي 1%",
@@ -1853,19 +2140,22 @@ coach:
 "مدرب رؤيتي",
 
 coachTitle:
-"تحتاج مساعدة في اختيار خطوتك؟",
+"تحتاجين مساعدة في اختيار خطوتك؟",
 
 coachDescription:
-"استخدم بيانات رؤيتك للحصول على محادثة إرشادية أكثر فائدة.",
+"استخدمي بيانات رؤيتك للحصول على محادثة إرشادية أكثر فائدة.",
 
 anotherQuestion:
 "سؤال آخر",
 
 askChatGPT:
-"اسأل ChatGPT",
+"اسألي ChatGPT",
 
 chatGPTNote:
 "سيتم تضمين بيانات VISION الخاصة بك في الرسالة المرسلة إلى ChatGPT.",
+
+chatGPTDescription:
+"استخدمي بيانات رؤيتك للحصول على إرشاد شخصي.",
 
 profile:
 "الملف الشخصي",
@@ -1881,6 +2171,9 @@ yourProgress:
 
 level:
 "المستوى",
+
+xp:
+"النقاط",
 
 streak:
 "السلسلة",
@@ -1899,6 +2192,9 @@ localAccount:
 
 localAccountText:
 "بيانات VISION الخاصة بك محفوظة بشكل خاص في هذا المتصفح.",
+
+localStorage:
+"💾 التخزين المحلي",
 
 resetData:
 "إعادة ضبط جميع البيانات",
@@ -1951,6 +2247,12 @@ okay:
 difficult:
 "صعب",
 
+reflection:
+"التأمل",
+
+reflectionText:
+"ماذا حدث؟",
+
 learned:
 "ماذا تعلمت؟",
 
@@ -1958,7 +2260,7 @@ actionPlaceholder:
 "مثال: خصصي 15 دقيقة...",
 
 habitPlaceholder:
-"مثال: المشي 20 دقيقة",
+"مثال: المشي لمدة 20 دقيقة",
 
 goalPlaceholder:
 "مثال: تطوير مسيرتي المهنية",
@@ -2030,7 +2332,37 @@ levelUp:
 "وصلتِ إلى مستوى جديد! 🎉",
 
 completedDays:
-"أيام مكتملة"
+"أيام مكتملة",
+
+noAction:
+"لا توجد خطوة 1% محددة حالياً.",
+
+language:
+"اللغة",
+
+english:
+"English",
+
+arabic:
+"العربية",
+
+url:
+"الرابط",
+
+open:
+"فتح",
+
+personalGrowthAction:
+"خصصي 15 دقيقة لخطوة صغيرة تحرك حياتك إلى الأمام.",
+
+goalAction:
+"خصصي 15 دقيقة لاتخاذ خطوة صغيرة نحو",
+
+deleteQuestion:
+"هل أنت متأكدة من حذف هذا العنصر؟",
+
+saved:
+"تم الحفظ."
 
 }
 
@@ -2208,6 +2540,7 @@ function applyLanguage(){
   document.documentElement.dir=
     lang==="ar"?"rtl":"ltr";
 
+
   document.querySelectorAll(
     "[data-i18n]"
   ).forEach(el=>{
@@ -2215,10 +2548,7 @@ function applyLanguage(){
     const key=el.dataset.i18n;
 
     if(T[lang][key]!==undefined){
-
-      el.textContent=
-        T[lang][key];
-
+      el.textContent=T[lang][key];
     }
 
   });
@@ -2232,10 +2562,7 @@ function applyLanguage(){
       el.dataset.i18nPlaceholder;
 
     if(T[lang][key]!==undefined){
-
-      el.placeholder=
-        T[lang][key];
-
+      el.placeholder=T[lang][key];
     }
 
   });
@@ -2247,7 +2574,35 @@ function applyLanguage(){
       :"VISION — 1% Better Every Day";
 
 
+  updateLanguageButtons();
+
   render();
+
+}
+
+
+function updateLanguageButtons(){
+
+  const label=
+    lang==="ar"
+      ?"English"
+      :"العربية";
+
+
+  const mobile=
+    document.getElementById(
+      "mobileLanguageButton"
+    );
+
+  const sidebar=
+    document.getElementById(
+      "sidebarLanguageButton"
+    );
+
+
+  if(mobile)mobile.textContent=label;
+
+  if(sidebar)sidebar.textContent=label;
 
 }
 
@@ -2375,6 +2730,7 @@ function formatDate(date){
         ?"ar-AE"
         :"en-US",
       {
+        year:"numeric",
         month:"short",
         day:"numeric"
       }
@@ -2401,6 +2757,13 @@ function escapeHTML(str){
 }
 
 
+function escapeAttribute(str){
+
+  return escapeHTML(str);
+
+}
+
+
 function uid(){
 
   return(
@@ -2422,9 +2785,7 @@ function toast(message){
 
   el.classList.add("show");
 
-  clearTimeout(
-    window.__toastTimer
-  );
+  clearTimeout(window.__toastTimer);
 
   window.__toastTimer=
     setTimeout(()=>{
@@ -2440,23 +2801,14 @@ function toast(message){
 
 function askChatGPT(){
 
-  /*
-    We intentionally build the prompt from the user's
-    VISION data.
-
-    Nothing is sent automatically to an API.
-    The user chooses to open ChatGPT.
-  */
-
-
   const vision=
     data.profile.vision||
-    "Not provided";
+    (lang==="ar"?"غير محددة":"Not provided");
 
 
   const visionDescription=
     data.profile.visionDescription||
-    "Not provided";
+    (lang==="ar"?"غير محدد":"Not provided");
 
 
   const goals=
@@ -2469,24 +2821,18 @@ function askChatGPT(){
             `- ${goal.title}`;
 
           if(goal.description){
-
             line+=
               `: ${goal.description}`;
-
           }
 
           if(goal.category){
-
             line+=
               ` [${goal.category}]`;
-
           }
 
           if(goal.deadline){
-
             line+=
-              ` — deadline: ${goal.deadline}`;
-
+              ` — ${lang==="ar"?"الموعد النهائي":"deadline"}: ${goal.deadline}`;
           }
 
           return line;
@@ -2494,7 +2840,9 @@ function askChatGPT(){
         })
         .join("\n")
 
-      :"No goals added yet.";
+      :(lang==="ar"
+        ?"لا توجد أهداف مضافة بعد."
+        :"No goals added yet.");
 
 
   const habits=
@@ -2507,10 +2855,8 @@ function askChatGPT(){
             `- ${habit.title}`;
 
           if(habit.description){
-
             line+=
               `: ${habit.description}`;
-
           }
 
           return line;
@@ -2518,18 +2864,22 @@ function askChatGPT(){
         })
         .join("\n")
 
-      :"No habits added yet.";
+      :(lang==="ar"
+        ?"لا توجد عادات مضافة بعد."
+        :"No habits added yet.");
 
 
   const currentAction=
     data.onePercent.text||
-    "No 1% action is currently set.";
+    t("noAction");
 
 
   const actionStatus=
     data.onePercent.completed
-      ?"Completed"
-      :"Not completed yet";
+      ?t("completed")
+      :lang==="ar"
+        ?"لم تكتمل بعد"
+        :"Not completed yet";
 
 
   const recentActions=
@@ -2546,7 +2896,9 @@ function askChatGPT(){
         })
         .join("\n")
 
-      :"No completed actions yet.";
+      :(lang==="ar"
+        ?"لا توجد خطوات مكتملة بعد."
+        :"No completed actions yet.");
 
 
   const reflections=
@@ -2560,17 +2912,13 @@ function askChatGPT(){
             `- ${reflection.date}: ${reflection.text}`;
 
           if(reflection.mood){
-
             line+=
-              ` | Mood: ${reflection.mood}`;
-
+              ` | ${lang==="ar"?"المشاعر":"Mood"}: ${t(reflection.mood)}`;
           }
 
           if(reflection.learned){
-
             line+=
-              ` | Learned: ${reflection.learned}`;
-
+              ` | ${lang==="ar"?"ما تعلمته":"Learned"}: ${reflection.learned}`;
           }
 
           return line;
@@ -2578,21 +2926,149 @@ function askChatGPT(){
         })
         .join("\n")
 
-      :"No reflections yet.";
+      :(lang==="ar"
+        ?"لا توجد تأملات بعد."
+        :"No reflections yet.");
 
 
-  const prompt=`
+  const prompt=
+    lang==="ar"
+
+    ?`
+
+أنا أستخدم تطبيقاً يسمى VISION.
+
+VISION مبني على فلسفة:
+"أفضل بنسبة 1% كل يوم."
+
+أريدك أن تتصرف كمدرب VISION عملي وشخصي.
+
+لا تعطيني نصائح تحفيزية عامة.
+
+استخدم بيانات VISION الفعلية أدناه لفهم وضعي الحالي ومساعدتي على تحديد خطوتي المهمة التالية بنسبة 1%.
+
+========================
+رؤيتي
+========================
+
+${vision}
+
+
+========================
+وصف رؤيتي
+========================
+
+${visionDescription}
+
+
+========================
+أهدافي
+========================
+
+${goals}
+
+
+========================
+خطوتي 1% اليوم
+========================
+
+${currentAction}
+
+الحالة:
+${actionStatus}
+
+
+========================
+عاداتي
+========================
+
+${habits}
+
+
+========================
+آخر الخطوات المكتملة
+========================
+
+${recentActions}
+
+
+========================
+آخر التأملات
+========================
+
+${reflections}
+
+
+========================
+تقدمي الحالي
+========================
+
+السلسلة:
+${data.streak}
+
+الخطوات المهمة المكتملة:
+${data.completedDays}
+
+النقاط:
+${data.xp}
+
+المستوى:
+${getLevel()}
+
+
+========================
+ما أريده منك
+========================
+
+1. انظري إلى بيانات VISION الفعلية بدلاً من إعطائي نصائح عامة.
+
+2. حددي أهم مجال يجب أن أركز عليه الآن.
+
+3. أعطيني خطوة واحدة واقعية بنسبة 1% يمكنني تنفيذها اليوم.
+
+4. اجعلي الخطوة محددة وصغيرة بما يكفي حتى لا أشعر بالإرهاق.
+
+5. إذا كانت خطوتي الحالية جيدة بالفعل، ساعديني على تحسينها بدلاً من استبدالها دون حاجة.
+
+6. لاحظي الأنماط في خطواتي المكتملة وتأملاتي.
+
+7. إذا كنت أتجنب شيئاً مهماً، أشيري إليه بلطف.
+
+8. لا تعطيني خطة إنتاجية ضخمة.
+
+9. لا تعطيني عشر خطوات.
+
+10. ركزي على الاستمرارية والتقدم الحقيقي.
+
+11. إذا لم تكن المعلومات كافية لإعطاء نصيحة جيدة، أخبريني بوضوح ما المعلومات الناقصة.
+
+يجب أن تكون إجابتك مثل مدرب شخصي يفهم رحلتي فعلاً.
+
+في النهاية اكتبي:
+
+خطوتي التالية 1%:
+[خطوة واحدة محددة]
+
+لماذا:
+[شرح قصير]
+
+نسخة أصغر اختيارية:
+[نسخة أسهل إذا كنت أعاني]
+
+`
+
+    :`
 
 I am using an app called VISION.
 
 VISION is based on the philosophy:
 "1% Better Every Day."
 
-I want you to act as my practical VISION Coach.
+I want you to act as my practical personal VISION Coach.
 
 Do NOT give me generic motivational advice.
 
-Use the information below to understand my current situation and help me decide my next meaningful 1% action.
+Use my actual VISION data below to understand my current situation and help me decide my next meaningful 1% action.
 
 ========================
 MY VISION
@@ -2706,27 +3182,85 @@ OPTIONAL SMALLER VERSION:
 
 
   /*
-    The ?q= parameter lets ChatGPT receive the
-    prepared prompt when supported by the current
-    ChatGPT web experience.
+    Reliable no-API-cost approach:
+    copy the personalized VISION prompt,
+    then open ChatGPT.
   */
 
-  const chatGPTURL=
-    "https://chatgpt.com/?q="+
-    encodeURIComponent(prompt);
-
+  copyText(prompt);
 
   window.open(
-    chatGPTURL,
+    "https://chatgpt.com/",
     "_blank",
     "noopener,noreferrer"
+  );
+
+  toast(
+    lang==="ar"
+      ?"تم نسخ بيانات رؤيتك. الصقيها في ChatGPT."
+      :"Your VISION context was copied. Paste it into ChatGPT."
   );
 
 }
 
 
+async function copyText(text){
+
+  try{
+
+    if(
+      navigator.clipboard &&
+      window.isSecureContext
+    ){
+
+      await navigator.clipboard.writeText(text);
+
+      return true;
+
+    }
+
+  }catch(e){
+
+    console.warn("Clipboard API failed",e);
+
+  }
+
+
+  try{
+
+    const textarea=
+      document.createElement("textarea");
+
+    textarea.value=text;
+
+    textarea.style.position="fixed";
+    textarea.style.opacity="0";
+    textarea.style.pointerEvents="none";
+
+    document.body.appendChild(textarea);
+
+    textarea.focus();
+    textarea.select();
+
+    document.execCommand("copy");
+
+    textarea.remove();
+
+    return true;
+
+  }catch(e){
+
+    console.error("Copy failed",e);
+
+    return false;
+
+  }
+
+}
+
+
 /* =========================================================
-   1% ACTION ENGINE
+   COACH QUESTIONS
 ========================================================= */
 
 const coachQuestions=[
@@ -2779,15 +3313,28 @@ function newCoachQuestion(){
       )
     ];
 
-  document.getElementById(
-    "coachQuestion"
-  ).textContent=
-    lang==="ar"
-      ?question.ar
-      :question.en;
+
+  const el=
+    document.getElementById(
+      "coachQuestion"
+    );
+
+
+  if(el){
+
+    el.textContent=
+      lang==="ar"
+        ?question.ar
+        :question.en;
+
+  }
 
 }
 
+
+/* =========================================================
+   1% ACTION ENGINE
+========================================================= */
 
 function generateOnePercent(){
 
@@ -2819,18 +3366,14 @@ function generateOnePercent(){
       text=
         lang==="ar"
 
-          ?`خذي خطوة صغيرة لمدة 15 دقيقة نحو "${goal.title}".`
+          ?`${t("goalAction")} "${goal.title}".`
 
-          :`Spend 15 minutes taking one small step toward "${goal.title}".`;
+          :`${t("goalAction")} "${goal.title}".`;
 
     }else{
 
       text=
-        lang==="ar"
-
-          ?"اختاري خطوة صغيرة لمدة 15 دقيقة تحرك حياتك إلى الأمام."
-
-          :"Spend 15 minutes on one small action that moves your life forward.";
+        t("personalGrowthAction");
 
     }
 
@@ -2860,6 +3403,10 @@ function generateOnePercent(){
 
 }
 
+
+/* =========================================================
+   DAILY ACTION
+========================================================= */
 
 function ensureTodayAction(){
 
@@ -3031,7 +3578,7 @@ function render(){
   document.getElementById(
     "homeGreeting"
   ).textContent=
-    `${t("welcome")}, ${data.profile.name||"there"} 🌱`;
+    `${t("welcome")}, ${data.profile.name||"User"} 🌱`;
 
 
   document.getElementById(
@@ -3081,6 +3628,8 @@ function render(){
   renderEngineGoals();
 
   renderSettings();
+
+  newCoachQuestion();
 
 }
 
@@ -3453,12 +4002,14 @@ function renderGoals(){
 
               <button
                 onclick="editGoal('${goal.id}')"
+                title="${escapeAttribute(t("edit"))}"
               >
                 ✏️
               </button>
 
               <button
                 onclick="deleteGoal('${goal.id}')"
+                title="${escapeAttribute(t("delete"))}"
               >
                 🗑️
               </button>
@@ -3466,6 +4017,7 @@ function renderGoals(){
             </div>
 
           </div>
+
 
           <div
             style="
@@ -3493,7 +4045,7 @@ function renderGoals(){
               ?`
                 <span class="tag">
                   📅 ${escapeHTML(
-                    goal.deadline
+                    formatDate(goal.deadline)
                   )}
                 </span>
               `
@@ -3564,6 +4116,7 @@ function renderVisionBoard(){
 
               <button
                 onclick="deleteVisionBoard('${item.id}')"
+                title="${escapeAttribute(t("delete"))}"
               >
                 🗑️
               </button>
@@ -3646,18 +4199,23 @@ function renderHabits(){
 
                 <button
                   onclick="toggleHabit('${habit.id}')"
+                  title="${escapeAttribute(
+                    done?t("undo"):t("markComplete")
+                  )}"
                 >
                   ${done?"✓":"○"}
                 </button>
 
                 <button
                   onclick="editHabit('${habit.id}')"
+                  title="${escapeAttribute(t("edit"))}"
                 >
                   ✏️
                 </button>
 
                 <button
                   onclick="deleteHabit('${habit.id}')"
+                  title="${escapeAttribute(t("delete"))}"
                 >
                   🗑️
                 </button>
@@ -3675,7 +4233,9 @@ function renderHabits(){
                     ?escapeHTML(
                       t("completed")
                     )
-                    :escapeHTML(t("today"))
+                    :escapeHTML(
+                      t("today")
+                    )
                 }
 
               </span>
@@ -3737,11 +4297,9 @@ function renderReflections(){
               </h3>
 
               <p style="margin-top:5px">
-
                 ${escapeHTML(
                   reflection.text
                 )}
-
               </p>
 
             </div>
@@ -3750,6 +4308,7 @@ function renderReflections(){
 
               <button
                 onclick="deleteReflection('${reflection.id}')"
+                title="${escapeAttribute(t("delete"))}"
               >
                 🗑️
               </button>
@@ -3761,7 +4320,6 @@ function renderReflections(){
 
           ${
             reflection.mood
-
             ?`
               <div style="margin-top:12px">
 
@@ -3789,7 +4347,6 @@ function renderReflections(){
 
           ${
             reflection.learned
-
             ?`
               <div style="margin-top:12px">
 
@@ -3935,13 +4492,9 @@ function renderTools(){
         </strong>
 
         <p>
-          ${
-            lang==="ar"
-
-            ?"استخدم بيانات رؤيتي للحصول على إرشاد شخصي."
-
-            :"Use your VISION data for personalized coaching."
-          }
+          ${escapeHTML(
+            t("chatGPTDescription")
+          )}
         </p>
 
       </div>
@@ -4007,10 +4560,12 @@ function renderTools(){
                   <button
                     onclick="
                       window.open(
-                        '${escapeHTML(tool.url)}',
-                        '_blank'
+                        ${JSON.stringify(tool.url)},
+                        '_blank',
+                        'noopener,noreferrer'
                       )
                     "
+                    title="${escapeAttribute(t("open"))}"
                   >
                     ↗️
                   </button>
@@ -4020,6 +4575,7 @@ function renderTools(){
 
               <button
                 onclick="deleteTool('${tool.id}')"
+                title="${escapeAttribute(t("delete"))}"
               >
                 🗑️
               </button>
@@ -4067,7 +4623,7 @@ function renderEngineGoals(){
       data.goals
         .map(goal=>`
 
-          <option value="${goal.id}">
+          <option value="${escapeAttribute(goal.id)}">
             ${escapeHTML(
               goal.title
             )}
@@ -4099,22 +4655,36 @@ function renderEngineGoals(){
 
 function renderSettings(){
 
-  document.getElementById(
-    "profileName"
-  ).value=
-    data.profile.name||"";
+  const name=
+    document.getElementById(
+      "profileName"
+    );
+
+  const vision=
+    document.getElementById(
+      "profileVision"
+    );
+
+  const description=
+    document.getElementById(
+      "profileVisionDescription"
+    );
 
 
-  document.getElementById(
-    "profileVision"
-  ).value=
-    data.profile.vision||"";
+  if(name){
+    name.value=
+      data.profile.name||"";
+  }
 
+  if(vision){
+    vision.value=
+      data.profile.vision||"";
+  }
 
-  document.getElementById(
-    "profileVisionDescription"
-  ).value=
-    data.profile.visionDescription||"";
+  if(description){
+    description.value=
+      data.profile.visionDescription||"";
+  }
 
 
   document.getElementById(
@@ -4242,10 +4812,10 @@ function openGoalModal(id=null){
 
         <input
           id="goalTitle"
-          value="${escapeHTML(
+          value="${escapeAttribute(
             goal?.title||""
           )}"
-          placeholder="${escapeHTML(
+          placeholder="${escapeAttribute(
             t("goalPlaceholder")
           )}"
         >
@@ -4280,7 +4850,7 @@ function openGoalModal(id=null){
 
         <input
           id="goalCategory"
-          value="${escapeHTML(
+          value="${escapeAttribute(
             goal?.category||""
           )}"
         >
@@ -4299,7 +4869,7 @@ function openGoalModal(id=null){
         <input
           id="goalDeadline"
           type="date"
-          value="${escapeHTML(
+          value="${escapeAttribute(
             goal?.deadline||""
           )}"
         >
@@ -4368,9 +4938,7 @@ function saveGoal(id){
       );
 
     if(index>=0){
-
       data.goals[index]=goal;
-
     }
 
   }else{
@@ -4401,7 +4969,7 @@ function editGoal(id){
 function deleteGoal(id){
 
   if(!confirm(
-    t("delete")+"?"
+    t("deleteQuestion")
   ))return;
 
 
@@ -4451,8 +5019,11 @@ function editMainVision(){
 
         <input
           id="visionTitle"
-          value="${escapeHTML(
+          value="${escapeAttribute(
             data.profile.vision||""
+          )}"
+          placeholder="${escapeAttribute(
+            t("visionPlaceholder")
           )}"
         >
 
@@ -4469,6 +5040,9 @@ function editMainVision(){
 
         <textarea
           id="visionDesc"
+          placeholder="${escapeAttribute(
+            t("description")
+          )}"
         >${escapeHTML(
           data.profile.visionDescription||""
         )}</textarea>
@@ -4548,7 +5122,7 @@ function openVisionBoardModal(){
 
         <input
           id="boardTitle"
-          placeholder="${escapeHTML(
+          placeholder="${escapeAttribute(
             t("visionPlaceholder")
           )}"
         >
@@ -4566,6 +5140,9 @@ function openVisionBoardModal(){
 
         <textarea
           id="boardDescription"
+          placeholder="${escapeAttribute(
+            t("description")
+          )}"
         ></textarea>
 
       </div>
@@ -4631,7 +5208,7 @@ function saveVisionBoard(){
 function deleteVisionBoard(id){
 
   if(!confirm(
-    t("delete")+"?"
+    t("deleteQuestion")
   ))return;
 
 
@@ -4682,10 +5259,10 @@ function openHabitModal(id=null){
 
         <input
           id="habitTitle"
-          value="${escapeHTML(
+          value="${escapeAttribute(
             habit?.title||""
           )}"
-          placeholder="${escapeHTML(
+          placeholder="${escapeAttribute(
             t("habitPlaceholder")
           )}"
         >
@@ -4703,6 +5280,9 @@ function openHabitModal(id=null){
 
         <textarea
           id="habitDescription"
+          placeholder="${escapeAttribute(
+            t("description")
+          )}"
         >${escapeHTML(
           habit?.description||""
         )}</textarea>
@@ -4761,9 +5341,7 @@ function saveHabit(id){
       );
 
     if(index>=0){
-
       data.habits[index]=habit;
-
     }
 
   }else{
@@ -4794,7 +5372,7 @@ function editHabit(id){
 function deleteHabit(id){
 
   if(!confirm(
-    t("delete")+"?"
+    t("deleteQuestion")
   ))return;
 
 
@@ -4808,9 +5386,7 @@ function deleteHabit(id){
     data.habitCompletions
   )
   .filter(
-    key=>key.startsWith(
-      id+"_"
-    )
+    key=>key.startsWith(id+"_")
   )
   .forEach(
     key=>{
@@ -4907,13 +5483,13 @@ function openReflectionModal(){
 
         <label>
           ${escapeHTML(
-            t("reflectionSubtitle")
+            t("reflectionText")
           )}
         </label>
 
         <textarea
           id="reflectionText"
-          placeholder="${escapeHTML(
+          placeholder="${escapeAttribute(
             t("reflectionPlaceholder")
           )}"
         ></textarea>
@@ -4931,6 +5507,9 @@ function openReflectionModal(){
 
         <textarea
           id="reflectionLearned"
+          placeholder="${escapeAttribute(
+            t("learned")
+          )}"
         ></textarea>
 
       </div>
@@ -5005,7 +5584,7 @@ function saveReflection(){
 function deleteReflection(id){
 
   if(!confirm(
-    t("delete")+"?"
+    t("deleteQuestion")
   ))return;
 
 
@@ -5046,7 +5625,7 @@ function openToolModal(){
 
         <input
           id="toolTitle"
-          placeholder="${escapeHTML(
+          placeholder="${escapeAttribute(
             t("toolPlaceholder")
           )}"
         >
@@ -5064,6 +5643,9 @@ function openToolModal(){
 
         <textarea
           id="toolDescription"
+          placeholder="${escapeAttribute(
+            t("description")
+          )}"
         ></textarea>
 
       </div>
@@ -5072,7 +5654,9 @@ function openToolModal(){
       <div class="form-group">
 
         <label>
-          URL
+          ${escapeHTML(
+            t("url")
+          )}
         </label>
 
         <input
@@ -5149,7 +5733,7 @@ function saveTool(){
 function deleteTool(id){
 
   if(!confirm(
-    t("delete")+"?"
+    t("deleteQuestion")
   ))return;
 
 
@@ -5235,6 +5819,40 @@ function resetAllData(){
   showPage("home");
 
 }
+
+
+/* =========================================================
+   MODAL CLICK OUTSIDE
+========================================================= */
+
+document
+  .getElementById("modal")
+  .addEventListener(
+    "click",
+    function(e){
+
+      if(e.target===this){
+        closeModal();
+      }
+
+    }
+  );
+
+
+/* =========================================================
+   ESC KEY
+========================================================= */
+
+document.addEventListener(
+  "keydown",
+  function(e){
+
+    if(e.key==="Escape"){
+      closeModal();
+    }
+
+  }
+);
 
 
 /* =========================================================
