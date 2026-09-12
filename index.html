@@ -997,6 +997,67 @@ select:focus{
   }
 }
 
+
+/* =========================
+   VISION ENHANCEMENTS
+========================= */
+.coach-card{overflow:hidden}
+.coach-live{font-size:11px;color:var(--muted);font-weight:600}
+.coach-box{margin:0!important}
+.section-help{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.upload-btn{position:relative;overflow:hidden;cursor:pointer;white-space:nowrap}
+.upload-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.vision-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vision-image-card{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface2)}
+.vision-image-card img{width:100%;height:190px;object-fit:cover;display:block}
+.vision-image-body{padding:10px;display:grid;gap:8px}
+.vision-image-body input{font-size:13px}
+.vision-empty{grid-column:1/-1;padding:30px 15px}
+.empty-icon{font-size:30px;margin-bottom:8px}
+
+@media(max-width:850px){
+  .vision-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topbar-actions{gap:6px}
+  .topbar-actions .icon-btn{min-width:38px}
+}
+
+@media(max-width:550px){
+  body{overflow-x:hidden}
+  .app,.main,.content{min-width:0;width:100%}
+  .topbar{height:58px;padding:0 12px}
+  .topbar-actions{margin-inline-start:auto}
+  .content{padding:14px 12px 28px}
+  .page-header h1{font-size:27px;line-height:1.15}
+  .page-header p{font-size:14px}
+  .hero{padding:18px;border-radius:18px}
+  .hero h1{font-size:28px;line-height:1.15}
+  .hero p{font-size:14px}
+  .section-title{align-items:flex-start;gap:10px}
+  .section-title h2,.section-title h3{font-size:17px}
+  .grid-4,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stat-card{min-width:0}
+  .stat-label{font-size:10px}
+  .stat-value{font-size:23px}
+  .stat-sub{font-size:11px;line-height:1.35}
+  .card{padding:15px;border-radius:16px}
+  .one-percent{padding:16px}
+  .action-text{font-size:17px;line-height:1.45}
+  .moods{display:grid!important;grid-template-columns:repeat(5,1fr);gap:5px!important}
+  .mood{padding:8px 3px!important;font-size:11px}
+  .mood span{display:block;margin-top:3px}
+  input,textarea,select{font-size:16px!important;max-width:100%}
+  textarea{min-height:105px}
+  .btn{max-width:100%;white-space:normal}
+  .vision-board{grid-template-columns:1fr 1fr;gap:9px}
+  .vision-image-card img{height:135px}
+  .vision-image-body{padding:8px}
+  .vision-image-body .btn{font-size:11px;padding:7px}
+  .upload-btn{font-size:12px;padding:8px 10px}
+  .coach-live{display:none}
+  .toast-container{right:10px;left:10px;bottom:10px}
+  [dir="rtl"] .toast-container{left:10px;right:10px}
+}
+
 /* =========================
    MOBILE
 ========================= */
@@ -1092,7 +1153,7 @@ select:focus{
     display:none;
   }
 }
-</style>
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.modal-actions .btn{flex:1;min-width:140px}</style>
 </head>
 
 <body>
@@ -1286,13 +1347,7 @@ select:focus{
       <button
         data-page="goals"
         onclick="navigate('goals')">
-        🎯 <span data-i18n="goalsHabits">Goals & Habits</span>
-      </button>
-
-      <button
-        data-page="reflection"
-        onclick="navigate('reflection')">
-        🌱 <span data-i18n="reflectionCoach">Reflection & Coach</span>
+        🎯 <span data-i18n="plan">Plan</span>
       </button>
 
       <button
@@ -1363,7 +1418,7 @@ select:focus{
       <div class="topbar-actions">
 
         <button
-          class="icon-btn desktop-only"
+          class="icon-btn"
           onclick="toggleLanguage()">
           文
         </button>
@@ -1426,6 +1481,15 @@ select:focus{
 
           </div>
 
+        </div>
+
+        <!-- SMART COACH -->
+        <div class="card coach-card" style="margin-bottom:20px">
+          <div class="section-title">
+            <h2>🧭 <span data-i18n="smartCoach">VISION Coach</span></h2>
+            <span class="coach-live" data-i18n="coachLocalShort">Works with your VISION data</span>
+          </div>
+          <div id="homeCoachContent"></div>
         </div>
 
 
@@ -1906,6 +1970,21 @@ select:focus{
 
         </div>
 
+        <!-- VISUALIZATION / VISION BOARD -->
+        <div class="card vision-board-card" style="margin-top:18px">
+          <div class="section-title">
+            <div>
+              <h2>🖼️ <span data-i18n="visualize">Visualize Your Future</span></h2>
+              <p class="section-help" data-i18n="visualizeHelp">Add a few images that represent the life you are building. They stay on this device.</p>
+            </div>
+            <label class="btn btn-primary btn-small upload-btn">
+              + <span data-i18n="addImage">Add image</span>
+              <input id="visionImageInput" type="file" accept="image/*" multiple onchange="addVisionImages(event)">
+            </label>
+          </div>
+          <div id="visionBoard" class="vision-board"></div>
+        </div>
+
       </section>
 
 
@@ -1917,13 +1996,17 @@ select:focus{
 
         <div class="page-header">
 
-          <h1 data-i18n="goalsHabits">
-            Goals & Habits
+          <h1 data-i18n="plan">
+            Plan
           </h1>
 
-          <p data-i18n="goalsIntro">
-            Turn your vision into concrete milestones and repeatable actions.
+          <p data-i18n="planIntro">
+            Turn your vision into goals, habits and small daily progress.
           </p>
+
+          <button class="btn btn-secondary btn-small" onclick="navigate('reflection')">
+            ✍ <span data-i18n="openReflection">Reflect</span>
+          </button>
 
         </div>
 
@@ -2461,6 +2544,7 @@ let authMode = "signup";
 let selectedMood = "";
 let editingGoalId = null;
 let editingHabitId = null;
+let editingReflectionId = null;
 
 
 /* =========================================================
@@ -2550,6 +2634,14 @@ const translations = {
     completeOnePercent:"Complete my 1%",
 
     edit:"Edit",
+    delete:"Delete",
+    editReflection:"Edit Reflection",
+    deleteReflection:"Delete Reflection",
+    deleteReflectionConfirm:"Delete this reflection?",
+    reflectionDeleted:"Reflection deleted.",
+    deleteOnePercent:"Delete 1% action",
+    deleteOnePercentConfirm:"Delete today's 1% action?",
+    onePercentDeleted:"Your 1% action was deleted.",
 
     setMyOnePercent:"Set my 1%",
 
@@ -2620,6 +2712,34 @@ const translations = {
 
     visionRuleText:
       "You don't need to transform your entire life today. You need to identify one meaningful action that moves you slightly closer to the person and life you want.",
+
+    plan:"Plan",
+
+    planIntro:
+      "Turn your vision into goals, habits and small daily progress.",
+
+    openReflection:"Reflect",
+
+    smartCoach:"VISION Coach",
+
+    coachLocalShort:"Works with your VISION data",
+
+    visualize:"Visualize Your Future",
+
+    visualizeHelp:
+      "Add a few images that represent the life you are building. They stay on this device.",
+
+    addImage:"Add image",
+
+    removeImage:"Remove",
+
+    imageCaption:"What does this represent?",
+
+    imageSaved:"Image added to your vision board.",
+
+    imageTooLarge:"This image is too large. Please choose a smaller image.",
+
+    noVisionImages:"Your vision board is empty. Add images that make your future feel real.",
 
     goalsIntro:
       "Turn your vision into concrete milestones and repeatable actions.",
@@ -3018,6 +3138,14 @@ const translations = {
     completeOnePercent:"أنجز خطوتي ١٪",
 
     edit:"تعديل",
+    delete:"حذف",
+    editReflection:"تعديل التأمل",
+    deleteReflection:"حذف التأمل",
+    deleteReflectionConfirm:"هل تريد حذف هذا التأمل؟",
+    reflectionDeleted:"تم حذف التأمل.",
+    deleteOnePercent:"حذف خطوة ١٪",
+    deleteOnePercentConfirm:"هل تريد حذف خطوة ١٪ لليوم؟",
+    onePercentDeleted:"تم حذف خطوة ١٪.",
 
     setMyOnePercent:"حدد خطوتي ١٪",
 
@@ -3088,6 +3216,34 @@ const translations = {
 
     visionRuleText:
       "لا تحتاج إلى تغيير حياتك بالكامل اليوم. تحتاج فقط إلى تحديد خطوة واحدة ذات معنى تقربك قليلاً من الشخص والحياة التي تريدها.",
+
+    plan:"الخطة",
+
+    planIntro:
+      "حوّل رؤيتك إلى أهداف وعادات وتقدّم يومي صغير.",
+
+    openReflection:"تأمل",
+
+    smartCoach:"مدرب رؤيتي",
+
+    coachLocalShort:"يعمل باستخدام بيانات رؤيتك",
+
+    visualize:"تخيّل مستقبلك",
+
+    visualizeHelp:
+      "أضف بعض الصور التي تمثل الحياة التي تبنيها. ستبقى على هذا الجهاز.",
+
+    addImage:"إضافة صورة",
+
+    removeImage:"حذف",
+
+    imageCaption:"ماذا تمثل هذه الصورة؟",
+
+    imageSaved:"تمت إضافة الصورة إلى لوحة رؤيتك.",
+
+    imageTooLarge:"الصورة كبيرة جداً. اختر صورة أصغر.",
+
+    noVisionImages:"لوحة رؤيتك فارغة. أضف صوراً تجعل مستقبلك أكثر واقعية.",
 
     goalsIntro:
       "حوّل رؤيتك إلى مراحل واضحة وأفعال قابلة للتكرار.",
@@ -3515,7 +3671,8 @@ function defaultData(){
       statement:"",
       why:"",
       future:"",
-      values:""
+      values:"",
+      images:[]
     },
 
     goals:[],
@@ -3617,7 +3774,8 @@ function normalizeData(d){
 
     vision:{
       ...fresh.vision,
-      ...(d.vision || {})
+      ...(d.vision || {}),
+      images:Array.isArray(d.vision?.images) ? d.vision.images : []
     },
 
     settings:{
@@ -3772,6 +3930,17 @@ function applyTranslations(){
   document.getElementById("philosophyText")
     .textContent =
       t("philosophyText");
+
+  const explicit = {
+    topbarTitle: null,
+    heroSmall: "yourJourney",
+    onePercentBadge: "onePercentAction",
+    northStarBadge: "northStar"
+  };
+
+  Object.entries(explicit).forEach(([id,key]) => {
+    if(key){ const el=document.getElementById(id); if(el) el.textContent=t(key); }
+  });
 
 
   document.getElementById("languageButtonText")
@@ -4136,8 +4305,8 @@ function updatePageTitle(){
     },
 
     goals:{
-      en:"Goals & Habits",
-      ar:"الأهداف والعادات"
+      en:"Plan",
+      ar:"الخطة"
     },
 
     reflection:{
@@ -4239,6 +4408,90 @@ function renderVision(){
       data.vision.why
       || t("visionWhyEmpty");
 
+  renderVisionBoard();
+
+}
+
+
+/* =========================================================
+   VISUALIZATION / VISION BOARD
+========================================================= */
+
+function compressVisionImage(file){
+  return new Promise((resolve,reject)=>{
+    if(!file || !file.type.startsWith("image/")) return reject(new Error("image"));
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const max=1200;
+        const scale=Math.min(1,max/Math.max(img.width,img.height));
+        const canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        const ctx=canvas.getContext("2d");
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",.78));
+      };
+      img.onerror=reject;
+      img.src=reader.result;
+    };
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function addVisionImages(event){
+  const files=[...(event.target.files||[])];
+  for(const file of files){
+    try{
+      const src=await compressVisionImage(file);
+      const item={id:Date.now()+Math.random().toString(16).slice(2),src,caption:""};
+      data.vision.images.push(item);
+      try{ saveData(); }
+      catch(e){
+        data.vision.images=data.vision.images.filter(x=>x.id!==item.id);
+        toast(t("imageTooLarge"));
+        break;
+      }
+    }catch(e){
+      toast(t("imageTooLarge"));
+    }
+  }
+  event.target.value="";
+  renderVisionBoard();
+}
+
+function updateVisionImageCaption(id,value){
+  const item=data.vision.images.find(x=>x.id===id);
+  if(!item) return;
+  item.caption=value.trim();
+  saveData();
+}
+
+function removeVisionImage(id){
+  data.vision.images=data.vision.images.filter(x=>x.id!==id);
+  saveData();
+  renderVisionBoard();
+}
+
+function renderVisionBoard(){
+  const board=document.getElementById("visionBoard");
+  if(!board) return;
+  const images=Array.isArray(data.vision.images)?data.vision.images:[];
+  if(!images.length){
+    board.innerHTML=`<div class="empty-state vision-empty"><div class="empty-icon">🖼️</div><p>${escapeHtml(t("noVisionImages"))}</p></div>`;
+    return;
+  }
+  board.innerHTML=images.map(item=>`
+    <article class="vision-image-card">
+      <img src="${item.src}" alt="">
+      <div class="vision-image-body">
+        <input value="${escapeAttr(item.caption||"")}" placeholder="${escapeAttr(t("imageCaption"))}" onchange="updateVisionImageCaption('${item.id}',this.value)">
+        <button class="btn btn-ghost btn-small" onclick="removeVisionImage('${item.id}')">× ${escapeHtml(t("removeImage"))}</button>
+      </div>
+    </article>
+  `).join("");
 }
 
 
@@ -4330,6 +4583,15 @@ function saveOnePercent(){
 }
 
 
+function deleteOnePercent(){
+  if(!data.onePercent || !data.onePercent.action) return;
+  if(!confirm(t("deleteOnePercentConfirm"))) return;
+  data.onePercent = {action:"", date:"", completed:false};
+  saveData();
+  renderAll();
+  toast(t("onePercentDeleted"));
+}
+
 function completeOnePercent(){
 
   if(!data.onePercent.action){
@@ -4339,6 +4601,8 @@ function completeOnePercent(){
     return;
 
   }
+
+  renderCoach();
 
   const today =
     localDateKey();
@@ -5063,110 +5327,62 @@ function selectMood(mood,button){
 }
 
 
+function openReflectionEdit(id){
+  const reflection=data.reflections.find(r=>r.id===id);
+  if(!reflection) return;
+  editingReflectionId=id;
+  selectedMood=reflection.mood||"";
+  document.getElementById("modalTitle").textContent=t("editReflection");
+  document.getElementById("modalBody").innerHTML=`
+    <div class="form-group"><label>${t("howFeeling")}</label>
+      <div class="mood-grid">
+        ${[["great","😄",t("moodGreat")],["good","🙂",t("moodGood")],["okay","😐",t("moodOkay")],["low","😔",t("moodLow")],["difficult","😣",t("moodDifficult")]].map(([m,e,l])=>`<button type="button" class="mood ${selectedMood===m?"selected":""}" onclick="selectMood('${m}',this)"><span>${e}</span><small>${l}</small></button>`).join("")}
+      </div>
+    </div>
+    <div class="form-group"><label>${t("win")}</label><textarea id="editReflectionWin">${escapeHtml(reflection.win||"")}</textarea></div>
+    <div class="form-group"><label>${t("challenge")}</label><textarea id="editReflectionChallenge">${escapeHtml(reflection.challenge||"")}</textarea></div>
+    <div class="form-group"><label>${t("lesson")}</label><textarea id="editReflectionLesson">${escapeHtml(reflection.lesson||"")}</textarea></div>
+    <div class="form-group"><label>${t("gratitude")}</label><textarea id="editReflectionGratitude">${escapeHtml(reflection.gratitude||"")}</textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="saveReflectionEdit()">✓ ${t("saveReflection")}</button>
+      <button class="btn btn-ghost" onclick="deleteReflection('${id}')">× ${t("delete")}</button>
+    </div>`;
+  openModal();
+}
+
+function saveReflectionEdit(){
+  if(!editingReflectionId) return;
+  const r=data.reflections.find(x=>x.id===editingReflectionId);
+  if(!r) return;
+  r.mood=selectedMood||"";
+  r.win=document.getElementById("editReflectionWin").value.trim();
+  r.challenge=document.getElementById("editReflectionChallenge").value.trim();
+  r.lesson=document.getElementById("editReflectionLesson").value.trim();
+  r.gratitude=document.getElementById("editReflectionGratitude").value.trim();
+  if(!r.mood&&!r.win&&!r.challenge&&!r.lesson&&!r.gratitude){toast(t("reflectionRequired"));return;}
+  saveData(); editingReflectionId=null; selectedMood=""; closeModal(); renderAll(); toast(t("reflectionSaved"));
+}
+
+function deleteReflection(id){
+  if(!confirm(t("deleteReflectionConfirm"))) return;
+  const r=data.reflections.find(x=>x.id===id);
+  data.reflections=data.reflections.filter(x=>x.id!==id);
+  if(r && data.gamification && Array.isArray(data.gamification.reflectionDates)){
+    if(!data.reflections.some(x=>x.date===r.date)) data.gamification.reflectionDates=data.gamification.reflectionDates.filter(d=>d!==r.date);
+  }
+  saveData(); editingReflectionId=null; selectedMood=""; closeModal(); renderAll(); toast(t("reflectionDeleted"));
+}
+
 function saveReflection(){
-
-  const today =
-    localDateKey();
-
-  const reflection = {
-
-    id:crypto.randomUUID(),
-
-    date:today,
-
-    mood:selectedMood,
-
-    win:
-      document.getElementById(
-        "reflectionWin"
-      ).value.trim(),
-
-    challenge:
-      document.getElementById(
-        "reflectionChallenge"
-      ).value.trim(),
-
-    lesson:
-      document.getElementById(
-        "reflectionLesson"
-      ).value.trim(),
-
-    gratitude:
-      document.getElementById(
-        "reflectionGratitude"
-      ).value.trim()
-
-  };
-
-
-  if(
-    !reflection.mood &&
-    !reflection.win &&
-    !reflection.challenge &&
-    !reflection.lesson &&
-    !reflection.gratitude
-  ){
-
-    toast(
-      t("reflectionRequired")
-    );
-
-    return;
-
-  }
-
-
-  data.reflections.unshift(
-    reflection
-  );
-
-
-  if(
-    !data.gamification
-      .reflectionDates
-      .includes(today)
-  ){
-
-    data.gamification
-      .reflectionDates
-      .push(today);
-
-    awardXP(15);
-
-  }
-
-
-  updateStreak();
-
-  saveData();
-
-  selectedMood = "";
-
-  document.getElementById(
-    "reflectionWin"
-  ).value = "";
-
-  document.getElementById(
-    "reflectionChallenge"
-  ).value = "";
-
-  document.getElementById(
-    "reflectionLesson"
-  ).value = "";
-
-  document.getElementById(
-    "reflectionGratitude"
-  ).value = "";
-
-  document.querySelectorAll(".mood")
-    .forEach(
-      b => b.classList.remove("selected")
-    );
-
-  renderAll();
-
-  toastXP(15);
-
+  const today=localDateKey();
+  const reflection={id:crypto.randomUUID(),date:today,mood:selectedMood,win:document.getElementById("reflectionWin").value.trim(),challenge:document.getElementById("reflectionChallenge").value.trim(),lesson:document.getElementById("reflectionLesson").value.trim(),gratitude:document.getElementById("reflectionGratitude").value.trim()};
+  if(!reflection.mood&&!reflection.win&&!reflection.challenge&&!reflection.lesson&&!reflection.gratitude){toast(t("reflectionRequired"));return;}
+  data.reflections.unshift(reflection);
+  if(!data.gamification.reflectionDates.includes(today)){data.gamification.reflectionDates.push(today);awardXP(15);}
+  updateStreak(); saveData(); selectedMood="";
+  ["reflectionWin","reflectionChallenge","reflectionLesson","reflectionGratitude"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+  document.querySelectorAll(".mood").forEach(b=>b.classList.remove("selected"));
+  renderAll(); toastXP(15);
 }
 
 
@@ -5299,7 +5515,7 @@ function renderCoach(){
 
   const container =
     document.getElementById(
-      "coachContent"
+      "homeCoachContent"
     );
 
   if(!container) return;
@@ -5418,6 +5634,10 @@ function renderHome(){
         <div class="completed-message">
           ✓ ${t("onePercentCompleted")}
         </div>
+        <div style="margin-top:10px">
+          <button class="btn btn-ghost btn-small" onclick="openOnePercentModal()">✎ ${t("edit")}</button>
+          <button class="btn btn-ghost btn-small" onclick="deleteOnePercent()" style="margin-inline-start:7px">× ${t("delete")}</button>
+        </div>
 
       `;
 
@@ -5441,9 +5661,13 @@ function renderHome(){
           class="btn btn-ghost btn-small"
           onclick="openOnePercentModal()"
           style="margin-inline-start:7px">
-
-          ${t("edit")}
-
+          ✎ ${t("edit")}
+        </button>
+        <button
+          class="btn btn-ghost btn-small"
+          onclick="deleteOnePercent()"
+          style="margin-inline-start:7px">
+          × ${t("delete")}
         </button>
 
       `;
@@ -6356,6 +6580,11 @@ function renderReflectionHistory(){
                     : ""
                 }
 
+              </div>
+
+              <div class="item-actions">
+                <button class="btn btn-ghost btn-small" onclick="openReflectionEdit('${r.id}')">✎ ${t("edit")}</button>
+                <button class="btn btn-ghost btn-small" onclick="deleteReflection('${r.id}')">× ${t("delete")}</button>
               </div>
 
             </div>
