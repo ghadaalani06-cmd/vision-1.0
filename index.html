@@ -2,1709 +2,1200 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<meta name="theme-color" content="#65745b">
-<meta name="description" content="VISION — Turn your personal vision into reality, one 1% action at a time.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#6f9b7d">
+<meta name="description" content="VISION — 1% better every day">
+
 <title>VISION — 1% Better Every Day</title>
 
 <style>
-:root{
-  --bg:#f7f6f2;
-  --surface:#fff;
-  --surface2:#f1f3ed;
-  --primary:#65745b;
-  --primary-dark:#48533f;
-  --primary-light:#e5e9df;
-  --accent:#b89a68;
-  --accent-light:#f2eadb;
-  --text:#293128;
-  --muted:#788077;
-  --border:#e0e3dc;
-  --danger:#b65e5e;
-  --success:#65845e;
-  --shadow:0 10px 30px rgba(42,49,40,.07);
-  --radius:18px;
+/* =========================================================
+   VISION — GENTLE GREEN DESIGN
+========================================================= */
+
+:root {
+  --primary: #6f9b7d;
+  --primary-dark: #557d63;
+  --primary-soft: #eaf3ed;
+  --primary-softer: #f4f8f5;
+
+  --bg: #f7faf8;
+  --card: #ffffff;
+  --text: #26352c;
+  --muted: #78857d;
+  --border: #e0e9e3;
+
+  --success: #72a982;
+  --warning: #c49b62;
+  --danger: #c87979;
+
+  --shadow: 0 8px 28px rgba(70, 100, 80, 0.07);
+  --shadow-hover: 0 12px 34px rgba(70, 100, 80, 0.11);
+
+  --radius: 18px;
 }
 
-[data-theme="dark"]{
-  --bg:#171b17;
-  --surface:#202620;
-  --surface2:#292f28;
-  --primary:#91a887;
-  --primary-dark:#afc0a5;
-  --primary-light:#30392e;
-  --accent:#d0b47d;
-  --accent-light:#3a3327;
-  --text:#edf1eb;
-  --muted:#aab3a7;
-  --border:#363e35;
-  --danger:#df8585;
-  --success:#8eb487;
-  --shadow:0 10px 30px rgba(0,0,0,.2);
+[data-theme="dark"] {
+  --primary: #91b79c;
+  --primary-dark: #aecdb6;
+  --primary-soft: #29392f;
+  --primary-softer: #202c25;
+
+  --bg: #17201b;
+  --card: #202a24;
+  --text: #edf4ef;
+  --muted: #aab7ae;
+  --border: #35433a;
+
+  --success: #8dbd99;
+  --warning: #d1ad78;
+  --danger: #d28b8b;
+
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --shadow-hover: 0 12px 34px rgba(0, 0, 0, 0.3);
 }
 
-*{
-  box-sizing:border-box;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-html{
-  scroll-behavior:smooth;
+html {
+  scroll-behavior: smooth;
 }
 
-body{
-  margin:0;
+body {
   font-family:
-    Inter,
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
+    Roboto,
+    Helvetica,
     Arial,
     sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
+
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+
+  transition:
+    background .25s ease,
+    color .25s ease;
 }
 
 button,
 input,
 textarea,
-select{
-  font:inherit;
+select {
+  font: inherit;
 }
 
-button{
-  cursor:pointer;
+button {
+  cursor: pointer;
 }
 
-.hidden{
-  display:none!important;
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(111,155,125,.25);
+  outline-offset: 2px;
 }
 
-/* =========================
-   LANDING
-========================= */
+/* =========================================================
+   HEADER
+========================================================= */
 
-.landing{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
-  background:
-    radial-gradient(circle at top left,var(--primary-light),transparent 38%),
-    var(--bg);
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: color-mix(
+    in srgb,
+    var(--card) 94%,
+    transparent
+  );
+
+  backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid var(--border);
 }
 
-.landing-card{
-  width:min(720px,100%);
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:30px;
-  padding:50px 35px;
-  box-shadow:var(--shadow);
-  text-align:center;
+.header-inner {
+  max-width: 1180px;
+  margin: auto;
+
+  min-height: 70px;
+
+  padding: 12px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
 }
 
-.logo-mark{
-  width:76px;
-  height:76px;
-  border-radius:23px;
-  margin:0 auto 20px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:var(--primary);
-  color:#fff;
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:-1px;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+
+  color: var(--primary-dark);
 }
 
-.landing h1{
-  margin:0;
-  font-size:clamp(38px,8vw,70px);
-  letter-spacing:-3px;
+.logo-mark {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 13px;
+
+  background: var(--primary-soft);
+
+  color: var(--primary-dark);
+
+  display: grid;
+  place-items: center;
+
+  font-size: 14px;
+  font-weight: 900;
 }
 
-.landing h2{
-  margin:8px 0 17px;
-  font-size:clamp(20px,4vw,30px);
-  font-weight:600;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.landing p{
-  color:var(--muted);
-  max-width:590px;
-  margin:0 auto 18px;
-  line-height:1.7;
+.header-btn {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+
+  border-radius: 11px;
+
+  padding: 9px 12px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: .2s ease;
 }
 
-.landing-arabic{
-  color:var(--muted);
-  font-size:18px;
-  margin-bottom:27px;
+.header-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
 }
 
-/* =========================
-   AUTH
-========================= */
+/* =========================================================
+   APP LAYOUT
+========================================================= */
 
-.auth-screen{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+.layout {
+  max-width: 1180px;
+  margin: auto;
+
+  min-height: calc(100vh - 70px);
+
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
 }
 
-.auth-card{
-  width:min(430px,100%);
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:24px;
-  padding:32px;
-  box-shadow:var(--shadow);
+.sidebar {
+  padding: 25px 14px;
+
+  border-right: 1px solid var(--border);
+
+  background: var(--card);
 }
 
-.auth-card h2{
-  margin-top:0;
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  position: sticky;
+  top: 94px;
 }
 
-.auth-switch{
-  margin-top:20px;
-  text-align:center;
-  color:var(--muted);
+.nav-button {
+  width: 100%;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--muted);
+
+  padding: 12px 13px;
+
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  text-align: left;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: .2s ease;
 }
 
-.auth-switch button{
-  background:none;
-  border:0;
-  color:var(--primary);
-  font-weight:700;
+.nav-button:hover {
+  background: var(--primary-softer);
+  color: var(--primary-dark);
 }
 
-/* =========================
-   BUTTONS
-========================= */
-
-.btn{
-  border:0;
-  border-radius:12px;
-  padding:12px 18px;
-  font-weight:700;
-  transition:.2s;
+.nav-button.active {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 750;
 }
 
-.btn:hover{
-  transform:translateY(-1px);
+.nav-icon {
+  width: 22px;
+  text-align: center;
 }
 
-.btn-primary{
-  background:var(--primary);
-  color:#fff;
+.content {
+  width: 100%;
+  max-width: 900px;
+
+  padding: 32px 30px 60px;
 }
 
-.btn-secondary{
-  background:var(--primary-light);
-  color:var(--primary-dark);
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page {
+  display: none;
 }
 
-.btn-accent{
-  background:var(--accent);
-  color:#fff;
+.page.active {
+  display: block;
 }
 
-.btn-danger{
-  background:var(--danger);
-  color:#fff;
+.welcome {
+  margin-bottom: 24px;
 }
 
-.btn-ghost{
-  background:transparent;
-  color:var(--text);
-  border:1px solid var(--border);
+.eyebrow {
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
-.btn-small{
-  padding:8px 12px;
-  font-size:13px;
+.welcome h1 {
+  margin-top: 7px;
+
+  font-size: 30px;
+  line-height: 1.15;
+
+  letter-spacing: -.035em;
 }
 
-.full{
-  width:100%;
+.welcome p {
+  margin-top: 8px;
+
+  color: var(--muted);
+
+  line-height: 1.6;
 }
 
-/* =========================
-   FORMS
-========================= */
-
-.form-group{
-  margin-bottom:17px;
-}
-
-.form-group label{
-  display:block;
-  margin-bottom:7px;
-  font-size:14px;
-  font-weight:700;
-}
-
-input,
-textarea,
-select{
-  width:100%;
-  padding:12px 13px;
-  border:1px solid var(--border);
-  border-radius:11px;
-  background:var(--surface);
-  color:var(--text);
-  outline:none;
-}
-
-textarea{
-  min-height:110px;
-  resize:vertical;
-}
-
-input:focus,
-textarea:focus,
-select:focus{
-  border-color:var(--primary);
-  box-shadow:0 0 0 3px var(--primary-light);
-}
-
-/* =========================
-   APP
-========================= */
-
-.app{
-  min-height:100vh;
-  display:flex;
-}
-
-.sidebar{
-  width:260px;
-  flex-shrink:0;
-  min-height:100vh;
-  background:var(--surface);
-  border-right:1px solid var(--border);
-  padding:22px 16px;
-  position:sticky;
-  top:0;
-  height:100vh;
-  display:flex;
-  flex-direction:column;
-}
-
-[dir="rtl"] .sidebar{
-  border-right:0;
-  border-left:1px solid var(--border);
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:8px 10px 24px;
-}
-
-.brand-icon{
-  width:43px;
-  height:43px;
-  border-radius:13px;
-  background:var(--primary);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:900;
-  flex-shrink:0;
-}
-
-.brand-text strong{
-  display:block;
-  font-size:18px;
-}
-
-.brand-text span{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:2px;
-}
-
-.nav{
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-}
-
-.nav button{
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  padding:12px 13px;
-  border-radius:12px;
-  text-align:start;
-  font-weight:650;
-}
-
-.nav button:hover{
-  background:var(--surface2);
-  color:var(--text);
-}
-
-.nav button.active{
-  background:var(--primary-light);
-  color:var(--primary-dark);
-}
-
-.sidebar-bottom{
-  margin-top:auto;
-  border-top:1px solid var(--border);
-  padding-top:16px;
-}
-
-.xp-mini{
-  background:var(--surface2);
-  border-radius:15px;
-  padding:13px;
-  margin-bottom:12px;
-}
-
-.xp-mini-top{
-  display:flex;
-  justify-content:space-between;
-  font-size:12px;
-  font-weight:700;
-}
-
-.progress{
-  height:8px;
-  background:var(--border);
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:9px;
-}
-
-.progress-fill{
-  height:100%;
-  width:0;
-  background:var(--primary);
-  border-radius:20px;
-  transition:.3s;
-}
-
-.main{
-  flex:1;
-  min-width:0;
-}
-
-.topbar{
-  height:70px;
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 28px;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-.mobile-menu{
-  display:none;
-  border:0;
-  background:var(--surface2);
-  color:var(--text);
-  border-radius:10px;
-  width:40px;
-  height:40px;
-}
-
-.topbar-actions{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.icon-btn{
-  border:1px solid var(--border);
-  background:var(--surface);
-  color:var(--text);
-  width:40px;
-  height:40px;
-  border-radius:10px;
-}
-
-.content{
-  width:min(1250px,100%);
-  margin:auto;
-  padding:30px;
-}
-
-.page{
-  display:none;
-}
-
-.page.active{
-  display:block;
-}
-
-.page-header{
-  margin-bottom:25px;
-}
-
-.page-header h1{
-  margin:0 0 6px;
-  font-size:30px;
-  letter-spacing:-.7px;
-}
-
-.page-header p{
-  margin:0;
-  color:var(--muted);
-}
-
-/* =========================
+/* =========================================================
    CARDS
-========================= */
+========================================================= */
 
-.card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:22px;
-  box-shadow:var(--shadow);
+.card {
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  padding: 21px;
+
+  margin-bottom: 17px;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    box-shadow .2s ease;
 }
 
-.grid{
-  display:grid;
-  gap:18px;
+.card:hover {
+  box-shadow: var(--shadow-hover);
 }
 
-.grid-2{
-  grid-template-columns:repeat(2,minmax(0,1fr));
+.card-title {
+  font-size: 17px;
+  font-weight: 800;
 }
 
-.grid-3{
-  grid-template-columns:repeat(3,minmax(0,1fr));
+.card-subtitle {
+  margin-top: 4px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.grid-4{
-  grid-template-columns:repeat(4,minmax(0,1fr));
-}
-
-.section-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:14px;
-}
-
-.section-title h2,
-.section-title h3{
-  margin:0;
-}
-
-/* =========================
-   HERO
-========================= */
-
-.hero{
-  background:
-    linear-gradient(135deg,var(--primary),var(--primary-dark));
-  color:#fff;
-  border-radius:24px;
-  padding:30px;
-  position:relative;
-  overflow:hidden;
-  margin-bottom:20px;
-}
-
-.hero:after{
-  content:"";
-  width:220px;
-  height:220px;
-  border-radius:50%;
-  background:rgba(255,255,255,.06);
-  position:absolute;
-  right:-70px;
-  top:-70px;
-}
-
-[dir="rtl"] .hero:after{
-  right:auto;
-  left:-70px;
-}
-
-.hero small{
-  opacity:.78;
-  font-weight:700;
-}
-
-.hero h1{
-  margin:7px 0 10px;
-  font-size:clamp(27px,4vw,40px);
-  letter-spacing:-1px;
-}
-
-.hero p{
-  margin:0;
-  opacity:.88;
-  line-height:1.6;
-  max-width:700px;
-}
-
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:22px;
-  position:relative;
-  z-index:2;
-}
-
-.hero .btn-primary{
-  background:#fff;
-  color:var(--primary-dark);
-}
-
-.hero .btn-secondary{
-  background:rgba(255,255,255,.14);
-  color:#fff;
-}
-
-/* =========================
-   1% ACTION
-========================= */
-
-.one-percent{
-  border:2px solid var(--primary);
-  background:var(--surface);
-  border-radius:22px;
-  padding:24px;
-  margin-bottom:20px;
-}
-
-.one-percent.completed{
-  border-color:var(--success);
-  background:var(--primary-light);
-}
-
-.one-percent-head{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:15px;
-}
-
-.one-percent-badge{
-  display:inline-block;
-  background:var(--primary-light);
-  color:var(--primary-dark);
-  border-radius:50px;
-  padding:7px 12px;
-  font-size:12px;
-  font-weight:800;
-}
-
-.action-text{
-  font-size:22px;
-  font-weight:750;
-  line-height:1.4;
-  margin:12px 0;
-}
-
-.completed-message{
-  color:var(--success);
-  font-weight:750;
-}
-
-/* =========================
-   STATS
-========================= */
-
-.stat-card{
-  min-height:120px;
-}
-
-.stat-label{
-  color:var(--muted);
-  font-size:13px;
-  font-weight:700;
-}
-
-.stat-value{
-  font-size:30px;
-  font-weight:800;
-  margin-top:8px;
-}
-
-.stat-sub{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:3px;
-}
-
-/* =========================
-   GAMIFICATION
-========================= */
-
-.game-card{
-  background:
-    linear-gradient(135deg,var(--accent-light),var(--surface));
-  border:1px solid var(--border);
-}
-
-.level-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-
-.level-number{
-  width:58px;
-  height:58px;
-  border-radius:18px;
-  background:var(--accent);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:900;
-  font-size:22px;
-  flex-shrink:0;
-}
-
-.level-info{
-  flex:1;
-}
-
-.level-info strong{
-  display:block;
-  font-size:18px;
-}
-
-.level-info span{
-  color:var(--muted);
-  font-size:12px;
-}
-
-.xp-value{
-  font-weight:800;
-  color:var(--primary-dark);
-  white-space:nowrap;
-}
-
-/* =========================
-   WEEK
-========================= */
-
-.week-grid{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:8px;
-}
-
-.day{
-  text-align:center;
-}
-
-.day-label{
-  font-size:11px;
-  color:var(--muted);
-  margin-bottom:7px;
-}
-
-.day-dot{
-  width:30px;
-  height:30px;
-  margin:auto;
-  border-radius:50%;
-  border:2px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:11px;
-}
-
-.day-dot.done{
-  background:var(--primary);
-  color:#fff;
-  border-color:var(--primary);
-}
-
-.day-dot.today{
-  border-color:var(--accent);
-}
-
-/* =========================
-   VISION
-========================= */
-
-.vision-box{
-  background:var(--primary-light);
-  border-radius:20px;
-  padding:24px;
-  border:1px solid var(--border);
-}
-
-.vision-quote{
-  font-size:23px;
-  line-height:1.6;
-  font-weight:650;
-}
-
-.vision-meta{
-  color:var(--muted);
-  line-height:1.7;
-}
-
-/* =========================
-   ITEMS
-========================= */
-
-.list{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
-.item{
-  border:1px solid var(--border);
-  background:var(--surface);
-  border-radius:15px;
-  padding:16px;
-}
-
-.item-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:12px;
-}
-
-.item h3{
-  margin:0 0 5px;
-  font-size:16px;
-}
-
-.item p{
-  color:var(--muted);
-  margin:0;
-  font-size:13px;
-  line-height:1.5;
-}
-
-.item-actions{
-  display:flex;
-  gap:6px;
-  flex-shrink:0;
-}
-
-.checkbox{
-  width:22px;
-  height:22px;
-  border-radius:7px;
-  border:2px solid var(--border);
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  flex-shrink:0;
-}
-
-.checkbox.checked{
-  background:var(--primary);
-  border-color:var(--primary);
-  color:#fff;
-}
-
-/* =========================
-   REFLECTION
-========================= */
-
-.moods{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-.mood{
-  border:1px solid var(--border);
-  background:var(--surface);
-  border-radius:12px;
-  padding:9px 13px;
-  color:var(--text);
-}
-
-.mood.selected{
-  border-color:var(--primary);
-  background:var(--primary-light);
-}
-
-/* =========================
+/* =========================================================
    COACH
-========================= */
+========================================================= */
 
-.coach-box{
-  background:var(--surface2);
-  border-radius:18px;
-  padding:20px;
+.coach-card {
+  background:
+    linear-gradient(
+      145deg,
+      var(--card),
+      var(--primary-softer)
+    );
 }
 
-.coach-icon{
-  width:46px;
-  height:46px;
-  border-radius:14px;
-  background:var(--primary);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:22px;
-  margin-bottom:12px;
+.coach-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
 }
 
-.coach-box h3{
-  margin:0 0 7px;
+.coach-icon {
+  width: 48px;
+  height: 48px;
+
+  flex: 0 0 48px;
+
+  border-radius: 15px;
+
+  background: var(--primary-soft);
+
+  display: grid;
+  place-items: center;
+
+  font-size: 23px;
 }
 
-.coach-box p{
-  line-height:1.7;
-  color:var(--muted);
+.action-box {
+  margin-top: 18px;
+
+  padding: 17px;
+
+  border-radius: 15px;
+
+  background: var(--primary-softer);
+
+  border: 1px solid var(--border);
 }
 
-.coach-recommendation{
-  background:var(--surface);
-  border:1px solid var(--border);
-  padding:15px;
-  border-radius:13px;
-  margin-top:13px;
-  color:var(--text);
+.action-label {
+  color: var(--primary-dark);
+
+  font-size: 11px;
+  font-weight: 900;
+
+  letter-spacing: .1em;
+
+  margin-bottom: 7px;
 }
 
+.action-text {
+  min-height: 24px;
 
-.ai-coach-chat{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
-.ai-coach-chat textarea{width:100%;resize:vertical;min-height:82px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:12px 14px;outline:none}
-.ai-coach-chat textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
-.ai-coach-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.ai-coach-answer{margin-top:12px;padding:15px;border:1px solid var(--border);background:var(--surface);border-radius:14px;line-height:1.75;white-space:pre-wrap}
-.ai-coach-answer.loading{opacity:.75}
-@media(max-width:600px){.ai-coach-actions{display:grid;grid-template-columns:1fr}.ai-coach-actions .btn{width:100%}}
+  font-size: 16px;
+  font-weight: 700;
 
-/* =========================
-   EMPTY
-========================= */
-
-.empty{
-  padding:28px 15px;
-  text-align:center;
-  color:var(--muted);
+  line-height: 1.5;
 }
 
-.empty-icon{
-  font-size:32px;
-  margin-bottom:8px;
+.empty-action {
+  color: var(--muted);
+  font-weight: 500;
 }
 
-/* =========================
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  margin-top: 15px;
+}
+
+.primary-btn,
+.secondary-btn,
+.chatgpt-btn {
+  border-radius: 11px;
+
+  padding: 10px 14px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: .2s ease;
+}
+
+.primary-btn {
+  border: 1px solid var(--primary);
+
+  background: var(--primary);
+  color: white;
+}
+
+.primary-btn:hover {
+  background: var(--primary-dark);
+}
+
+.secondary-btn {
+  border: 1px solid var(--border);
+
+  background: var(--card);
+  color: var(--text);
+}
+
+.secondary-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.chatgpt-btn {
+  border: 1px solid #bfd4c4;
+
+  background: var(--primary-soft);
+
+  color: var(--primary-dark);
+}
+
+.chatgpt-btn:hover {
+  background: #dcebe1;
+}
+
+[data-theme="dark"] .chatgpt-btn:hover {
+  background: #33483a;
+}
+
+.chat-help {
+  margin-top: 10px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 11px;
+
+  margin-bottom: 17px;
+}
+
+.stat {
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 16px;
+
+  padding: 17px;
+}
+
+.stat-label {
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: .09em;
+}
+
+.stat-value {
+  margin-top: 7px;
+
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.stat-small {
+  margin-top: 2px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+
+  color: var(--muted);
+
+  font-size: 12px;
+
+  margin-bottom: 7px;
+}
+
+.progress {
+  width: 100%;
+  height: 8px;
+
+  overflow: hidden;
+
+  background: var(--primary-soft);
+
+  border-radius: 20px;
+}
+
+.progress-bar {
+  height: 100%;
+
+  background: var(--primary);
+
+  border-radius: 20px;
+
+  transition: width .35s ease;
+}
+
+/* =========================================================
+   WEEK
+========================================================= */
+
+.week {
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, 1fr);
+
+  gap: 8px;
+
+  margin-top: 16px;
+}
+
+.day {
+  text-align: center;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.day-circle {
+  width: 34px;
+  height: 34px;
+
+  margin: 7px auto 0;
+
+  border-radius: 50%;
+
+  background: var(--primary-soft);
+
+  color: var(--muted);
+
+  display: grid;
+  place-items: center;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.day.complete .day-circle {
+  background: var(--primary);
+
+  color: white;
+}
+
+/* =========================================================
+   GOAL / HABIT
+========================================================= */
+
+.row {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row-name {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.row-meta {
+  margin-top: 4px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+.badge {
+  flex-shrink: 0;
+
+  background: var(--primary-soft);
+
+  color: var(--primary-dark);
+
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   ACHIEVEMENTS
+========================================================= */
+
+.achievements {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 9px;
+
+  margin-top: 14px;
+}
+
+.achievement {
+  padding: 13px;
+
+  text-align: center;
+
+  border: 1px solid var(--border);
+
+  border-radius: 14px;
+
+  background: var(--card);
+}
+
+.achievement.locked {
+  opacity: .48;
+}
+
+.achievement-icon {
+  font-size: 24px;
+}
+
+.achievement-title {
+  margin-top: 6px;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.achievement-text {
+  margin-top: 4px;
+
+  color: var(--muted);
+
+  font-size: 9px;
+
+  line-height: 1.4;
+}
+
+/* =========================================================
    MODAL
-========================= */
+========================================================= */
 
-.modal-backdrop{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.45);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  z-index:100;
+.modal {
+  position: fixed;
+  inset: 0;
+
+  z-index: 300;
+
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(20, 30, 24, .45);
 }
 
-.modal-backdrop.open{
-  display:flex;
+.modal.show {
+  display: flex;
 }
 
-.modal{
-  width:min(520px,100%);
-  max-height:90vh;
-  overflow:auto;
-  background:var(--surface);
-  border-radius:22px;
-  padding:24px;
-  box-shadow:0 30px 80px rgba(0,0,0,.25);
+.modal-box {
+  width: 100%;
+  max-width: 500px;
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 20px;
+
+  padding: 22px;
+
+  box-shadow: 0 20px 60px rgba(0,0,0,.18);
 }
 
-.modal-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:20px;
+.modal-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
 }
 
-.modal-head h2{
-  margin:0;
+.modal-header h2 {
+  font-size: 19px;
 }
 
-.close{
-  border:0;
-  background:var(--surface2);
-  color:var(--text);
-  width:36px;
-  height:36px;
-  border-radius:10px;
+.close-btn {
+  width: 34px;
+  height: 34px;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  background: var(--primary-soft);
+
+  color: var(--text);
+
+  font-size: 20px;
 }
 
-/* =========================
-   TOAST
-========================= */
-
-.toast-container{
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  z-index:1000;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+.form-group {
+  margin-bottom: 15px;
 }
 
-[dir="rtl"] .toast-container{
-  right:auto;
-  left:20px;
+.form-group label {
+  display: block;
+
+  margin-bottom: 6px;
+
+  font-size: 12px;
+  font-weight: 750;
 }
 
-.toast{
-  background:var(--text);
-  color:var(--bg);
-  padding:13px 16px;
-  border-radius:12px;
-  box-shadow:var(--shadow);
-  max-width:330px;
-  animation:toastIn .25s ease;
+.form-group input,
+.form-group textarea {
+  width: 100%;
+
+  padding: 11px 12px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 11px;
+
+  background: var(--card);
+
+  color: var(--text);
+
+  outline: none;
 }
 
-.toast.xp{
-  background:var(--primary);
-  color:#fff;
+.form-group textarea {
+  min-height: 105px;
+  resize: vertical;
 }
 
-@keyframes toastIn{
-  from{
-    opacity:0;
-    transform:translateY(10px);
-  }
-  to{
-    opacity:1;
-    transform:translateY(0);
-  }
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
 }
 
+/* =========================================================
+   SETTINGS
+========================================================= */
 
-/* =========================
-   VISION ENHANCEMENTS
-========================= */
-.coach-card{overflow:hidden}
-.coach-live{font-size:11px;color:var(--muted);font-weight:600}
-.coach-box{margin:0!important}
-.section-help{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
-.upload-btn{position:relative;overflow:hidden;cursor:pointer;white-space:nowrap}
-.upload-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.vision-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.vision-image-card{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface2)}
-.vision-image-card img{width:100%;height:190px;object-fit:cover;display:block}
-.vision-image-body{padding:10px;display:grid;gap:8px}
-.vision-image-body input{font-size:13px}
-.vision-empty{grid-column:1/-1;padding:30px 15px}
-.vision-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
-.vision-board{align-items:stretch}
-.vision-board-item{position:relative;min-height:150px;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface2);padding:18px;display:flex;flex-direction:column;justify-content:space-between}
-.vision-board-item.quote{background:linear-gradient(135deg,var(--primary-light),var(--surface2))}
-.vision-board-item.note{background:var(--surface2)}
-.vision-board-item.affirmation{background:linear-gradient(135deg,var(--surface2),var(--primary-light))}
-.vision-board-item.goal-card{background:var(--surface2)}
-.vision-board-item .board-text{font-size:17px;line-height:1.65;font-weight:750;white-space:pre-wrap;word-break:break-word}
-.vision-board-item.quote .board-text{font-size:20px;font-style:italic}
-.vision-board-item .board-meta{font-size:11px;color:var(--muted);margin-top:12px}
-.board-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.board-actions .btn{padding:6px 9px;font-size:11px}
-.vision-image-card{position:relative}
-.vision-image-card .board-actions{padding:0 10px 10px;margin-top:0}
-@media(max-width:600px){.vision-tools{justify-content:stretch}.vision-tools .btn,.vision-tools .upload-btn{flex:1 1 calc(50% - 8px);text-align:center}.vision-board{grid-template-columns:1fr}.vision-board-item{min-height:135px}}
+.setting-row {
+  display: flex;
 
-.empty-icon{font-size:30px;margin-bottom:8px}
+  justify-content: space-between;
+  align-items: center;
 
-@media(max-width:850px){
-  .vision-board{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .topbar-actions{gap:6px}
-  .topbar-actions .icon-btn{min-width:38px}
+  gap: 15px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid var(--border);
 }
 
-@media(max-width:550px){
-  body{overflow-x:hidden}
-  .app,.main,.content{min-width:0;width:100%}
-  .topbar{height:58px;padding:0 12px}
-  .topbar-actions{margin-inline-start:auto}
-  .content{padding:14px 12px 28px}
-  .page-header h1{font-size:27px;line-height:1.15}
-  .page-header p{font-size:14px}
-  .hero{padding:18px;border-radius:18px}
-  .hero h1{font-size:28px;line-height:1.15}
-  .hero p{font-size:14px}
-  .section-title{align-items:flex-start;gap:10px}
-  .section-title h2,.section-title h3{font-size:17px}
-  .grid-4,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .stat-card{min-width:0}
-  .stat-label{font-size:10px}
-  .stat-value{font-size:23px}
-  .stat-sub{font-size:11px;line-height:1.35}
-  .card{padding:15px;border-radius:16px}
-  .one-percent{padding:16px}
-  .action-text{font-size:17px;line-height:1.45}
-  .moods{display:grid!important;grid-template-columns:repeat(5,1fr);gap:5px!important}
-  .mood{padding:8px 3px!important;font-size:11px}
-  .mood span{display:block;margin-top:3px}
-  input,textarea,select{font-size:16px!important;max-width:100%}
-  textarea{min-height:105px}
-  .btn{max-width:100%;white-space:normal}
-  .vision-board{grid-template-columns:1fr 1fr;gap:9px}
-  .vision-image-card img{height:135px}
-  .vision-image-body{padding:8px}
-  .vision-image-body .btn{font-size:11px;padding:7px}
-  .upload-btn{font-size:12px;padding:8px 10px}
-  .coach-live{display:none}
-  .toast-container{right:10px;left:10px;bottom:10px}
-  [dir="rtl"] .toast-container{left:10px;right:10px}
+.setting-row:last-child {
+  border-bottom: 0;
 }
 
-/* =========================
+.setting-title {
+  font-weight: 750;
+  font-size: 14px;
+}
+
+.setting-description {
+  margin-top: 3px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   TOGGLE
+========================================================= */
+
+.theme-toggle {
+  display: flex;
+
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 12px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+
+  background: var(--card);
+
+  color: var(--text);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   RTL
+========================================================= */
+
+[dir="rtl"] .sidebar {
+  border-right: 0;
+  border-left: 1px solid var(--border);
+}
+
+[dir="rtl"] .nav-button {
+  text-align: right;
+}
+
+[dir="rtl"] .row {
+  text-align: right;
+}
+
+/* =========================================================
    MOBILE
-========================= */
+========================================================= */
 
-@media(max-width:850px){
+@media (max-width: 800px) {
 
-  .sidebar{
-    position:fixed;
-    z-index:50;
-    left:-280px;
-    top:0;
-    transition:.25s;
-    box-shadow:var(--shadow);
+  .layout {
+    display: block;
   }
 
-  [dir="rtl"] .sidebar{
-    left:auto;
-    right:-280px;
+  .sidebar {
+    padding: 9px 10px;
+
+    border-right: 0;
+    border-left: 0;
+
+    border-bottom: 1px solid var(--border);
+
+    overflow-x: auto;
   }
 
-  .sidebar.open{
-    left:0;
+  .nav {
+    position: static;
+
+    flex-direction: row;
+
+    width: max-content;
+
+    gap: 4px;
   }
 
-  [dir="rtl"] .sidebar.open{
-    right:0;
-    left:auto;
+  .nav-button {
+    width: auto;
+
+    white-space: nowrap;
+
+    padding: 9px 11px;
   }
 
-  .mobile-menu{
-    display:block;
+  .content {
+    padding: 22px 15px 45px;
   }
 
-  .topbar{
-    padding:0 16px;
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .content{
-    padding:20px 15px 35px;
+  .achievements {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .grid-4,
-  .grid-3{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .grid-2{
-    grid-template-columns:1fr;
-  }
-}
-
-@media(max-width:550px){
-
-  .landing-card{
-    padding:35px 22px;
-  }
-
-  .hero{
-    padding:22px;
-  }
-
-  .hero-actions{
-    flex-direction:column;
-  }
-
-  .hero-actions .btn{
-    width:100%;
-  }
-
-  .grid-4,
-  .grid-3{
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-  }
-
-  .card{
-    padding:17px;
-  }
-
-  .stat-value{
-    font-size:24px;
-  }
-
-  .action-text{
-    font-size:19px;
-  }
-
-  .badges{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .desktop-only{
-    display:none;
+  .welcome h1 {
+    font-size: 25px;
   }
 }
-.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.modal-actions .btn{flex:1;min-width:140px}</style>
+
+@media (max-width: 520px) {
+
+  .header-inner {
+    min-height: 62px;
+
+    padding: 10px 13px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .logo-mark {
+    width: 35px;
+    height: 35px;
+  }
+
+  .header-btn {
+    padding: 8px 9px;
+  }
+
+  .content {
+    padding: 18px 12px 40px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .action-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons button {
+    width: 100%;
+  }
+
+  .week {
+    gap: 3px;
+  }
+
+  .day-circle {
+    width: 30px;
+    height: 30px;
+  }
+
+  .achievements {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
 </head>
 
 <body>
 
-<!-- =====================================================
-     LANDING
-===================================================== -->
+<!-- =======================================================
+     HEADER
+======================================================= -->
 
-<section id="landing" class="landing">
+<header class="header">
 
-  <div class="landing-card">
+  <div class="header-inner">
 
-    <div class="logo-mark">1%</div>
+    <div class="logo">
 
-    <h1 id="landingAppName">VISION</h1>
-
-    <h2 id="landingTagline">
-      Turn your vision into reality.
-    </h2>
-
-    <p id="landingDescription">
-      Define the life you want, turn it into meaningful goals,
-      and take one small action every day.
-    </p>
-
-    <div id="landingArabic" class="landing-arabic">
-      رؤيتك هي الوجهة — وخطوتك اليومية هي الطريق.
-    </div>
-
-    <button class="btn btn-primary" onclick="showAuth('signup')">
-      <span data-i18n="startJourney">Start Your Journey</span>
-    </button>
-
-    <button class="btn btn-ghost" style="margin-top:10px" onclick="showAuth('login')">
-      <span data-i18n="signIn">Sign In</span>
-    </button>
-
-    <div style="margin-top:25px">
-      <button class="btn btn-ghost btn-small" onclick="toggleLanguage()">
-        <span id="languageButtonText">العربية</span>
-      </button>
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =====================================================
-     AUTH
-===================================================== -->
-
-<section id="authScreen" class="auth-screen hidden">
-
-  <div class="auth-card">
-
-    <div style="text-align:center;margin-bottom:25px">
-
-      <div class="logo-mark"
-           style="width:55px;height:55px;font-size:19px;margin-bottom:12px">
+      <div class="logo-mark">
         1%
       </div>
 
-      <h2 id="authTitle">Create your account</h2>
-
-      <p id="authSubtitle" style="color:var(--muted)">
-        Start building your future one step at a time.
-      </p>
+      <span>VISION</span>
 
     </div>
 
-    <form id="authForm">
-
-      <div class="form-group" id="authNameGroup">
-
-        <label data-i18n="name">Name</label>
-
-        <input
-          id="authName"
-          type="text"
-          autocomplete="name"
-        >
-
-      </div>
-
-      <div class="form-group">
-
-        <label data-i18n="email">Email</label>
-
-        <input
-          id="authEmail"
-          type="email"
-          required
-          autocomplete="email"
-        >
-
-      </div>
-
-      <div class="form-group">
-
-        <label data-i18n="password">Password</label>
-
-        <input
-          id="authPassword"
-          type="password"
-          required
-          autocomplete="current-password"
-        >
-
-      </div>
+    <div class="header-actions">
 
       <button
-        class="btn btn-primary full"
-        type="submit"
-        id="authSubmit">
-        Create Account
+        class="header-btn"
+        onclick="toggleLanguage()"
+        id="languageButton">
+        العربية
       </button>
 
-    </form>
-
-    <div class="auth-switch">
-
-      <span id="authSwitchText">
-        Already have an account?
-      </span>
+      <button
+        class="header-btn"
+        onclick="toggleTheme()"
+        id="themeButton">
+        🌙 Dark
+      </button>
 
       <button
-        onclick="toggleAuthMode()"
-        id="authSwitchButton">
-        Sign in
+        class="header-btn"
+        onclick="logout()">
+        🚪 <span data-i18n="logout">Log out</span>
       </button>
 
     </div>
-
-    <button
-      class="btn btn-ghost full"
-      style="margin-top:15px"
-      onclick="backToLanding()">
-
-      ← <span data-i18n="back">Back</span>
-
-    </button>
 
   </div>
 
-</section>
+</header>
 
 
-<!-- =====================================================
-     MAIN APP
-===================================================== -->
+<!-- =======================================================
+     LAYOUT
+======================================================= -->
 
-<section id="appShell" class="app-shell hidden">
+<div class="layout">
 
-<div class="app">
 
-  <aside id="sidebar" class="sidebar">
+  <!-- SIDEBAR -->
 
-    <div class="brand">
-
-      <div class="brand-icon">1%</div>
-
-      <div class="brand-text">
-
-        <strong id="brandName">VISION</strong>
-
-        <span id="brandSubtitle">
-          1% better every day
-        </span>
-
-      </div>
-
-    </div>
-
+  <aside class="sidebar">
 
     <nav class="nav">
 
       <button
-        class="active"
-        data-page="home"
-        onclick="navigate('home')">
-        🏠 <span data-i18n="home">Home</span>
+        class="nav-button active"
+        onclick="showPage('home', this)">
+
+        <span class="nav-icon">🏠</span>
+
+        <span data-i18n="home">
+          Home
+        </span>
+
       </button>
 
-      <button
-        data-page="vision"
-        onclick="navigate('vision')">
-        ✨ <span data-i18n="myVision">My Vision</span>
-      </button>
 
       <button
-        data-page="goals"
-        onclick="navigate('goals')">
-        🎯 <span data-i18n="plan">Plan</span>
+        class="nav-button"
+        onclick="showPage('vision', this)">
+
+        <span class="nav-icon">✨</span>
+
+        <span data-i18n="vision">
+          My Vision
+        </span>
+
       </button>
 
+
       <button
-        data-page="profile"
-        onclick="navigate('profile')">
-        ⚙️ <span data-i18n="profileSettings">Profile & Settings</span>
+        class="nav-button"
+        onclick="showPage('plan', this)">
+
+        <span class="nav-icon">🎯</span>
+
+        <span data-i18n="plan">
+          Plan
+        </span>
+
+      </button>
+
+
+      <button
+        class="nav-button"
+        onclick="showPage('settings', this)">
+
+        <span class="nav-icon">⚙️</span>
+
+        <span data-i18n="settings">
+          Profile & Settings
+        </span>
+
       </button>
 
     </nav>
 
-
-    <div class="sidebar-bottom">
-
-      <div class="xp-mini">
-
-        <div class="xp-mini-top">
-
-          <span id="sidebarLevel">
-            Level 1
-          </span>
-
-          <span id="sidebarXP">
-            0 XP
-          </span>
-
-        </div>
-
-        <div class="progress">
-
-          <div
-            id="sidebarXPBar"
-            class="progress-fill">
-          </div>
-
-        </div>
-
-      </div>
-
-      <button
-        class="btn btn-ghost full btn-small"
-        onclick="logout()">
-
-        🚪 <span data-i18n="logout">Log out</span>
-
-      </button>
-
-    </div>
-
   </aside>
 
 
-  <main class="main">
+  <!-- MAIN -->
 
-    <header class="topbar">
+  <main class="content">
 
-      <button
-        class="mobile-menu"
-        onclick="toggleSidebar()">
-        ☰
-      </button>
 
-      <div
-        id="topbarTitle"
-        style="font-weight:800">
-        Home
+    <!-- ===================================================
+         HOME
+    =================================================== -->
+
+    <section
+      class="page active"
+      id="home">
+
+      <div class="welcome">
+
+        <div class="eyebrow">
+          1% VISION
+        </div>
+
+        <h1>
+          <span data-i18n="welcomeBack">
+            Welcome back
+          </span>
+          <span id="userName">
+            ghada alani
+          </span>
+        </h1>
+
+        <p data-i18n="welcomeText">
+          Your vision gives you direction.
+          Your 1% action gives you momentum.
+        </p>
+
       </div>
 
-      <div class="topbar-actions">
 
-        <button
-          class="icon-btn"
-          onclick="toggleLanguage()">
-          文
-        </button>
+      <!-- VISION COACH -->
 
-        <button
-          class="icon-btn"
-          onclick="toggleTheme()">
-          ◐
-        </button>
+      <div class="card coach-card">
 
-      </div>
+        <div class="coach-top">
 
-    </header>
-
-
-    <div class="content">
-
-      <!-- =================================================
-           HOME
-      ================================================= -->
-
-      <section id="page-home" class="page active">
-
-        <div class="hero">
-
-          <small id="heroSmall">
-            YOUR JOURNEY
-          </small>
-
-          <h1 id="homeGreeting">
-            Welcome back.
-          </h1>
-
-          <p id="homeHero">
-            Your vision gives you direction.
-            Your 1% action gives you momentum.
-          </p>
-
-          <div class="hero-actions">
-
-            <button
-              class="btn btn-primary"
-              onclick="openOnePercentModal()">
-
-              + <span data-i18n="setOnePercent">
-                Set today's 1%
-              </span>
-
-            </button>
-
-            <button
-              class="btn btn-secondary"
-              onclick="navigate('reflection')">
-
-              ✍ <span data-i18n="reflect">
-                Reflect
-              </span>
-
-            </button>
-
+          <div class="coach-icon">
+            🧭
           </div>
 
-        </div>
+          <div>
 
-        <!-- SMART COACH -->
-        <div class="card coach-card" style="margin-bottom:20px">
-          <div class="section-title">
-            <h2>🧭 <span data-i18n="smartCoach">VISION  </span></h2>
-           
-          </div>
-       
-
-        <!-- 1% -->
-
-        <div id="homeOnePercent" class="one-percent">
-
-          <div class="one-percent-head">
-
-            <div>
-
-              <div
-                id="onePercentBadge"
-                class="one-percent-badge">
-                ⭐ 1% ACTION
-              </div>
-
-              <div
-                id="homeActionText"
-                class="action-text">
-                Choose one small action that moves your life forward.
-              </div>
-
-              <div
-                id="homeActionDate"
-                style="font-size:12px;color:var(--muted)">
-              </div>
-
+            <div class="card-title">
+              VISION Coach
             </div>
 
-          </div>
+            <div class="card-subtitle"
+                 data-i18n="coachSubtitle">
 
-          <div id="homeActionButtonArea"></div>
-
-        </div>
-
-
-        <!-- STATS -->
-
-        <div class="grid grid-4" style="margin-bottom:20px">
-
-          <div class="card stat-card">
-
-            <div
-              class="stat-label"
-              data-i18n="level">
-              LEVEL
-            </div>
-
-            <div
-              class="stat-value"
-              id="homeLevel">
-              1
-            </div>
-
-            <div
-              class="stat-sub"
-              id="homeLevelTitle">
-              Getting Started
-            </div>
-
-          </div>
-
-
-          <div class="card stat-card">
-
-            <div
-              class="stat-label"
-              data-i18n="xp">
-              XP
-            </div>
-
-            <div
-              class="stat-value"
-              id="homeXP">
-              0
-            </div>
-
-            <div
-              class="stat-sub"
-              id="homeXPNext">
-              100 XP to next level
-            </div>
-
-          </div>
-
-
-          <div class="card stat-card">
-
-            <div
-              class="stat-label"
-              data-i18n="streak">
-              STREAK
-            </div>
-
-            <div
-              class="stat-value"
-              id="homeStreak">
-              0
-            </div>
-
-            <div
-              class="stat-sub"
-              id="homeStreakSub">
-              days
-            </div>
-
-          </div>
-
-
-          <div class="card stat-card">
-
-            <div
-              class="stat-label"
-              data-i18n="goals">
-              GOALS
-            </div>
-
-            <div
-              class="stat-value"
-              id="homeGoals">
-              0
-            </div>
-
-            <div
-              class="stat-sub"
-              id="homeGoalsDone">
-              0 completed
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- GAMIFICATION -->
-
-        <div
-          class="card game-card"
-          style="margin-bottom:20px">
-
-          <div class="section-title">
-
-            <h2>
-              🏆
-              <span data-i18n="yourProgress">
-                Your Progress
-              </span>
-            </h2>
-
-            <span
-              id="levelTitleBadge"
-              class="one-percent-badge">
-              Getting Started
-            </span>
-
-          </div>
-
-
-          <div class="level-row">
-
-            <div
-              class="level-number"
-              id="gameLevel">
-              1
-            </div>
-
-            <div class="level-info">
-
-              <strong id="gameLevelName">
-                Getting Started
-              </strong>
-
-              <span id="gameXPText">
-                0 / 100 XP
-              </span>
-
-              <div class="progress">
-
-                <div
-                  id="gameXPBar"
-                  class="progress-fill">
-                </div>
-
-              </div>
-
-            </div>
-
-            <div class="xp-value">
-
-              <span id="gameXP">0</span>
-              <span>XP</span>
+              Choose one small action
+              that moves your life forward.
 
             </div>
 
@@ -1713,2414 +1204,1169 @@ select:focus{
         </div>
 
 
-        <!-- WEEK -->
+        <div class="action-box">
 
-        <div
-          class="card"
-          style="margin-bottom:20px">
-
-          <div class="section-title">
-
-            <h2>
-              📅
-              <span data-i18n="thisWeek">
-                This Week
-              </span>
-            </h2>
-
-            <span
-              id="weekPercent"
-              style="font-weight:800;color:var(--primary)">
-              0%
-            </span>
-
-          </div>
-
-          <div id="weekGrid" class="week-grid"></div>
-
-        </div>
-
-
-        <!-- BADGES -->
-
-        <div
-          class="card"
-          style="margin-bottom:20px">
-
-          <div class="section-title">
-
-            <h2>
-              🏆
-              <span data-i18n="achievements">
-                Achievements
-              </span>
-            </h2>
-
-            <span
-              id="badgeCount"
-              style="font-size:12px;color:var(--muted)">
-              0 / 8
-            </span>
-
+          <div class="action-label">
+            ⭐ 1% ACTION
           </div>
 
           <div
-            id="badgeGrid"
-            style="
-              display:grid;
-              grid-template-columns:repeat(4,1fr);
-              gap:10px;
-            ">
-          </div>
+            class="action-text"
+            id="todayAction">
 
-        </div>
-
-
-        <!-- QUICK OVERVIEW -->
-
-        <div class="grid grid-2">
-
-          <div class="card">
-
-            <div class="section-title">
-
-              <h3>
-                🎯
-                <span data-i18n="focus">
-                  Your Focus
-                </span>
-              </h3>
-
-              <button
-                class="btn btn-ghost btn-small"
-                onclick="navigate('goals')">
-
-                <span data-i18n="viewAll">
-                  View all
-                </span>
-
-              </button>
-
-            </div>
-
-            <div id="homeGoalsList"></div>
-
-          </div>
-
-
-          <div class="card">
-
-            <div class="section-title">
-
-              <h3>
-                🔥
-                <span data-i18n="habits">
-                  Habits
-                </span>
-              </h3>
-
-              <button
-                class="btn btn-ghost btn-small"
-                onclick="navigate('goals')">
-
-                <span data-i18n="manage">
-                  Manage
-                </span>
-
-              </button>
-
-            </div>
-
-            <div id="homeHabitsList"></div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      <!-- =================================================
-           VISION
-      ================================================= -->
-
-      <section id="page-vision" class="page">
-
-        <div class="page-header">
-
-          <h1 data-i18n="myVision">
-            My Vision
-          </h1>
-
-          <p data-i18n="visionIntro">
-            Define the life you want to build.
-            Your daily actions will connect back to it.
-          </p>
-
-        </div>
-
-
-        <div class="grid grid-2">
-
-          <div class="card">
-
-            <div class="section-title">
-
-              <h2>
-                ✨
-                <span data-i18n="visionStatement">
-                  Vision Statement
-                </span>
-              </h2>
-
-            </div>
-
-            <div class="form-group">
-
-              <textarea
-                id="visionStatement"
-                data-placeholder-en="What kind of life do you want to create?"
-                data-placeholder-ar="ما نوع الحياة التي تريد بناءها؟">
-              </textarea>
-
-            </div>
-
-            <button
-              class="btn btn-primary"
-              onclick="saveVision()">
-
-              ✓
-              <span data-i18n="saveVision">
-                Save Vision
-              </span>
-
-            </button>
-
-          </div>
-
-
-          <div class="vision-box">
-
-            <div
-              id="northStarBadge"
-              class="one-percent-badge">
-              YOUR NORTH STAR
-            </div>
-
-            <div
-              id="visionPreview"
-              class="vision-quote"
-              style="margin-top:14px">
-              Your vision will appear here.
-            </div>
-
-            <div
-              id="visionWhyPreview"
-              class="vision-meta"
-              style="margin-top:15px">
-              Add your vision to give your daily actions meaning.
-            </div>
+            <span class="empty-action">
+              Choose one small action for today.
+            </span>
 
           </div>
 
         </div>
 
 
-        <div
-          class="grid grid-2"
-          style="margin-top:18px">
+        <div class="action-buttons">
 
-          <div class="card">
+          <button
+            class="primary-btn"
+            onclick="openActionModal()">
 
-            <h3 data-i18n="whyMatters">
-              Why does this matter to you?
-            </h3>
+            + <span data-i18n="setOnePercent">
+              Set today's 1%
+            </span>
 
-            <textarea
-              id="visionWhy"
-              data-placeholder-en="Why is this life important to you?"
-              data-placeholder-ar="لماذا هذه الحياة مهمة لك؟">
-            </textarea>
-
-          </div>
+          </button>
 
 
-          <div class="card">
+          <button
+            class="secondary-btn"
+            onclick="completeAction()">
 
-            <h3 data-i18n="futureYou">
-              Future You
-            </h3>
+            ✓ <span data-i18n="complete">
+              Complete
+            </span>
 
-            <textarea
-              id="visionFuture"
-              data-placeholder-en="Imagine yourself living this life. What does it look like?"
-              data-placeholder-ar="تخيل نفسك وأنت تعيش هذه الحياة. كيف تبدو؟">
-            </textarea>
-
-          </div>
+          </button>
 
 
-          <div class="card">
+          <button
+            class="secondary-btn"
+            onclick="openReflectionModal()">
 
-            <h3 data-i18n="values">
-              Your Values
-            </h3>
+            ✍ <span data-i18n="reflect">
+              Reflect
+            </span>
 
-            <textarea
-              id="visionValues"
-              data-placeholder-en="What principles matter most to you?"
-              data-placeholder-ar="ما المبادئ الأكثر أهمية بالنسبة لك؟">
-            </textarea>
-
-          </div>
+          </button>
 
 
-          <div class="card">
+          <button
+            class="chatgpt-btn"
+            onclick="openChatGPTCoach()">
 
-            <h3 data-i18n="visionRule">
-              The 1% Rule
-            </h3>
+            🤖 <span data-i18n="chatGPT">
+              Chat with ChatGPT
+            </span>
 
-            <p
-              id="visionRuleText"
-              style="color:var(--muted);line-height:1.8">
-              You don't need to transform your entire life today.
-              You need to identify one meaningful action that moves
-              you slightly closer to the person and life you want.
-            </p>
-
-          </div>
-
-        </div>
-
-        <!-- VISUALIZATION / VISION BOARD -->
-        <div class="card vision-board-card" style="margin-top:18px">
-          <div class="section-title">
-            <div>
-              <h2>🖼️ <span data-i18n="visualize">Visualize Your Future</span></h2>
-              <p class="section-help" data-i18n="visualizeHelp">Add a few images that represent the life you are building. They stay on this device.</p>
-            </div>
-            <div class="vision-tools">
-              <label class="btn btn-primary btn-small upload-btn">
-                🖼️ <span data-i18n="addImage">Add image</span>
-                <input id="visionImageInput" type="file" accept="image/*" multiple onchange="addVisionImages(event)">
-              </label>
-              <button class="btn btn-secondary btn-small" onclick="addVisionBoardText('quote')">💬 <span data-i18n="addQuote">Add quote</span></button>
-              <button class="btn btn-secondary btn-small" onclick="addVisionBoardText('note')">📝 <span data-i18n="addNote">Add note</span></button>
-              <button class="btn btn-secondary btn-small" onclick="addVisionBoardText('affirmation')">✨ <span data-i18n="addAffirmation">Add affirmation</span></button>
-              <button class="btn btn-ghost btn-small" onclick="addVisionGoalCard()">🎯 <span data-i18n="addGoalCard">Add goal</span></button>
-              <button class="btn btn-ghost btn-small" onclick="clearVisionBoard()">🗑️ <span data-i18n="clearBoard">Clear board</span></button>
-            </div>
-          </div>
-          <div id="visionBoard" class="vision-board"></div>
-        </div>
-
-      </section>
-
-
-      <!-- =================================================
-           GOALS & HABITS
-      ================================================= -->
-
-      <section id="page-goals" class="page">
-
-        <div class="page-header">
-
-          <h1 data-i18n="plan">
-            Plan
-          </h1>
-
-          <p data-i18n="planIntro">
-            Turn your vision into goals, habits and small daily progress.
-          </p>
-
-          <button class="btn btn-secondary btn-small" onclick="navigate('reflection')">
-            ✍ <span data-i18n="openReflection">Reflect</span>
           </button>
 
         </div>
 
 
-        <div class="grid grid-2">
+        <div class="chat-help"
+             data-i18n="chatHelp">
 
-          <div class="card">
+          Get personalized coaching based
+          on your goals, habits and progress.
 
-            <div class="section-title">
+        </div>
 
-              <h2>
-                🎯
-                <span data-i18n="yourGoals">
-                  Your Goals
-                </span>
-              </h2>
+      </div>
 
-              <button
-                class="btn btn-primary btn-small"
-                onclick="openGoalModal()">
 
-                +
-                <span data-i18n="addGoal">
-                  Add Goal
-                </span>
+      <!-- STATS -->
 
-              </button>
+      <div class="stats">
 
-            </div>
+        <div class="stat">
 
-            <div
-              id="goalsList"
-              class="list">
-            </div>
+          <div class="stat-label">
+            LEVEL
+          </div>
+
+          <div
+            class="stat-value"
+            id="levelValue">
+            1
+          </div>
+
+          <div class="stat-small">
+            Getting Started
+          </div>
+
+        </div>
+
+
+        <div class="stat">
+
+          <div class="stat-label">
+            XP
+          </div>
+
+          <div
+            class="stat-value"
+            id="xpValue">
+            60
+          </div>
+
+          <div class="stat-small">
+            <span id="xpRemaining">
+              40
+            </span>
+            XP to next level
+          </div>
+
+        </div>
+
+
+        <div class="stat">
+
+          <div class="stat-label">
+            STREAK
+          </div>
+
+          <div
+            class="stat-value"
+            id="streakValue">
+            1
+          </div>
+
+          <div class="stat-small">
+            days
+          </div>
+
+        </div>
+
+
+        <div class="stat">
+
+          <div class="stat-label">
+            GOALS
+          </div>
+
+          <div
+            class="stat-value"
+            id="goalCount">
+            1
+          </div>
+
+          <div class="stat-small">
+            <span id="completedGoals">
+              0
+            </span>
+            completed
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PROGRESS -->
+
+      <div class="card">
+
+        <div class="card-title">
+          🏆 Your Progress
+        </div>
+
+        <div class="card-subtitle">
+          Getting Started
+        </div>
+
+        <div style="margin-top:16px;">
+
+          <div class="progress-label">
+
+            <span>
+              Level <span id="progressLevel">1</span>
+            </span>
+
+            <span id="progressXP">
+              60 / 100 XP
+            </span>
 
           </div>
 
-
-          <div class="card">
-
-            <div class="section-title">
-
-              <h2>
-                🔥
-                <span data-i18n="yourHabits">
-                  Your Habits
-                </span>
-              </h2>
-
-              <button
-                class="btn btn-primary btn-small"
-                onclick="openHabitModal()">
-
-                +
-                <span data-i18n="addHabit">
-                  Add Habit
-                </span>
-
-              </button>
-
-            </div>
+          <div class="progress">
 
             <div
-              id="habitsList"
-              class="list">
+              class="progress-bar"
+              id="xpProgress"
+              style="width:60%;">
             </div>
 
           </div>
 
         </div>
-
-      </section>
-
-
-      <!-- =================================================
-           REFLECTION
-      ================================================= -->
-
-      <section id="page-reflection" class="page">
-
-        <div class="page-header">
-
-          <h1 data-i18n="reflectionCoach">
-            Reflection & Coach
-          </h1>
-
-          <p data-i18n="reflectionIntro">
-            Reflect honestly, learn from your experience,
-            and decide your next 1%.
-          </p>
-
-        </div>
-
-
-        <div class="grid grid-2">
-
-          <div class="card">
-
-            <div class="section-title">
-
-              <h2>
-                🌱
-                <span data-i18n="dailyReflection">
-                  Daily Reflection
-                </span>
-              </h2>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label data-i18n="howFeeling">
-                How are you feeling?
-              </label>
-
-              <div class="moods">
-
-                <button
-                  class="mood"
-                  onclick="selectMood('great',this)">
-                  😄
-                  <span data-i18n="moodGreat">Great</span>
-                </button>
-
-                <button
-                  class="mood"
-                  onclick="selectMood('good',this)">
-                  🙂
-                  <span data-i18n="moodGood">Good</span>
-                </button>
-
-                <button
-                  class="mood"
-                  onclick="selectMood('okay',this)">
-                  😐
-                  <span data-i18n="moodOkay">Okay</span>
-                </button>
-
-                <button
-                  class="mood"
-                  onclick="selectMood('low',this)">
-                  😔
-                  <span data-i18n="moodLow">Low</span>
-                </button>
-
-                <button
-                  class="mood"
-                  onclick="selectMood('difficult',this)">
-                  😣
-                  <span data-i18n="moodDifficult">Difficult</span>
-                </button>
-
-              </div>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label data-i18n="win">
-                What went well?
-              </label>
-
-              <textarea
-                id="reflectionWin"
-                data-placeholder-en="What went well today?"
-                data-placeholder-ar="ما الذي سار بشكل جيد اليوم؟">
-              </textarea>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label data-i18n="challenge">
-                What was difficult?
-              </label>
-
-              <textarea
-                id="reflectionChallenge"
-                data-placeholder-en="What was difficult?"
-                data-placeholder-ar="ما الذي كان صعباً؟">
-              </textarea>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label data-i18n="lesson">
-                What did you learn?
-              </label>
-
-              <textarea
-                id="reflectionLesson"
-                data-placeholder-en="What did you learn today?"
-                data-placeholder-ar="ماذا تعلمت اليوم؟">
-              </textarea>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label data-i18n="gratitude">
-                What are you grateful for?
-              </label>
-
-              <textarea
-                id="reflectionGratitude"
-                data-placeholder-en="What are you grateful for?"
-                data-placeholder-ar="ما الشيء الذي تشعر بالامتنان له؟">
-              </textarea>
-
-            </div>
-
-
-            <button
-              class="btn btn-primary"
-              onclick="saveReflection()">
-
-              ✓
-              <span data-i18n="saveReflection">
-                Save Reflection
-              </span>
-
-            </button>
-
-          </div>
-
-
-        
-
 
         <div
-          class="card"
-          style="margin-top:18px">
+          style="
+            margin-top:10px;
+            font-size:13px;
+            font-weight:800;
+          "
+          id="totalXP">
 
-          <div class="section-title">
+          60 XP
 
-            <h2>
-              📖
-              <span data-i18n="reflectionHistory">
-                Reflection History
+        </div>
+
+      </div>
+
+
+      <!-- WEEK -->
+
+      <div class="card">
+
+        <div class="card-title">
+          📅 This Week
+        </div>
+
+        <div style="margin-top:15px;">
+
+          <div class="progress-label">
+
+            <span></span>
+
+            <strong id="weekPercentage">
+              14%
+            </strong>
+
+          </div>
+
+          <div class="progress">
+
+            <div
+              class="progress-bar"
+              id="weekProgress"
+              style="width:14%;">
+            </div>
+
+          </div>
+
+        </div>
+
+        <div
+          class="week"
+          id="weekDays">
+        </div>
+
+      </div>
+
+
+      <!-- ACHIEVEMENTS -->
+
+      <div class="card">
+
+        <div class="card-title">
+          🏆 Achievements
+        </div>
+
+        <div class="card-subtitle">
+
+          <span id="achievementCount">
+            1
+          </span>
+          / 8
+
+        </div>
+
+
+        <div class="achievements">
+
+          <div class="achievement">
+
+            <div class="achievement-icon">
+              🌱
+            </div>
+
+            <div class="achievement-title">
+              First 1%
+            </div>
+
+            <div class="achievement-text">
+              Complete your first 1% action
+            </div>
+
+          </div>
+
+
+          <div class="achievement locked">
+
+            <div class="achievement-icon">
+              🔥
+            </div>
+
+            <div class="achievement-title">
+              3 Day Spark
+            </div>
+
+            <div class="achievement-text">
+              Build a 3-day streak
+            </div>
+
+          </div>
+
+
+          <div class="achievement locked">
+
+            <div class="achievement-icon">
+              ⚡
+            </div>
+
+            <div class="achievement-title">
+              7 Day Momentum
+            </div>
+
+            <div class="achievement-text">
+              Build a 7-day streak
+            </div>
+
+          </div>
+
+
+          <div class="achievement locked">
+
+            <div class="achievement-icon">
+              🏆
+            </div>
+
+            <div class="achievement-title">
+              30 Day Builder
+            </div>
+
+            <div class="achievement-text">
+              Build a 30-day streak
+            </div>
+
+          </div>
+
+
+          <div class="achievement locked">
+
+            <div class="achievement-icon">
+              🌿
+            </div>
+
+            <div class="achievement-title">
+              Self-Aware
+            </div>
+
+            <div class="achievement-text">
+              Complete 5 reflections
+            </div>
+
+          </div>
+
+
+          <div class="achievement locked">
+
+            <div class="achievement-icon">
+              🔁
+            </div>
+
+            <div class="achievement-title">
+              Habit Builder
+            </div>
+
+            <div class="achievement-text">
+              Complete 10 habit actions
+            </div>
+
+          </div>
+
+
+          <div class="achievement locked">
+
+            <div class="achievement-icon">
+              💫
+            </div>
+
+            <div class="achievement-title">
+              Momentum
+            </div>
+
+            <div class="achievement-text">
+              Earn 500 XP
+            </div>
+
+          </div>
+
+
+          <div class="achievement locked">
+
+            <div class="achievement-icon">
+              👑
+            </div>
+
+            <div class="achievement-title">
+              Vision Builder
+            </div>
+
+            <div class="achievement-text">
+              Earn 1,000 XP
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- FOCUS -->
+
+      <div class="card">
+
+        <div style="
+          display:flex;
+          align-items:center;
+          justify-content:space-between;
+          gap:10px;
+        ">
+
+          <div class="card-title">
+            🎯 Your Focus
+          </div>
+
+          <button
+            class="secondary-btn"
+            onclick="showPageById('vision')">
+
+            View all
+
+          </button>
+
+        </div>
+
+
+        <div class="row">
+
+          <div>
+
+            <div
+              class="row-name"
+              id="focusGoal">
+
+              lose weight 35 kilos
+
+            </div>
+
+            <div
+              class="row-meta"
+              id="focusDeadline">
+
+              📅 Jun 6, 2027
+
+            </div>
+
+          </div>
+
+          <div class="badge">
+            Active
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- HABITS -->
+
+      <div class="card">
+
+        <div style="
+          display:flex;
+          align-items:center;
+          justify-content:space-between;
+          gap:10px;
+        ">
+
+          <div class="card-title">
+            🔥 Habits
+          </div>
+
+          <button
+            class="secondary-btn"
+            onclick="showPageById('plan')">
+
+            Manage
+
+          </button>
+
+        </div>
+
+
+        <div class="row">
+
+          <div>
+
+            <div
+              class="row-name"
+              id="habitName">
+
+              eat healthy exercise for 20 minutes
+
+            </div>
+
+            <div class="row-meta">
+
+              🔥
+              <span id="habitStreak">
+                0
               </span>
-            </h2>
+              day streak
+
+            </div>
 
           </div>
 
-          <div id="reflectionHistory"></div>
-
         </div>
 
-      </section>
+      </div>
+
+    </section>
 
 
-      <!-- =================================================
-           PROFILE
-      ================================================= -->
+    <!-- ===================================================
+         MY VISION
+    =================================================== -->
 
-      <section id="page-profile" class="page">
+    <section
+      class="page"
+      id="vision">
 
-        <div class="page-header">
+      <div class="welcome">
 
-          <h1 data-i18n="profileSettings">
-            Profile & Settings
-          </h1>
-
-          <p data-i18n="profileIntro">
-            Personalize your VISION experience.
-          </p>
-
+        <div class="eyebrow">
+          MY VISION
         </div>
 
+        <h1>
+          ✨ My Vision
+        </h1>
 
-        <div class="grid grid-2">
+        <p>
+          The direction you're building your life toward.
+        </p>
 
-          <div class="card">
+      </div>
 
-            <h2 data-i18n="profile">
-              Profile
-            </h2>
 
-            <div class="form-group">
+      <div class="card">
 
-              <label data-i18n="name">
-                Name
-              </label>
+        <div class="card-title">
+          🎯 Main Goal
+        </div>
 
-              <input id="profileName">
+        <div class="row">
+
+          <div>
+
+            <div
+              class="row-name"
+              id="visionGoal">
+
+              lose weight 35 kilos
 
             </div>
 
+            <div
+              class="row-meta"
+              id="visionDeadline">
 
-            <div class="form-group">
-
-              <label data-i18n="email">
-                Email
-              </label>
-
-              <input
-                id="profileEmail"
-                type="email">
+              📅 Jun 6, 2027
 
             </div>
 
+          </div>
 
-            <button
-              class="btn btn-primary"
-              onclick="saveProfile()">
+          <div class="badge">
+            Active
+          </div>
 
-              ✓
-              <span data-i18n="saveProfile">
-                Save Profile
+        </div>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="card-title">
+          🔥 Current Habit
+        </div>
+
+        <div class="row">
+
+          <div>
+
+            <div
+              class="row-name"
+              id="visionHabit">
+
+              eat healthy exercise for 20 minutes
+
+            </div>
+
+            <div class="row-meta">
+
+              Current streak:
+              <strong id="visionHabitStreak">
+                0
+              </strong>
+              days
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="card-title">
+          🌿 Your Direction
+        </div>
+
+        <p style="
+          margin-top:10px;
+          color:var(--muted);
+          line-height:1.7;
+          font-size:14px;
+        ">
+
+          Become healthier, happier, more independent
+          and build a fulfilling life through small,
+          consistent actions.
+
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         PLAN
+    =================================================== -->
+
+    <section
+      class="page"
+      id="plan">
+
+      <div class="welcome">
+
+        <div class="eyebrow">
+          DAILY PROGRESS
+        </div>
+
+        <h1>
+          🎯 Plan
+        </h1>
+
+        <p>
+          Turn your vision into small actions.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="card-title">
+          ⭐ Today's 1%
+        </div>
+
+        <div
+          class="action-box"
+          style="margin-top:14px;">
+
+          <div
+            class="action-text"
+            id="planAction">
+
+            No action set yet.
+
+          </div>
+
+        </div>
+
+        <button
+          class="primary-btn"
+          style="margin-top:14px;"
+          onclick="openActionModal()">
+
+          + Set today's 1%
+
+        </button>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="card-title">
+          🔥 Habit
+        </div>
+
+        <div class="row">
+
+          <div>
+
+            <div
+              class="row-name"
+              id="planHabit">
+
+              eat healthy exercise for 20 minutes
+
+            </div>
+
+            <div class="row-meta">
+
+              Streak:
+              <span id="planHabitStreak">
+                0
               </span>
-
-            </button>
-
-          </div>
-
-
-          <div class="card">
-
-            <h2 data-i18n="settings">
-              Settings
-            </h2>
-
-
-            <div class="form-group">
-
-              <label data-i18n="language">
-                Language
-              </label>
-
-              <select
-                id="languageSelect"
-                onchange="setLanguage(this.value)">
-
-                <option value="en">
-                  English
-                </option>
-
-                <option value="ar">
-                  العربية
-                </option>
-
-              </select>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label data-i18n="theme">
-                Theme
-              </label>
-
-              <select
-                id="themeSelect"
-                onchange="setTheme(this.value)">
-
-                <option value="light">
-                  Light
-                </option>
-
-                <option value="dark">
-                  Dark
-                </option>
-
-              </select>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label style="display:flex;align-items:center;gap:8px">
-
-                <input
-                  id="notificationsToggle"
-                  type="checkbox"
-                  style="width:auto"
-                  onchange="saveSettings()">
-
-                <span data-i18n="notifications">
-                  Notifications
-                </span>
-
-              </label>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label style="display:flex;align-items:center;gap:8px">
-
-                <input
-                  id="remindersToggle"
-                  type="checkbox"
-                  style="width:auto"
-                  onchange="saveSettings()">
-
-                <span data-i18n="reminders">
-                  Daily reminders
-                </span>
-
-              </label>
+              days
 
             </div>
 
           </div>
 
+          <button
+            class="primary-btn"
+            onclick="completeHabit()">
 
-          <div class="card">
+            Complete
 
-            <h2 data-i18n="data">
-              Your Data
-            </h2>
-
-            <p
-              id="localDataText"
-              style="color:var(--muted);line-height:1.7">
-              Your VISION data is stored locally in this browser.
-            </p>
-
-            <div style="display:flex;flex-wrap:wrap;gap:8px">
-
-              <button
-                class="btn btn-secondary"
-                onclick="exportData()">
-
-                ↓
-                <span data-i18n="export">
-                  Export Data
-                </span>
-
-              </button>
-
-              <button
-                class="btn btn-danger"
-                onclick="clearData()">
-
-                <span data-i18n="clearData">
-                  Clear Data
-                </span>
-
-              </button>
-
-            </div>
-
-          </div>
-
-
-          <div class="card">
-
-            <h2 id="philosophyTitle">
-              🌱 1% Philosophy
-            </h2>
-
-            <p
-              id="philosophyText"
-              style="color:var(--muted);line-height:1.8">
-              Small actions compound. VISION is not asking you
-              to become a completely different person overnight.
-              It helps you consistently move in the direction
-              of the life you chose.
-            </p>
-
-          </div>
+          </button>
 
         </div>
 
-      </section>
+      </div>
 
-    </div>
+    </section>
+
+
+    <!-- ===================================================
+         SETTINGS
+    =================================================== -->
+
+    <section
+      class="page"
+      id="settings">
+
+      <div class="welcome">
+
+        <div class="eyebrow">
+          SETTINGS
+        </div>
+
+        <h1>
+          ⚙️ Profile & Settings
+        </h1>
+
+        <p>
+          Manage your VISION experience.
+        </p>
+
+      </div>
+
+
+      <!-- PROFILE -->
+
+      <div class="card">
+
+        <div class="card-title">
+          Profile
+        </div>
+
+        <div
+          class="form-group"
+          style="margin-top:17px;">
+
+          <label>
+            Your name
+          </label>
+
+          <input
+            id="profileName"
+            type="text"
+            value="ghada alani">
+
+        </div>
+
+        <button
+          class="primary-btn"
+          onclick="saveProfile()">
+
+          Save profile
+
+        </button>
+
+      </div>
+
+
+      <!-- THEME -->
+
+      <div class="card">
+
+        <div class="card-title">
+          Appearance
+        </div>
+
+        <div class="setting-row">
+
+          <div>
+
+            <div class="setting-title">
+              Theme
+            </div>
+
+            <div class="setting-description">
+              Choose between the gentle light
+              and dark green themes.
+            </div>
+
+          </div>
+
+          <button
+            class="theme-toggle"
+            onclick="toggleTheme()"
+            id="settingsThemeButton">
+
+            🌙 Dark
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- LANGUAGE -->
+
+      <div class="card">
+
+        <div class="card-title">
+          Language
+        </div>
+
+        <div class="setting-row">
+
+          <div>
+
+            <div class="setting-title">
+              English / العربية
+            </div>
+
+            <div class="setting-description">
+              Switch the VISION interface language.
+            </div>
+
+          </div>
+
+          <button
+            class="theme-toggle"
+            onclick="toggleLanguage()">
+
+            <span id="settingsLanguageButton">
+              العربية
+            </span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- GOAL -->
+
+      <div class="card">
+
+        <div class="card-title">
+          Main Goal
+        </div>
+
+        <div
+          class="form-group"
+          style="margin-top:17px;">
+
+          <label>
+            Goal
+          </label>
+
+          <input
+            id="goalInput"
+            value="lose weight 35 kilos">
+
+        </div>
+
+        <div class="form-group">
+
+          <label>
+            Target date
+          </label>
+
+          <input
+            id="deadlineInput"
+            type="date"
+            value="2027-06-06">
+
+        </div>
+
+        <button
+          class="primary-btn"
+          onclick="saveGoal()">
+
+          Save goal
+
+        </button>
+
+      </div>
+
+    </section>
 
   </main>
 
 </div>
 
-</section>
 
-
-<!-- =====================================================
-     MODAL
-===================================================== -->
+<!-- =======================================================
+     ACTION MODAL
+======================================================= -->
 
 <div
-  id="modalBackdrop"
-  class="modal-backdrop"
-  onclick="closeModal(event)">
+  class="modal"
+  id="actionModal">
 
-  <div
-    class="modal"
-    onclick="event.stopPropagation()">
+  <div class="modal-box">
 
-    <div class="modal-head">
+    <div class="modal-header">
 
-      <h2 id="modalTitle">
-        Add
+      <h2>
+        ⭐ Set today's 1%
       </h2>
 
       <button
-        class="close"
-        onclick="closeModal()">
+        class="close-btn"
+        onclick="closeModal('actionModal')">
+
         ×
+
       </button>
 
     </div>
 
-    <div id="modalBody"></div>
+
+    <div class="form-group">
+
+      <label>
+        What is one small action you can complete today?
+      </label>
+
+      <textarea
+        id="actionInput"
+        placeholder="Example: Exercise for 20 minutes"></textarea>
+
+    </div>
+
+
+    <button
+      class="primary-btn"
+      onclick="saveAction()">
+
+      Save 1% Action
+
+    </button>
 
   </div>
 
 </div>
 
 
+<!-- =======================================================
+     REFLECTION MODAL
+======================================================= -->
+
 <div
-  id="toastContainer"
-  class="toast-container">
+  class="modal"
+  id="reflectionModal">
+
+  <div class="modal-box">
+
+    <div class="modal-header">
+
+      <h2>
+        ✍ Reflection
+      </h2>
+
+      <button
+        class="close-btn"
+        onclick="closeModal('reflectionModal')">
+
+        ×
+
+      </button>
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label>
+        How did today go?
+      </label>
+
+      <textarea
+        id="reflectionInput"
+        placeholder="What went well? What can you improve tomorrow?"></textarea>
+
+    </div>
+
+
+    <button
+      class="primary-btn"
+      onclick="saveReflection()">
+
+      Save Reflection
+
+    </button>
+
+  </div>
+
 </div>
 
 
 <script>
 
 /* =========================================================
-   STORAGE
+   DEFAULT DATA
 ========================================================= */
 
-const STORAGE_KEY = "MY_VISION_APP_V4";
+const DEFAULT_DATA = {
 
-let authMode = "signup";
-let selectedMood = "";
-let editingGoalId = null;
-let editingHabitId = null;
-let editingReflectionId = null;
+  name: "ghada alani",
 
-
-/* =========================================================
-   TRANSLATIONS
-========================================================= */
-
-const translations = {
-
-  en: {
-
-    appName:"VISION",
-
-    appTitle:"VISION — 1% Better Every Day",
-
-    tagline:"Turn your vision into reality.",
-
-    landingDescription:
-      "Define the life you want, turn it into meaningful goals, and take one small action every day.",
-
-    landingArabic:
-      "Your vision is the destination — your daily action is the path.",
-
-    startJourney:"Start Your Journey",
-
-    signIn:"Sign In",
-
-    createAccount:"Create Account",
-
-    welcomeBack:"Welcome back",
-
-    createYourAccount:"Create your account",
-
-    authSignupSubtitle:
-      "Start building your future one step at a time.",
-
-    authLoginSubtitle:
-      "Keep building your life 1% at a time.",
-
-    alreadyAccount:
-      "Already have an account?",
-
-    noAccount:
-      "Don't have an account?",
-
-    signInSmall:"Sign in",
-
-    createAccountSmall:"Create account",
-
-    name:"Name",
-
-    email:"Email",
-
-    password:"Password",
-
-    back:"Back",
-
-    brandSubtitle:"1% better every day",
-
-    home:"Home",
-
-    myVision:"My Vision",
-
-    goalsHabits:"Goals & Habits",
-
-    reflectionCoach:"Reflection & Coach",
-
-    profileSettings:"Profile & Settings",
-
-    logout:"Log out",
-
-    yourJourney:"YOUR JOURNEY",
-
-    homeHero:
-      "Your vision gives you direction. Your 1% action gives you momentum.",
-
-    setOnePercent:"Set today's 1%",
-
-    reflect:"Reflect",
-
-    onePercentAction:"⭐ 1% ACTION",
-
-    onePercentDefault:
-      "Choose one small action that moves your life forward.",
-
-    onePercentToday:"Today's action",
-
-    completeOnePercent:"Complete my 1%",
-
-    edit:"Edit",
-    delete:"Delete",
-    editReflection:"Edit Reflection",
-    deleteReflection:"Delete Reflection",
-    deleteReflectionConfirm:"Delete this reflection?",
-    reflectionDeleted:"Reflection deleted.",
-    deleteOnePercent:"Delete 1% action",
-    deleteOnePercentConfirm:"Delete today's 1% action?",
-    onePercentDeleted:"Your 1% action was deleted.",
-
-    setMyOnePercent:"Set my 1%",
-
-    level:"LEVEL",
-
-    xp:"XP",
-
-    streak:"STREAK",
-
-    days:"days",
-
-    day:"day",
-
-    goals:"GOALS",
-
-    completed:"completed",
-
-    yourProgress:"Your Progress",
-
-    thisWeek:"This Week",
-
-    achievements:"Achievements",
-
-    focus:"Your Focus",
-
-    viewAll:"View all",
-
-    habits:"Habits",
-
-    manage:"Manage",
-
-    myVisionTitle:"My Vision",
-
-    visionIntro:
-      "Define the life you want to build. Your daily actions will connect back to it.",
-
-    visionStatement:"Vision Statement",
-
-    saveVision:"Save Vision",
-
-    whyMatters:"Why does this matter to you?",
-
-    futureYou:"Future You",
-
-    values:"Your Values",
-
-    visionRule:"The 1% Rule",
-
-    northStar:"YOUR NORTH STAR",
-
-    visionPlaceholder:
-      "What kind of life do you want to create?",
-
-    whyPlaceholder:
-      "Why is this life important to you?",
-
-    futurePlaceholder:
-      "Imagine yourself living this life. What does it look like?",
-
-    valuesPlaceholder:
-      "What principles matter most to you?",
-
-    visionPreviewEmpty:
-      "Your vision will appear here.",
-
-    visionWhyEmpty:
-      "Add your vision to give your daily actions meaning.",
-
-    visionRuleText:
-      "You don't need to transform your entire life today. You need to identify one meaningful action that moves you slightly closer to the person and life you want.",
-
-    plan:"Plan",
-
-    planIntro:
-      "Turn your vision into goals, habits and small daily progress.",
-
-    openReflection:"Reflect",
-
-    smartCoach:"VISION Coach",
-
-    coachLocalShort:"Works with your VISION data",
-
-    coachAiShort:"AI + your VISION data",
-    askCoach:"Ask  ",
-    todayCoach:"Focus my day",
-    goalCoach:"Improve my plan",
-    coachQuestionPlaceholder:"Ask your coach something about your goals, habits or next step...",
-    aiThinking:"Your   is thinking...",
-    aiUnavailable:"  is unavailable right now. Your local VISION coach is still available below.",
-    aiSetup:"Add GEMINI_API_KEY to Vercel Environment Variables to enable the  .",
-
-    visualize:"Visualize Your Future",
-
-    visualizeHelp:
-      "Add a few images that represent the life you are building. They stay on this device.",
-
-    addImage:"Add image",
-
-    removeImage:"Remove",
-
-    imageCaption:"What does this represent?",
-
-    imageSaved:"Image added to your vision board.",
-
-    imageTooLarge:"This image is too large. Please choose a smaller image.",
-
-    noVisionImages:"Your vision board is empty. Add images, quotes, notes, affirmations or goals that make your future feel real.",
-
-    addQuote:"Add quote",
-    addNote:"Add note",
-    addAffirmation:"Add affirmation",
-    addGoalCard:"Add goal",
-    clearBoard:"Clear board",
-    quotePrompt:"Write a quote for your future:",
-    notePrompt:"Write a note for your future:",
-    affirmationPrompt:"Write an affirmation:",
-    boardTextPrompt:"Write something for your vision board:",
-    quoteLabel:"QUOTE",
-    noteLabel:"NOTE",
-    affirmationLabel:"AFFIRMATION",
-    goalLabel:"GOAL",
-    noGoalsForBoard:"Create a goal first, then add it to your vision board.",
-    chooseGoalPrompt:"Enter the number of the goal you want to visualize:",
-    editBoardPrompt:"Edit this vision board item:",
-    editGoalCardPrompt:"Edit the goal title:",
-    deleteBoardItemConfirm:"Delete this item from your vision board?",
-    clearBoardConfirm:"Clear your entire vision board? This cannot be undone.",
-
-    goalsIntro:
-      "Turn your vision into concrete milestones and repeatable actions.",
-
-    yourGoals:"Your Goals",
-
-    addGoal:"Add Goal",
-
-    yourHabits:"Your Habits",
-
-    addHabit:"Add Habit",
-
-    newGoal:"New Goal",
-
-    editGoal:"Edit Goal",
-
-    goalTitle:"Goal title",
-
-    goalDescription:"Description",
-
-    targetDate:"Target date",
-
-    saveGoal:"Save Goal",
-
-    newHabit:"New Habit",
-
-    editHabit:"Edit Habit",
-
-    habitName:"Habit name",
-
-    frequency:"Frequency",
-
-    daily:"Daily",
-
-    weekly:"Weekly",
-
-    saveHabit:"Save Habit",
-
-    noGoals:
-      "No goals yet.",
-
-    addFirstGoal:
-      "Add your first goal.",
-
-    noHabits:
-      "No habits yet.",
-
-    addSmallHabit:
-      "Add a small habit.",
-
-    noGoalsHome:
-      "Add your first goal.",
-
-    noHabitsHome:
-      "Add a small habit.",
-
-    reflectionIntro:
-      "Reflect honestly, learn from your experience, and decide your next 1%.",
-
-    dailyReflection:"Daily Reflection",
-
-    howFeeling:"How are you feeling?",
-
-    moodGreat:"Great",
-
-    moodGood:"Good",
-
-    moodOkay:"Okay",
-
-    moodLow:"Low",
-
-    moodDifficult:"Difficult",
-
-    win:"What went well?",
-
-    challenge:"What was difficult?",
-
-    lesson:"What did you learn?",
-
-    gratitude:"What are you grateful for?",
-
-    saveReflection:"Save Reflection",
-
-    myCoach:"My Coach",
-
-    reflectionHistory:"Reflection History",
-
-    noReflections:
-      "No reflections yet.",
-
-    profileIntro:
-      "Personalize your VISION experience.",
-
-    profile:"Profile",
-
-    saveProfile:"Save Profile",
-
-    settings:"Settings",
-
-    language:"Language",
-
-    theme:"Theme",
-
-    light:"Light",
-
-    dark:"Dark",
-
-    notifications:"Notifications",
-
-    reminders:"Daily reminders",
-
-    data:"Your Data",
-
-    localData:
-      "Your VISION data is stored locally in this browser.",
-
-    export:"Export Data",
-
-    clearData:"Clear Data",
-
-    philosophyTitle:"🌱 1% Philosophy",
-
-    philosophyText:
-      "Small actions compound. VISION is not asking you to become a completely different person overnight. It helps you consistently move in the direction of the life you chose.",
-
-    coachLocal:
-      "This coach uses your local app data and practical rules — not an external AI model.",
-
-    suggestedStep:"Suggested next step",
-
-    addVision:
-      "Write your vision statement in My Vision.",
-
-    addGoalCoach:
-      "Add one goal that genuinely supports your vision.",
-
-    setActionCoach:
-      "Set today's 1% action and complete it.",
-
-    addHabitCoach:
-      "Add one small habit connected to one of your goals.",
-
-    reflectCoach:
-      "Write your first daily reflection.",
-
-    momentumCoach:
-      "Use your latest reflection to choose a clearer 1% action.",
-
-    coachStartTitle:"Start with direction",
-
-    coachStartMessage:
-      "Before trying to improve everything, define a clear picture of the life you want to build.",
-
-    coachGoalTitle:"Turn vision into a goal",
-
-    coachGoalMessage:
-      "You have direction. The next step is choosing a concrete outcome you can work toward.",
-
-    coachActionTitle:"What's your next step?",
-
-    coachActionMessage:
-      "You don't need to accomplish everything today. Focus on one action you can actually complete.",
-
-    coachHabitTitle:"Turn progress into a habit",
-
-    coachHabitMessage:
-      "You completed today's action. Habits help make this kind of progress more consistent.",
-
-    coachReflectTitle:"Pause and learn",
-
-    coachReflectMessage:
-      "Progress isn't only about doing. Notice what worked and what didn't.",
-
-    coachMomentumTitle:"Keep building",
-
-    coachMomentumMessage:
-      "You're closing the loop: vision, action, habit and reflection. Don't chase perfection; build consistency.",
-
-    saveVisionSuccess:
-      "Your vision has been saved.",
-
-    onePercentSaved:
-      "Your 1% action is set.",
-
-    onePercentCompleted:
-      "Your 1% is complete!",
-
-    alreadyCompleted:
-      "You already completed your 1% today.",
-
-    writeAction:
-      "Write a small action first.",
-
-    goalTitleRequired:
-      "Please enter a goal title.",
-
-    habitRequired:
-      "Please enter a habit name.",
-
-    goalDeleted:
-      "Goal deleted.",
-
-    habitDeleted:
-      "Habit deleted.",
-
-    reflectionRequired:
-      "Add at least one reflection.",
-
-    reflectionSaved:
-      "Reflection saved.",
-
-    profileSaved:
-      "Profile saved.",
-
-    dataCleared:
-      "Your data has been cleared.",
-
-    newBadge:"New badge",
-
-    reachedLevel:"You reached Level",
-
-    xpEarned:"XP",
-
-    todayAction:"Today's action",
-
-    weekly:"Weekly",
-
-    dailyLabel:"Daily",
-
-    editGoal:"Edit Goal",
-
-    editHabit:"Edit Habit",
-
-    deleteGoalConfirm:
-      "Delete this goal?",
-
-    deleteHabitConfirm:
-      "Delete this habit?",
-
-    clearDataConfirm:
-      "This will delete all VISION data from this browser. Are you sure?",
-
-    firstOnePercent:"First 1%",
-
-    firstOnePercentDesc:
-      "Complete your first 1% action",
-
-    threeDaySpark:"3 Day Spark",
-
-    threeDaySparkDesc:
-      "Build a 3-day streak",
-
-    sevenDayMomentum:"7 Day Momentum",
-
-    sevenDayMomentumDesc:
-      "Build a 7-day streak",
-
-    thirtyDayBuilder:"30 Day Builder",
-
-    thirtyDayBuilderDesc:
-      "Build a 30-day streak",
-
-    selfAware:"Self-Aware",
-
-    selfAwareDesc:
-      "Complete 5 reflections",
-
-    habitBuilder:"Habit Builder",
-
-    habitBuilderDesc:
-      "Complete 10 habit actions",
-
-    momentum:"Momentum",
-
-    momentumDesc:
-      "Earn 500 XP",
-
-    visionBuilder:"Vision Builder",
-
-    visionBuilderDesc:
-      "Earn 1,000 XP",
-
-    level1:"Getting Started",
-
-    level2:"First Steps",
-
-    level3:"Building Momentum",
-
-    level4:"Growing",
-
-    level5:"Consistent",
-
-    level6:"Focused",
-
-    level7:"Momentum Builder",
-
-    level8:"Strong Foundation",
-
-    level9:"1% Master",
-
-    level10:"Vision Builder",
-
-    toNextLevel:"XP to next level",
-
-    maximumLevel:"Maximum level",
-
-    streakDay:"day streak",
-
-    noGoalHome:
-      "No active goals yet.",
-
-    noHabitHome:
-      "No habits yet."
-
+  goal: {
+    title: "lose weight 35 kilos",
+    deadline: "2027-06-06",
+    completed: false
   },
 
+  habit: {
+    title: "eat healthy exercise for 20 minutes",
+    streak: 0,
+    completedToday: false
+  },
 
-  ar: {
+  action: "",
 
-    appName:"رؤيتي",
+  actionCompleted: false,
 
-    appTitle:"رؤيتي — تحسّن ١٪ كل يوم",
+  streak: 1,
 
-    tagline:"حوّل رؤيتك إلى واقع.",
+  xp: 60,
 
-    landingDescription:
-      "حدد الحياة التي تريدها، وحوّلها إلى أهداف ذات معنى، واتخذ خطوة صغيرة كل يوم.",
+  reflections: [],
 
-    landingArabic:
-      "رؤيتك هي الوجهة — وخطوتك اليومية هي الطريق.",
+  weekly: {
+    Sun: false,
+    Mon: false,
+    Tue: false,
+    Wed: false,
+    Thu: false,
+    Fri: true,
+    Sat: false
+  },
 
-    startJourney:"ابدأ رحلتك",
-
-    signIn:"تسجيل الدخول",
-
-    createAccount:"إنشاء حساب",
-
-    welcomeBack:"مرحباً بعودتك",
-
-    createYourAccount:"أنشئ حسابك",
-
-    authSignupSubtitle:
-      "ابدأ ببناء مستقبلك خطوة صغيرة في كل مرة.",
-
-    authLoginSubtitle:
-      "استمر في بناء حياتك بنسبة ١٪ كل يوم.",
-
-    alreadyAccount:
-      "لديك حساب بالفعل؟",
-
-    noAccount:
-      "ليس لديك حساب؟",
-
-    signInSmall:"تسجيل الدخول",
-
-    createAccountSmall:"إنشاء حساب",
-
-    name:"الاسم",
-
-    email:"البريد الإلكتروني",
-
-    password:"كلمة المرور",
-
-    back:"رجوع",
-
-    brandSubtitle:"تحسّن ١٪ كل يوم",
-
-    home:"الرئيسية",
-
-    myVision:"رؤيتي",
-
-    goalsHabits:"الأهداف والعادات",
-
-    reflectionCoach:"التأمل والمدرب",
-
-    profileSettings:"الملف والإعدادات",
-
-    logout:"تسجيل الخروج",
-
-    yourJourney:"رحلتك",
-
-    homeHero:
-      "رؤيتك تمنحك الاتجاه، وخطوتك ١٪ تمنحك التقدم.",
-
-    setOnePercent:"حدد خطوة ١٪ اليوم",
-
-    reflect:"تأمل",
-
-    onePercentAction:"⭐ خطوة ١٪",
-
-    onePercentDefault:
-      "اختر خطوة صغيرة تحرك حياتك إلى الأمام.",
-
-    onePercentToday:"خطوة اليوم",
-
-    completeOnePercent:"أنجز خطوتي ١٪",
-
-    edit:"تعديل",
-    delete:"حذف",
-    editReflection:"تعديل التأمل",
-    deleteReflection:"حذف التأمل",
-    deleteReflectionConfirm:"هل تريد حذف هذا التأمل؟",
-    reflectionDeleted:"تم حذف التأمل.",
-    deleteOnePercent:"حذف خطوة ١٪",
-    deleteOnePercentConfirm:"هل تريد حذف خطوة ١٪ لليوم؟",
-    onePercentDeleted:"تم حذف خطوة ١٪.",
-
-    setMyOnePercent:"حدد خطوتي ١٪",
-
-    level:"المستوى",
-
-    xp:"نقاط الخبرة",
-
-    streak:"السلسلة",
-
-    days:"أيام",
-
-    day:"يوم",
-
-    goals:"الأهداف",
-
-    completed:"مكتمل",
-
-    yourProgress:"تقدمك",
-
-    thisWeek:"هذا الأسبوع",
-
-    achievements:"الإنجازات",
-
-    focus:"تركيزك",
-
-    viewAll:"عرض الكل",
-
-    habits:"العادات",
-
-    manage:"إدارة",
-
-    myVisionTitle:"رؤيتي",
-
-    visionIntro:
-      "حدد الحياة التي تريد بناءها. خطواتك اليومية ستقربك منها.",
-
-    visionStatement:"بيان الرؤية",
-
-    saveVision:"حفظ الرؤية",
-
-    whyMatters:"لماذا هذه الرؤية مهمة لك؟",
-
-    futureYou:"نسختك المستقبلية",
-
-    values:"قيمك",
-
-    visionRule:"قاعدة ١٪",
-
-    northStar:"بوصلتك",
-
-    visionPlaceholder:
-      "ما نوع الحياة التي تريد بناءها؟",
-
-    whyPlaceholder:
-      "لماذا هذه الحياة مهمة لك؟",
-
-    futurePlaceholder:
-      "تخيل نفسك وأنت تعيش هذه الحياة. كيف تبدو؟",
-
-    valuesPlaceholder:
-      "ما المبادئ الأكثر أهمية بالنسبة لك؟",
-
-    visionPreviewEmpty:
-      "ستظهر رؤيتك هنا.",
-
-    visionWhyEmpty:
-      "أضف رؤيتك لتمنح خطواتك اليومية معنى.",
-
-    visionRuleText:
-      "لا تحتاج إلى تغيير حياتك بالكامل اليوم. تحتاج فقط إلى تحديد خطوة واحدة ذات معنى تقربك قليلاً من الشخص والحياة التي تريدها.",
-
-    plan:"الخطة",
-
-    planIntro:
-      "حوّل رؤيتك إلى أهداف وعادات وتقدّم يومي صغير.",
-
-    openReflection:"تأمل",
-
-    smartCoach:"مدرب رؤيتي",
-
-    coachLocalShort:"يعمل باستخدام بيانات رؤيتك",
-
-    coachAiShort:"ذكاء اصطناعي + بيانات رؤيتك",
-    askCoach:"اسأل مدرب VISION بالذكاء الاصطناعي",
-    todayCoach:"ركّز يومي",
-    goalCoach:"حسّن خطتي",
-    coachQuestionPlaceholder:"اسأل مدربك عن أهدافك أو عاداتك أو خطوتك التالية...",
-    aiThinking:"مدربك بالذكاء الاصطناعي يفكر...",
-    aiUnavailable:"مدرب الذكاء الاصطناعي غير متاح الآن. لا يزال مدرب VISION المحلي متاحًا.",
-    aiSetup:"أضف GEMINI_API_KEY إلى متغيرات البيئة في Vercel لتفعيل مدرب الذكاء الاصطناعي.",
-
-    visualize:"تخيّل مستقبلك",
-
-    visualizeHelp:
-      "أضف بعض الصور التي تمثل الحياة التي تبنيها. ستبقى على هذا الجهاز.",
-
-    addImage:"إضافة صورة",
-
-    removeImage:"حذف",
-
-    imageCaption:"ماذا تمثل هذه الصورة؟",
-
-    imageSaved:"تمت إضافة الصورة إلى لوحة رؤيتك.",
-
-    imageTooLarge:"الصورة كبيرة جداً. اختر صورة أصغر.",
-
-    noVisionImages:"لوحة رؤيتك فارغة. أضف صوراً أو اقتباسات أو ملاحظات أو تأكيدات أو أهدافاً تجعل مستقبلك أكثر واقعية.",
-
-    addQuote:"إضافة اقتباس",
-    addNote:"إضافة ملاحظة",
-    addAffirmation:"إضافة تأكيد",
-    addGoalCard:"إضافة هدف",
-    clearBoard:"مسح اللوحة",
-    quotePrompt:"اكتب اقتباساً لمستقبلك:",
-    notePrompt:"اكتب ملاحظة لمستقبلك:",
-    affirmationPrompt:"اكتب تأكيداً إيجابياً:",
-    boardTextPrompt:"اكتب شيئاً للوحة رؤيتك:",
-    quoteLabel:"اقتباس",
-    noteLabel:"ملاحظة",
-    affirmationLabel:"تأكيد",
-    goalLabel:"هدف",
-    noGoalsForBoard:"أنشئ هدفاً أولاً، ثم أضفه إلى لوحة رؤيتك.",
-    chooseGoalPrompt:"أدخل رقم الهدف الذي تريد تصوره:",
-    editBoardPrompt:"عدّل هذا العنصر في لوحة رؤيتك:",
-    editGoalCardPrompt:"عدّل عنوان الهدف:",
-    deleteBoardItemConfirm:"هل تريد حذف هذا العنصر من لوحة رؤيتك؟",
-    clearBoardConfirm:"هل تريد مسح لوحة رؤيتك بالكامل؟ لا يمكن التراجع عن ذلك.",
-
-    goalsIntro:
-      "حوّل رؤيتك إلى مراحل واضحة وأفعال قابلة للتكرار.",
-
-    yourGoals:"أهدافك",
-
-    addGoal:"إضافة هدف",
-
-    yourHabits:"عاداتك",
-
-    addHabit:"إضافة عادة",
-
-    newGoal:"هدف جديد",
-
-    editGoal:"تعديل الهدف",
-
-    goalTitle:"اسم الهدف",
-
-    goalDescription:"الوصف",
-
-    targetDate:"تاريخ الهدف",
-
-    saveGoal:"حفظ الهدف",
-
-    newHabit:"عادة جديدة",
-
-    editHabit:"تعديل العادة",
-
-    habitName:"اسم العادة",
-
-    frequency:"التكرار",
-
-    daily:"يومياً",
-
-    weekly:"أسبوعياً",
-
-    saveHabit:"حفظ العادة",
-
-    noGoals:
-      "لا توجد أهداف بعد.",
-
-    addFirstGoal:
-      "أضف هدفك الأول.",
-
-    noHabits:
-      "لا توجد عادات بعد.",
-
-    addSmallHabit:
-      "أضف عادة صغيرة.",
-
-    noGoalsHome:
-      "لا توجد أهداف نشطة بعد.",
-
-    noHabitsHome:
-      "لا توجد عادات بعد.",
-
-    reflectionIntro:
-      "تأمل بصدق، تعلم من تجربتك، وحدد خطوتك التالية.",
-
-    dailyReflection:"التأمل اليومي",
-
-    howFeeling:"كيف تشعر اليوم؟",
-
-    moodGreat:"رائع",
-
-    moodGood:"جيد",
-
-    moodOkay:"عادي",
-
-    moodLow:"منخفض",
-
-    moodDifficult:"صعب",
-
-    win:"ما الذي سار بشكل جيد؟",
-
-    challenge:"ما الذي كان صعباً؟",
-
-    lesson:"ماذا تعلمت؟",
-
-    gratitude:"ما الشيء الذي تشعر بالامتنان له؟",
-
-    saveReflection:"حفظ التأمل",
-
-    myCoach:"مدربي",
-
-    reflectionHistory:"سجل التأمل",
-
-    noReflections:
-      "لا توجد تأملات بعد.",
-
-    profileIntro:
-      "خصص تجربة رؤيتي الخاصة بك.",
-
-    profile:"الملف الشخصي",
-
-    saveProfile:"حفظ الملف",
-
-    settings:"الإعدادات",
-
-    language:"اللغة",
-
-    theme:"المظهر",
-
-    light:"فاتح",
-
-    dark:"داكن",
-
-    notifications:"الإشعارات",
-
-    reminders:"التذكيرات اليومية",
-
-    data:"بياناتك",
-
-    localData:
-      "يتم تخزين بيانات رؤيتي محلياً في هذا المتصفح.",
-
-    export:"تصدير البيانات",
-
-    clearData:"مسح البيانات",
-
-    philosophyTitle:"🌱 فلسفة ١٪",
-
-    philosophyText:
-      "الخطوات الصغيرة تتراكم. رؤيتي لا تطلب منك أن تصبح شخصاً مختلفاً بالكامل بين ليلة وضحاها. إنها تساعدك على التحرك باستمرار نحو الحياة التي اخترتها.",
-
-    coachLocal:
-      "يستخدم هذا المدرب بيانات التطبيق المحلية وقواعد عملية — وليس نموذج ذكاء اصطناعي خارجياً.",
-
-    suggestedStep:"الخطوة المقترحة",
-
-    addVision:
-      "اكتب بيان رؤيتك في قسم «رؤيتي».",
-
-    addGoalCoach:
-      "أضف هدفاً واحداً يدعم رؤيتك فعلاً.",
-
-    setActionCoach:
-      "حدد خطوة ١٪ اليوم وأنجزها.",
-
-    addHabitCoach:
-      "أضف عادة صغيرة مرتبطة بأحد أهدافك.",
-
-    reflectCoach:
-      "اكتب أول تأمل يومي لك.",
-
-    momentumCoach:
-      "استخدم تأملك الأخير لاختيار خطوة ١٪ أكثر وضوحاً.",
-
-    coachStartTitle:"ابدأ بالاتجاه",
-
-    coachStartMessage:
-      "قبل محاولة تحسين كل شيء، حدد صورة واضحة للحياة التي تريد بناءها.",
-
-    coachGoalTitle:"حوّل الرؤية إلى هدف",
-
-    coachGoalMessage:
-      "لديك اتجاه. الخطوة التالية هي اختيار نتيجة واضحة يمكنك العمل عليها.",
-
-    coachActionTitle:"ما خطوتك التالية؟",
-
-    coachActionMessage:
-      "لا تحتاج إلى إنجاز كل شيء اليوم. ركز على خطوة واحدة يمكنك إنجازها فعلاً.",
-
-    coachHabitTitle:"حوّل التقدم إلى عادة",
-
-    coachHabitMessage:
-      "لقد أنجزت خطوة اليوم. العادات تساعدك على جعل هذا النوع من التقدم أكثر ثباتاً.",
-
-    coachReflectTitle:"توقف وتعلم",
-
-    coachReflectMessage:
-      "التقدم لا يتعلق بالفعل فقط. لاحظ ما نجح وما لم ينجح.",
-
-    coachMomentumTitle:"استمر في البناء",
-
-    coachMomentumMessage:
-      "أنت تغلق الحلقة: الرؤية، الفعل، العادة والتأمل. لا تبحث عن الكمال؛ ابنِ الاستمرارية.",
-
-    saveVisionSuccess:
-      "تم حفظ رؤيتك.",
-
-    onePercentSaved:
-      "تم تحديد خطوة ١٪.",
-
-    onePercentCompleted:
-      "تم إنجاز خطوة ١٪ اليوم!",
-
-    alreadyCompleted:
-      "لقد أنجزت خطوة ١٪ اليوم بالفعل.",
-
-    writeAction:
-      "اكتب خطوة صغيرة أولاً.",
-
-    goalTitleRequired:
-      "أدخل اسم الهدف.",
-
-    habitRequired:
-      "أدخل اسم العادة.",
-
-    goalDeleted:
-      "تم حذف الهدف.",
-
-    habitDeleted:
-      "تم حذف العادة.",
-
-    reflectionRequired:
-      "أضف شيئاً واحداً على الأقل.",
-
-    reflectionSaved:
-      "تم حفظ التأمل.",
-
-    profileSaved:
-      "تم حفظ الملف.",
-
-    newBadge:"شارة جديدة",
-
-    reachedLevel:"وصلت إلى المستوى",
-
-    xpEarned:"نقطة خبرة",
-
-    todayAction:"خطوة اليوم",
-
-    weekly:"أسبوعياً",
-
-    dailyLabel:"يومياً",
-
-    editGoal:"تعديل الهدف",
-
-    editHabit:"تعديل العادة",
-
-    deleteGoalConfirm:
-      "هل تريد حذف هذا الهدف؟",
-
-    deleteHabitConfirm:
-      "هل تريد حذف هذه العادة؟",
-
-    clearDataConfirm:
-      "سيتم حذف جميع بيانات رؤيتي من هذا المتصفح. هل أنت متأكد؟",
-
-    firstOnePercent:"أول ١٪",
-
-    firstOnePercentDesc:
-      "أنجز أول خطوة ١٪",
-
-    threeDaySpark:"شرارة ٣ أيام",
-
-    threeDaySparkDesc:
-      "ابنِ سلسلة لمدة ٣ أيام",
-
-    sevenDayMomentum:"زخم ٧ أيام",
-
-    sevenDayMomentumDesc:
-      "ابنِ سلسلة لمدة ٧ أيام",
-
-    thirtyDayBuilder:"باني ٣٠ يوماً",
-
-    thirtyDayBuilderDesc:
-      "ابنِ سلسلة لمدة ٣٠ يوماً",
-
-    selfAware:"وعي ذاتي",
-
-    selfAwareDesc:
-      "أكمل ٥ تأملات",
-
-    habitBuilder:"باني العادات",
-
-    habitBuilderDesc:
-      "أكمل ١٠ إجراءات للعادات",
-
-    momentum:"الزخم",
-
-    momentumDesc:
-      "اكسب ٥٠٠ نقطة خبرة",
-
-    visionBuilder:"باني الرؤية",
-
-    visionBuilderDesc:
-      "اكسب ١٠٠٠ نقطة خبرة",
-
-    level1:"البداية",
-
-    level2:"الخطوات الأولى",
-
-    level3:"بناء الزخم",
-
-    level4:"النمو",
-
-    level5:"الاستمرارية",
-
-    level6:"التركيز",
-
-    level7:"باني الزخم",
-
-    level8:"أساس قوي",
-
-    level9:"سيد ١٪",
-
-    level10:"باني الرؤية",
-
-    toNextLevel:"نقطة للمستوى التالي",
-
-    maximumLevel:"أعلى مستوى",
-
-    streakDay:"سلسلة يوم",
-
-    noGoalHome:
-      "لا توجد أهداف نشطة بعد.",
-
-    noHabitHome:
-      "لا توجد عادات بعد."
-
-  }
+  language: "en"
 
 };
 
 
 /* =========================================================
-   LEVELS
+   LOAD DATA
 ========================================================= */
-
-const LEVELS = [
-  {level:1,xp:0,name:"level1"},
-  {level:2,xp:100,name:"level2"},
-  {level:3,xp:250,name:"level3"},
-  {level:4,xp:500,name:"level4"},
-  {level:5,xp:850,name:"level5"},
-  {level:6,xp:1300,name:"level6"},
-  {level:7,xp:1900,name:"level7"},
-  {level:8,xp:2700,name:"level8"},
-  {level:9,xp:3800,name:"level9"},
-  {level:10,xp:5200,name:"level10"}
-];
-
-
-const BADGES = [
-
-  {
-    id:"first1",
-    icon:"🌱",
-    name:"firstOnePercent",
-    desc:"firstOnePercentDesc",
-    check:g => g.completedOnePercentDates.length >= 1
-  },
-
-  {
-    id:"three",
-    icon:"🔥",
-    name:"threeDaySpark",
-    desc:"threeDaySparkDesc",
-    check:g => g.streak >= 3
-  },
-
-  {
-    id:"seven",
-    icon:"⚡",
-    name:"sevenDayMomentum",
-    desc:"sevenDayMomentumDesc",
-    check:g => g.streak >= 7
-  },
-
-  {
-    id:"thirty",
-    icon:"🏆",
-    name:"thirtyDayBuilder",
-    desc:"thirtyDayBuilderDesc",
-    check:g => g.streak >= 30
-  },
-
-  {
-    id:"reflection",
-    icon:"🌿",
-    name:"selfAware",
-    desc:"selfAwareDesc",
-    check:g => g.reflectionDates.length >= 5
-  },
-
-  {
-    id:"habit",
-    icon:"🔁",
-    name:"habitBuilder",
-    desc:"habitBuilderDesc",
-    check:g => g.completedHabitDates.length >= 10
-  },
-
-  {
-    id:"xp500",
-    icon:"💫",
-    name:"momentum",
-    desc:"momentumDesc",
-    check:g => g.xp >= 500
-  },
-
-  {
-    id:"xp1000",
-    icon:"👑",
-    name:"visionBuilder",
-    desc:"visionBuilderDesc",
-    check:g => g.xp >= 1000
-  }
-
-];
-
-
-/* =========================================================
-   DEFAULT DATA
-========================================================= */
-
-function defaultData(){
-
-  return {
-
-    language:"en",
-
-    theme:"light",
-
-    loggedIn:false,
-
-    user:{
-      name:"",
-      email:"",
-      joinedAt:null
-    },
-
-    vision:{
-      statement:"",
-      why:"",
-      future:"",
-      values:"",
-      images:[],
-      boardItems:[]
-    },
-
-    goals:[],
-
-    habits:[],
-
-    reflections:[],
-
-    onePercent:{
-      action:"",
-      date:"",
-      completed:false
-    },
-
-    gamification:{
-      xp:0,
-      streak:0,
-      lastActiveDate:"",
-      completedOnePercentDates:[],
-      completedHabitDates:[],
-      reflectionDates:[],
-      badges:[]
-    },
-
-    settings:{
-      notifications:true,
-      reminders:true
-    }
-
-  };
-
-}
-
 
 let data = loadData();
 
+function loadData() {
 
-/* =========================================================
-   STORAGE
-========================================================= */
-
-function loadData(){
-
-  try{
+  try {
 
     const saved =
-      localStorage.getItem(STORAGE_KEY);
+      localStorage.getItem("visionData");
 
-    if(saved){
+    if (!saved) {
 
-      return normalizeData(
-        JSON.parse(saved)
+      return JSON.parse(
+        JSON.stringify(DEFAULT_DATA)
       );
 
     }
 
-    const old =
-      localStorage.getItem("MY_VISION_APP_V3")
-      || localStorage.getItem("MY_VISION_APP_V2");
+    const parsed =
+      JSON.parse(saved);
 
-    if(old){
+    return {
 
-      const fresh = defaultData();
+      ...DEFAULT_DATA,
 
-      const oldData =
-        JSON.parse(old);
+      ...parsed,
 
-      Object.assign(fresh,oldData);
+      goal: {
+        ...DEFAULT_DATA.goal,
+        ...(parsed.goal || {})
+      },
 
-      return normalizeData(fresh);
+      habit: {
+        ...DEFAULT_DATA.habit,
+        ...(parsed.habit || {})
+      },
 
-    }
+      weekly: {
+        ...DEFAULT_DATA.weekly,
+        ...(parsed.weekly || {})
+      }
 
-  }catch(error){
+    };
 
-    console.error(error);
+  } catch (error) {
+
+    console.error(
+      "VISION data could not be loaded:",
+      error
+    );
+
+    return JSON.parse(
+      JSON.stringify(DEFAULT_DATA)
+    );
 
   }
 
-  return defaultData();
-
 }
 
 
-function normalizeData(d){
-
-  const fresh =
-    defaultData();
-
-  return {
-
-    ...fresh,
-    ...d,
-
-    user:{
-      ...fresh.user,
-      ...(d.user || {})
-    },
-
-    vision:{
-      ...fresh.vision,
-      ...(d.vision || {}),
-      images:Array.isArray(d.vision?.images) ? d.vision.images : [],
-      boardItems:Array.isArray(d.vision?.boardItems) ? d.vision.boardItems : []
-    },
-
-    settings:{
-      ...fresh.settings,
-      ...(d.settings || {})
-    },
-
-    onePercent:{
-      ...fresh.onePercent,
-      ...(d.onePercent || {})
-    },
-
-    gamification:{
-      ...fresh.gamification,
-      ...(d.gamification || {})
-    },
-
-    goals:
-      Array.isArray(d.goals)
-        ? d.goals
-        : [],
-
-    habits:
-      Array.isArray(d.habits)
-        ? d.habits
-        : [],
-
-    reflections:
-      Array.isArray(d.reflections)
-        ? d.reflections
-        : []
-
-  };
-
-}
-
-
-function saveData(){
+function saveData() {
 
   localStorage.setItem(
-    STORAGE_KEY,
+    "visionData",
     JSON.stringify(data)
   );
-
-}
-
-
-/* =========================================================
-   TRANSLATION HELPERS
-========================================================= */
-
-function t(key){
-
-  return (
-    translations[data.language]?.[key]
-    ??
-    translations.en[key]
-    ??
-    key
-  );
-
-}
-
-
-function applyTranslations(){
-
-  document.querySelectorAll("[data-i18n]")
-    .forEach(el => {
-
-      el.textContent =
-        t(el.dataset.i18n);
-
-    });
-
-
-  document.querySelectorAll("[data-i18n-placeholder]")
-    .forEach(el => {
-      el.placeholder = t(el.dataset.i18nPlaceholder);
-    });
-
-
-  document.querySelectorAll("[data-placeholder-en]")
-    .forEach(el => {
-
-      el.placeholder =
-        data.language === "ar"
-          ? el.dataset.placeholderAr
-          : el.dataset.placeholderEn;
-
-    });
-
-
-  document.documentElement.lang =
-    data.language;
-
-  document.documentElement.dir =
-    data.language === "ar"
-      ? "rtl"
-      : "ltr";
-
-
-  document.title =
-    t("appTitle");
-
-
-  document.getElementById("landingAppName")
-    .textContent =
-      t("appName");
-
-  document.getElementById("landingTagline")
-    .textContent =
-      t("tagline");
-
-  document.getElementById("landingDescription")
-    .textContent =
-      t("landingDescription");
-
-  document.getElementById("landingArabic")
-    .textContent =
-      t("landingArabic");
-
-  document.getElementById("brandName")
-    .textContent =
-      t("appName");
-
-  document.getElementById("brandSubtitle")
-    .textContent =
-      t("brandSubtitle");
-
-  document.getElementById("heroSmall")
-    .textContent =
-      t("yourJourney");
-
-  document.getElementById("homeHero")
-    .textContent =
-      t("homeHero");
-
-  document.getElementById("onePercentBadge")
-    .textContent =
-      t("onePercentAction");
-
-  document.getElementById("northStarBadge")
-    .textContent =
-      t("northStar");
-
-  document.getElementById("visionRuleText")
-    .textContent =
-      t("visionRuleText");
-
-  document.getElementById("localDataText")
-    .textContent =
-      t("localData");
-
-  document.getElementById("philosophyTitle")
-    .textContent =
-      t("philosophyTitle");
-
-  document.getElementById("philosophyText")
-    .textContent =
-      t("philosophyText");
-
-  const explicit = {
-    topbarTitle: null,
-    heroSmall: "yourJourney",
-    onePercentBadge: "onePercentAction",
-    northStarBadge: "northStar"
-  };
-
-  Object.entries(explicit).forEach(([id,key]) => {
-    if(key){ const el=document.getElementById(id); if(el) el.textContent=t(key); }
-  });
-
-
-  document.getElementById("languageButtonText")
-    .textContent =
-      data.language === "en"
-        ? "العربية"
-        : "English";
-
-
-  updateAuthText();
-
-  updatePageTitle();
-
-  renderAll();
-
-}
-
-
-/* =========================================================
-   LANGUAGE
-========================================================= */
-
-function toggleLanguage(){
-
-  setLanguage(
-    data.language === "en"
-      ? "ar"
-      : "en"
-  );
-
-}
-
-
-function setLanguage(lang){
-
-  data.language = lang;
-
-  saveData();
-
-  applyTranslations();
-
-}
-
-
-function updateAuthText(){
-
-  const signup =
-    authMode === "signup";
-
-  document.getElementById("authTitle")
-    .textContent =
-      signup
-        ? t("createYourAccount")
-        : t("welcomeBack");
-
-  document.getElementById("authSubtitle")
-    .textContent =
-      signup
-        ? t("authSignupSubtitle")
-        : t("authLoginSubtitle");
-
-  document.getElementById("authSubmit")
-    .textContent =
-      signup
-        ? t("createAccount")
-        : t("signIn");
-
-  document.getElementById("authNameGroup")
-    .classList.toggle(
-      "hidden",
-      !signup
-    );
-
-  document.getElementById("authSwitchText")
-    .textContent =
-      signup
-        ? t("alreadyAccount")
-        : t("noAccount");
-
-  document.getElementById("authSwitchButton")
-    .textContent =
-      signup
-        ? t("signInSmall")
-        : t("createAccountSmall");
 
 }
 
@@ -4129,1336 +2375,403 @@ function updateAuthText(){
    THEME
 ========================================================= */
 
-function setTheme(theme){
+function loadTheme() {
 
-  data.theme = theme;
+  const saved =
+    localStorage.getItem("visionTheme");
 
-  document.documentElement.dataset.theme =
-    theme;
-
-  saveData();
-
-}
-
-
-function toggleTheme(){
-
-  setTheme(
-    data.theme === "light"
+  const theme =
+    saved === "dark"
       ? "dark"
-      : "light"
+      : "light";
+
+  applyTheme(theme);
+
+}
+
+
+function applyTheme(theme) {
+
+  document.documentElement
+    .setAttribute(
+      "data-theme",
+      theme
+    );
+
+  localStorage.setItem(
+    "visionTheme",
+    theme
   );
 
-  document.getElementById("themeSelect").value =
-    data.theme;
+  updateThemeButtons(theme);
 
 }
 
 
-/* =========================================================
-   DATE
-========================================================= */
+function toggleTheme() {
 
-function localDateKey(date = new Date()){
+  const current =
+    document.documentElement
+      .getAttribute("data-theme") || "light";
 
-  const y =
-    date.getFullYear();
-
-  const m =
-    String(date.getMonth()+1)
-      .padStart(2,"0");
-
-  const d =
-    String(date.getDate())
-      .padStart(2,"0");
-
-  return `${y}-${m}-${d}`;
-
-}
-
-
-function dateFromKey(key){
-
-  if(!key){
-    return new Date();
-  }
-
-  const [y,m,d] =
-    key.split("-").map(Number);
-
-  return new Date(
-    y,
-    m-1,
-    d
+  applyTheme(
+    current === "dark"
+      ? "light"
+      : "dark"
   );
 
 }
 
 
-function formatDate(key){
+function updateThemeButtons(theme) {
 
-  if(!key){
-    return "";
-  }
+  const text =
+    theme === "dark"
+      ? "☀️ Light"
+      : "🌙 Dark";
 
-  return dateFromKey(key)
-    .toLocaleDateString(
-      data.language === "ar"
-        ? "ar-AE"
-        : "en-US",
-      {
-        year:"numeric",
-        month:"short",
-        day:"numeric"
-      }
-    );
+  const headerButton =
+    document.getElementById("themeButton");
 
-}
-
-
-/* =========================================================
-   AUTH
-========================================================= */
-
-function showAuth(mode){
-
-  authMode = mode;
-
-  document.getElementById("landing")
-    .classList.add("hidden");
-
-  document.getElementById("authScreen")
-    .classList.remove("hidden");
-
-  updateAuthText();
-
-}
-
-
-function toggleAuthMode(){
-
-  authMode =
-    authMode === "signup"
-      ? "login"
-      : "signup";
-
-  updateAuthText();
-
-}
-
-
-function backToLanding(){
-
-  document.getElementById("authScreen")
-    .classList.add("hidden");
-
-  document.getElementById("landing")
-    .classList.remove("hidden");
-
-}
-
-
-document.getElementById("authForm")
-.addEventListener("submit",function(e){
-
-  e.preventDefault();
-
-  const email =
-    document.getElementById("authEmail")
-      .value.trim();
-
-  const password =
-    document.getElementById("authPassword")
-      .value;
-
-  if(!email || !password){
-
-    toast(
-      data.language === "ar"
-        ? "أدخل البريد وكلمة المرور."
-        : "Please enter your email and password."
-    );
-
-    return;
-
-  }
-
-  if(authMode === "signup"){
-
-    const name =
-      document.getElementById("authName")
-        .value.trim();
-
-    data.user.name =
-      name ||
-      email.split("@")[0];
-
-    data.user.email =
-      email;
-
-    data.user.joinedAt =
-      data.user.joinedAt ||
-      new Date().toISOString();
-
-  }else{
-
-    data.user.email =
-      email;
-
-    if(!data.user.name){
-
-      data.user.name =
-        email.split("@")[0];
-
-    }
-
-  }
-
-  data.loggedIn = true;
-
-  saveData();
-
-  document.getElementById("authScreen")
-    .classList.add("hidden");
-
-  document.getElementById("appShell")
-    .classList.remove("hidden");
-
-  renderAll();
-
-});
-
-
-function logout(){
-
-  data.loggedIn = false;
-
-  saveData();
-
-  document.getElementById("appShell")
-    .classList.add("hidden");
-
-  document.getElementById("landing")
-    .classList.remove("hidden");
-
-}
-
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-let currentPage = "home";
-
-
-function navigate(page){
-
-  currentPage = page;
-
-  document.querySelectorAll(".page")
-    .forEach(p =>
-      p.classList.remove("active")
-    );
-
-  const target =
+  const settingsButton =
     document.getElementById(
-      "page-" + page
+      "settingsThemeButton"
     );
 
-  if(target){
-    target.classList.add("active");
+  if (headerButton) {
+
+    headerButton.textContent = text;
+
   }
 
-  document.querySelectorAll(".nav button")
-    .forEach(btn => {
+  if (settingsButton) {
 
-      btn.classList.toggle(
-        "active",
-        btn.dataset.page === page
-      );
+    settingsButton.textContent = text;
 
-    });
-
-  updatePageTitle();
-
-  closeSidebar();
-
-}
-
-
-function updatePageTitle(){
-
-  const titles = {
-
-    home:{
-      en:"Home",
-      ar:"الرئيسية"
-    },
-
-    vision:{
-      en:"My Vision",
-      ar:"رؤيتي"
-    },
-
-    goals:{
-      en:"Plan",
-      ar:"الخطة"
-    },
-
-    reflection:{
-      en:"Reflection & Coach",
-      ar:"التأمل والمدرب"
-    },
-
-    profile:{
-      en:"Profile & Settings",
-      ar:"الملف والإعدادات"
-    }
-
-  };
-
-  document.getElementById("topbarTitle")
-    .textContent =
-      titles[currentPage]?.[data.language]
-      || titles.home[data.language];
-
-}
-
-
-function toggleSidebar(){
-
-  document.getElementById("sidebar")
-    .classList.toggle("open");
-
-}
-
-
-function closeSidebar(){
-
-  document.getElementById("sidebar")
-    .classList.remove("open");
+  }
 
 }
 
 
 /* =========================================================
-   VISION
+   RENDER
 ========================================================= */
 
-function saveVision(){
+function render() {
 
-  data.vision.statement =
-    document.getElementById("visionStatement")
-      .value.trim();
+  const name =
+    data.name || "ghada alani";
 
-  data.vision.why =
-    document.getElementById("visionWhy")
-      .value.trim();
+  document.getElementById(
+    "userName"
+  ).textContent = name;
 
-  data.vision.future =
-    document.getElementById("visionFuture")
-      .value.trim();
-
-  data.vision.values =
-    document.getElementById("visionValues")
-      .value.trim();
-
-  saveData();
-
-  toast(
-    t("saveVisionSuccess")
-  );
-
-  renderVision();
-
-}
+  document.getElementById(
+    "profileName"
+  ).value = name;
 
 
-function renderVision(){
+  /* Goal */
 
-  document.getElementById("visionStatement")
-    .value =
-      data.vision.statement;
+  document.getElementById(
+    "goalInput"
+  ).value =
+    data.goal.title || "";
 
-  document.getElementById("visionWhy")
-    .value =
-      data.vision.why;
+  document.getElementById(
+    "deadlineInput"
+  ).value =
+    data.goal.deadline || "";
 
-  document.getElementById("visionFuture")
-    .value =
-      data.vision.future;
+  document.getElementById(
+    "focusGoal"
+  ).textContent =
+    data.goal.title;
 
-  document.getElementById("visionValues")
-    .value =
-      data.vision.values;
+  document.getElementById(
+    "visionGoal"
+  ).textContent =
+    data.goal.title;
+
+  document.getElementById(
+    "focusDeadline"
+  ).textContent =
+    "📅 " +
+    formatDate(data.goal.deadline);
+
+  document.getElementById(
+    "visionDeadline"
+  ).textContent =
+    "📅 " +
+    formatDate(data.goal.deadline);
 
 
-  document.getElementById("visionPreview")
-    .textContent =
-      data.vision.statement
-      || t("visionPreviewEmpty");
+  /* Habit */
+
+  document.getElementById(
+    "habitName"
+  ).textContent =
+    data.habit.title;
+
+  document.getElementById(
+    "visionHabit"
+  ).textContent =
+    data.habit.title;
+
+  document.getElementById(
+    "planHabit"
+  ).textContent =
+    data.habit.title;
+
+  document.getElementById(
+    "habitStreak"
+  ).textContent =
+    data.habit.streak;
+
+  document.getElementById(
+    "visionHabitStreak"
+  ).textContent =
+    data.habit.streak;
+
+  document.getElementById(
+    "planHabitStreak"
+  ).textContent =
+    data.habit.streak;
 
 
-  document.getElementById("visionWhyPreview")
-    .textContent =
-      data.vision.why
-      || t("visionWhyEmpty");
+  /* Level */
 
-  renderVisionBoard();
+  const level =
+    calculateLevel();
+
+  const levelXP =
+    data.xp % 100;
+
+  document.getElementById(
+    "levelValue"
+  ).textContent = level;
+
+  document.getElementById(
+    "progressLevel"
+  ).textContent = level;
+
+  document.getElementById(
+    "xpValue"
+  ).textContent = data.xp;
+
+  document.getElementById(
+    "totalXP"
+  ).textContent =
+    data.xp + " XP";
+
+  document.getElementById(
+    "xpRemaining"
+  ).textContent =
+    100 - levelXP;
+
+  document.getElementById(
+    "progressXP"
+  ).textContent =
+    levelXP + " / 100 XP";
+
+  document.getElementById(
+    "xpProgress"
+  ).style.width =
+    levelXP + "%";
+
+
+  /* Streak */
+
+  document.getElementById(
+    "streakValue"
+  ).textContent =
+    data.streak;
+
+
+  /* Goals */
+
+  document.getElementById(
+    "goalCount"
+  ).textContent =
+    "1";
+
+  document.getElementById(
+    "completedGoals"
+  ).textContent =
+    data.goal.completed
+      ? "1"
+      : "0";
+
+
+  renderAction();
+
+  renderWeek();
+
+  renderWeekProgress();
+
+  renderAchievements();
 
 }
 
 
 /* =========================================================
-   VISUALIZATION / VISION BOARD
+   ACTION
 ========================================================= */
 
-function compressVisionImage(file){
-  return new Promise((resolve,reject)=>{
-    if(!file || !file.type.startsWith("image/")) return reject(new Error("image"));
-    const reader=new FileReader();
-    reader.onload=()=>{
-      const img=new Image();
-      img.onload=()=>{
-        const max=1200;
-        const scale=Math.min(1,max/Math.max(img.width,img.height));
-        const canvas=document.createElement("canvas");
-        canvas.width=Math.max(1,Math.round(img.width*scale));
-        canvas.height=Math.max(1,Math.round(img.height*scale));
-        const ctx=canvas.getContext("2d");
-        ctx.drawImage(img,0,0,canvas.width,canvas.height);
-        resolve(canvas.toDataURL("image/jpeg",.78));
-      };
-      img.onerror=reject;
-      img.src=reader.result;
-    };
-    reader.onerror=reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-async function addVisionImages(event){
-  const files=[...(event.target.files||[])];
-  for(const file of files){
-    try{
-      const src=await compressVisionImage(file);
-      const item={id:Date.now()+Math.random().toString(16).slice(2),src,caption:""};
-      data.vision.images.push(item);
-      try{ saveData(); }
-      catch(e){
-        data.vision.images=data.vision.images.filter(x=>x.id!==item.id);
-        toast(t("imageTooLarge"));
-        break;
-      }
-    }catch(e){
-      toast(t("imageTooLarge"));
-    }
-  }
-  event.target.value="";
-  renderVisionBoard();
-}
-
-function updateVisionImageCaption(id,value){
-  const item=data.vision.images.find(x=>x.id===id);
-  if(!item) return;
-  item.caption=value.trim();
-  saveData();
-}
-
-function removeVisionImage(id){
-  data.vision.images=data.vision.images.filter(x=>x.id!==id);
-  saveData();
-  renderVisionBoard();
-}
-
-function addVisionBoardText(type){
-  const labels={quote:t("quotePrompt"),note:t("notePrompt"),affirmation:t("affirmationPrompt")};
-  const text=prompt(labels[type]||t("boardTextPrompt"));
-  if(!text || !text.trim()) return;
-  data.vision.boardItems.push({id:Date.now()+Math.random().toString(16).slice(2),type,text:text.trim()});
-  saveData();
-  renderVisionBoard();
-}
-
-function addVisionGoalCard(){
-  const goals=Array.isArray(data.goals)?data.goals:[];
-  if(!goals.length){toast(t("noGoalsForBoard"));return;}
-  const options=goals.map((g,i)=>`${i+1}. ${g.title||g.name||t("goal")}`).join("\\n");
-  const answer=prompt(t("chooseGoalPrompt")+"\\n\\n"+options);
-  const index=Number(answer)-1;
-  if(!Number.isInteger(index)||!goals[index]) return;
-  const g=goals[index];
-  data.vision.boardItems.push({id:Date.now()+Math.random().toString(16).slice(2),type:"goal-card",goalId:g.id,title:g.title||g.name||t("goal"),text:g.description||""});
-  saveData(); renderVisionBoard();
-}
-
-function editVisionBoardItem(id){
-  const item=data.vision.boardItems.find(x=>x.id===id);
-  if(!item) return;
-  if(item.type==='goal-card'){
-    const text=prompt(t("editGoalCardPrompt"),item.title||"");
-    if(text===null) return;
-    item.title=text.trim()||item.title;
-  }else{
-    const text=prompt(t("editBoardPrompt"),item.text||"");
-    if(text===null) return;
-    if(!text.trim()) return;
-    item.text=text.trim();
-  }
-  saveData(); renderVisionBoard();
-}
-
-function removeVisionBoardItem(id){
-  if(!confirm(t("deleteBoardItemConfirm"))) return;
-  data.vision.boardItems=data.vision.boardItems.filter(x=>x.id!==id);
-  saveData(); renderVisionBoard();
-}
-
-function clearVisionBoard(){
-  const count=(data.vision.images?.length||0)+(data.vision.boardItems?.length||0);
-  if(!count) return;
-  if(!confirm(t("clearBoardConfirm"))) return;
-  data.vision.images=[];
-  data.vision.boardItems=[];
-  saveData(); renderVisionBoard();
-}
-
-function renderVisionBoard(){
-  const board=document.getElementById("visionBoard");
-  if(!board) return;
-  const images=Array.isArray(data.vision.images)?data.vision.images:[];
-  const items=Array.isArray(data.vision.boardItems)?data.vision.boardItems:[];
-  if(!images.length&&!items.length){
-    board.innerHTML=`<div class="empty-state vision-empty"><div class="empty-icon">🖼️</div><p>${escapeHtml(t("noVisionImages"))}</p></div>`;
-    return;
-  }
-  const imageHtml=images.map(item=>`
-    <article class="vision-image-card">
-      <img src="${item.src}" alt="">
-      <div class="vision-image-body">
-        <input value="${escapeAttr(item.caption||"")}" placeholder="${escapeAttr(t("imageCaption"))}" onchange="updateVisionImageCaption('${item.id}',this.value)">
-      </div>
-      <div class="board-actions">
-        <button class="btn btn-ghost btn-small" onclick="removeVisionImage('${item.id}')">🗑️ ${escapeHtml(t("delete"))}</button>
-      </div>
-    </article>`).join("");
-  const itemHtml=items.map(item=>{
-    const title=item.type==='quote'?t('quoteLabel'):item.type==='affirmation'?t('affirmationLabel'):item.type==='goal-card'?t('goalLabel'):t('noteLabel');
-    return `<article class="vision-board-item ${escapeAttr(item.type)}">
-      <div><div class="board-meta">${escapeHtml(title)}</div><div class="board-text">${escapeHtml(item.type==='goal-card'?(item.title||item.text||""):item.text||"")}</div>${item.type==='goal-card'&&item.text?`<div class="board-meta">${escapeHtml(item.text)}</div>`:''}</div>
-      <div class="board-actions">
-        <button class="btn btn-ghost btn-small" onclick="editVisionBoardItem('${item.id}')">✏️ ${escapeHtml(t("edit"))}</button>
-        <button class="btn btn-ghost btn-small" onclick="removeVisionBoardItem('${item.id}')">🗑️ ${escapeHtml(t("delete"))}</button>
-      </div>
-    </article>`;
-  }).join("");
-  board.innerHTML=imageHtml+itemHtml;
-}
-
-
-/* =========================================================
-   1% ACTION
-========================================================= */
-
-function openOnePercentModal(){
-
-  document.getElementById("modalTitle")
-    .textContent =
-      t("setMyOnePercent");
-
-  document.getElementById("modalBody")
-    .innerHTML = `
-
-      <div class="form-group">
-
-        <label>
-          ${
-            data.language === "ar"
-              ? "ما الشيء الصغير الذي يمكنك فعله اليوم ليقربك من رؤيتك؟"
-              : "What small thing can you do today that moves you closer to your vision?"
-          }
-        </label>
-
-        <textarea
-          id="onePercentInput"
-          placeholder="${
-            data.language === "ar"
-              ? "مثال: أرسل طلب وظيفة واحداً"
-              : "Example: Send one job application"
-          }">${escapeHtml(data.onePercent.action)}</textarea>
-
-      </div>
-
-      <button
-        class="btn btn-primary full"
-        onclick="saveOnePercent()">
-
-        ✓
-        ${t("saveVision")}
-
-      </button>
-
-    `;
-
-  openModal();
-
-}
-
-
-function saveOnePercent(){
-
-  const input =
-    document.getElementById("onePercentInput")
-      .value.trim();
-
-  if(!input){
-
-    toast(
-      t("writeAction")
-    );
-
-    return;
-
-  }
-
-  data.onePercent = {
-
-    action:input,
-
-    date:localDateKey(),
-
-    completed:false
-
-  };
-
-  saveData();
-
-  closeModal();
-
-  renderAll();
-
-  toast(
-    t("onePercentSaved")
-  );
-
-}
-
-
-function deleteOnePercent(){
-  if(!data.onePercent || !data.onePercent.action) return;
-  if(!confirm(t("deleteOnePercentConfirm"))) return;
-  data.onePercent = {action:"", date:"", completed:false};
-  saveData();
-  renderAll();
-  toast(t("onePercentDeleted"));
-}
-
-function completeOnePercent(){
-
-  if(!data.onePercent.action){
-
-    openOnePercentModal();
-
-    return;
-
-  }
-
-  renderCoach();
-
-  const today =
-    localDateKey();
-
-  if(data.onePercent.date !== today){
-
-    openOnePercentModal();
-
-    return;
-
-  }
-
-  if(data.onePercent.completed){
-
-    toast(
-      t("alreadyCompleted")
-    );
-
-    return;
-
-  }
-
-  data.onePercent.completed = true;
-
-  if(
-    !data.gamification.completedOnePercentDates
-      .includes(today)
-  ){
-
-    data.gamification
-      .completedOnePercentDates
-      .push(today);
-
-    awardXP(25);
-
-  }
-
-  updateStreak();
-
-  saveData();
-
-  renderAll();
-
-  toastXP(25);
-
-}
-
-
-/* =========================================================
-   GAMIFICATION
-========================================================= */
-
-function getLevelInfo(){
-
-  let current =
-    LEVELS[0];
-
-  for(const level of LEVELS){
-
-    if(
-      data.gamification.xp >=
-      level.xp
-    ){
-
-      current = level;
-
-    }
-
-  }
-
-  const next =
-    LEVELS.find(
-      l =>
-        l.xp >
-        data.gamification.xp
-    ) || null;
-
-  return {
-    current,
-    next
-  };
-
-}
-
-
-function awardXP(amount){
-
-  const before =
-    getLevelInfo()
-      .current
-      .level;
-
-  data.gamification.xp +=
-    amount;
-
-  const after =
-    getLevelInfo()
-      .current
-      .level;
-
-  saveData();
-
-  if(after > before){
-
-    showToast(
-      `🎉 ${t("reachedLevel")} ${after}!`,
-      "xp"
-    );
-
-  }
-
-  checkBadges();
-
-}
-
-
-function toastXP(amount){
-
-  showToast(
-    `+${amount} ${t("xpEarned")} ⭐`,
-    "xp"
-  );
-
-}
-
-
-function updateStreak(){
-
-  const g =
-    data.gamification;
-
-  const today =
-    localDateKey();
-
-  const yesterday =
-    localDateKey(
-      new Date(
-        Date.now() -
-        86400000
-      )
-    );
-
-  if(!g.lastActiveDate){
-
-    g.streak = 1;
-
-  }else if(
-    g.lastActiveDate === today
-  ){
-
-    return;
-
-  }else if(
-    g.lastActiveDate === yesterday
-  ){
-
-    g.streak += 1;
-
-  }else{
-
-    g.streak = 1;
-
-  }
-
-  g.lastActiveDate =
-    today;
-
-  checkBadges();
-
-}
-
-
-function checkBadges(){
-
-  const unlocked =
-    data.gamification.badges || [];
-
-  BADGES.forEach(badge => {
-
-    if(
-      badge.check(data.gamification) &&
-      !unlocked.includes(badge.id)
-    ){
-
-      unlocked.push(
-        badge.id
-      );
-
-      data.gamification.badges =
-        unlocked;
-
-      saveData();
-
-      setTimeout(()=>{
-
-        toast(
-          `🏆 ${t("newBadge")}: ${t(badge.name)}`
-        );
-
-      },300);
-
-    }
-
-  });
-
-}
-
-
-/* =========================================================
-   GOALS
-========================================================= */
-
-function openGoalModal(id=null){
-
-  editingGoalId = id;
-
-  const goal =
-    id
-      ? data.goals.find(
-          g => g.id === id
+function renderAction() {
+
+  const text =
+    data.action
+      ? (
+          data.actionCompleted
+            ? "✓ " + data.action
+            : data.action
         )
-      : null;
+      : "";
 
-  document.getElementById("modalTitle")
-    .textContent =
-      id
-        ? t("editGoal")
-        : t("newGoal");
+  const main =
+    document.getElementById(
+      "todayAction"
+    );
 
-  document.getElementById("modalBody")
-    .innerHTML = `
+  const plan =
+    document.getElementById(
+      "planAction"
+    );
 
-      <div class="form-group">
+  if (data.action) {
 
-        <label>
-          ${t("goalTitle")}
-        </label>
+    main.textContent = text;
 
-        <input
-          id="goalTitle"
-          value="${escapeAttr(goal?.title || "")}"
-          placeholder="${
-            data.language === "ar"
-              ? "مثال: بناء مشروع جديد"
-              : "Example: Build a new project"
-          }">
+    plan.textContent = text;
 
-      </div>
+  } else {
 
-      <div class="form-group">
+    main.innerHTML =
+      '<span class="empty-action">Choose one small action for today.</span>';
 
-        <label>
-          ${t("goalDescription")}
-        </label>
+    plan.innerHTML =
+      '<span class="empty-action">No action set yet.</span>';
 
-        <textarea
-          id="goalDescription">${
-            escapeHtml(
-              goal?.description || ""
-            )
-          }</textarea>
-
-      </div>
-
-      <div class="form-group">
-
-        <label>
-          ${t("targetDate")}
-        </label>
-
-        <input
-          id="goalDate"
-          type="date"
-          value="${escapeAttr(
-            goal?.targetDate || ""
-          )}">
-
-      </div>
-
-      <button
-        class="btn btn-primary full"
-        onclick="saveGoal()">
-
-        ✓ ${t("saveGoal")}
-
-      </button>
-
-    `;
-
-  openModal();
+  }
 
 }
 
 
-function saveGoal(){
+/* =========================================================
+   ACTION MODAL
+========================================================= */
 
-  const title =
-    document.getElementById("goalTitle")
-      .value.trim();
+function openActionModal() {
 
-  if(!title){
+  document.getElementById(
+    "actionInput"
+  ).value =
+    data.action || "";
 
-    toast(
-      t("goalTitleRequired")
+  document.getElementById(
+    "actionModal"
+  ).classList.add("show");
+
+}
+
+
+function saveAction() {
+
+  const value =
+    document.getElementById(
+      "actionInput"
+    ).value.trim();
+
+  if (!value) {
+
+    alert(
+      data.language === "ar"
+        ? "اكتبي خطوة 1% أولاً."
+        : "Please enter your 1% action."
     );
 
     return;
 
   }
 
-  if(editingGoalId){
+  data.action =
+    value;
 
-    const goal =
-      data.goals.find(
-        g => g.id === editingGoalId
-      );
-
-    if(goal){
-
-      goal.title = title;
-
-      goal.description =
-        document.getElementById(
-          "goalDescription"
-        ).value.trim();
-
-      goal.targetDate =
-        document.getElementById(
-          "goalDate"
-        ).value;
-
-    }
-
-  }else{
-
-    data.goals.unshift({
-
-      id:crypto.randomUUID(),
-
-      title,
-
-      description:
-        document.getElementById(
-          "goalDescription"
-        ).value.trim(),
-
-      targetDate:
-        document.getElementById(
-          "goalDate"
-        ).value,
-
-      completed:false,
-
-      createdAt:
-        new Date().toISOString()
-
-    });
-
-    awardXP(10);
-
-  }
+  data.actionCompleted =
+    false;
 
   saveData();
 
-  closeModal();
+  render();
 
-  renderAll();
-
-}
-
-
-function toggleGoal(id){
-
-  const goal =
-    data.goals.find(
-      g => g.id === id
-    );
-
-  if(!goal) return;
-
-  if(!goal.completed){
-
-    goal.completed = true;
-
-    awardXP(40);
-
-    toastXP(40);
-
-  }else{
-
-    goal.completed = false;
-
-  }
-
-  saveData();
-
-  renderAll();
-
-}
-
-
-function deleteGoal(id){
-
-  if(
-    !confirm(
-      t("deleteGoalConfirm")
-    )
-  ) return;
-
-  data.goals =
-    data.goals.filter(
-      g => g.id !== id
-    );
-
-  saveData();
-
-  renderAll();
-
-  toast(
-    t("goalDeleted")
+  closeModal(
+    "actionModal"
   );
 
 }
 
 
 /* =========================================================
-   HABITS
+   COMPLETE ACTION
 ========================================================= */
 
-function openHabitModal(id=null){
+function completeAction() {
 
-  editingHabitId = id;
+  if (!data.action) {
 
-  const habit =
-    id
-      ? data.habits.find(
-          h => h.id === id
-        )
-      : null;
-
-  document.getElementById("modalTitle")
-    .textContent =
-      id
-        ? t("editHabit")
-        : t("newHabit");
-
-  document.getElementById("modalBody")
-    .innerHTML = `
-
-      <div class="form-group">
-
-        <label>
-          ${t("habitName")}
-        </label>
-
-        <input
-          id="habitTitle"
-          value="${escapeAttr(
-            habit?.title || ""
-          )}"
-          placeholder="${
-            data.language === "ar"
-              ? "مثال: قراءة ١٠ دقائق"
-              : "Example: Read for 10 minutes"
-          }">
-
-      </div>
-
-      <div class="form-group">
-
-        <label>
-          ${t("frequency")}
-        </label>
-
-        <select id="habitFrequency">
-
-          <option
-            value="daily"
-            ${
-              habit?.frequency === "daily"
-                ? "selected"
-                : ""
-            }>
-            ${t("daily")}
-          </option>
-
-          <option
-            value="weekly"
-            ${
-              habit?.frequency === "weekly"
-                ? "selected"
-                : ""
-            }>
-            ${t("weekly")}
-          </option>
-
-        </select>
-
-      </div>
-
-      <button
-        class="btn btn-primary full"
-        onclick="saveHabit()">
-
-        ✓ ${t("saveHabit")}
-
-      </button>
-
-    `;
-
-  openModal();
-
-}
-
-
-function saveHabit(){
-
-  const title =
-    document.getElementById("habitTitle")
-      .value.trim();
-
-  if(!title){
-
-    toast(
-      t("habitRequired")
-    );
+    openActionModal();
 
     return;
 
   }
 
-  if(editingHabitId){
+  if (data.actionCompleted) {
 
-    const habit =
-      data.habits.find(
-        h => h.id === editingHabitId
-      );
-
-    if(habit){
-
-      habit.title =
-        title;
-
-      habit.frequency =
-        document.getElementById(
-          "habitFrequency"
-        ).value;
-
-    }
-
-  }else{
-
-    data.habits.unshift({
-
-      id:crypto.randomUUID(),
-
-      title,
-
-      frequency:
-        document.getElementById(
-          "habitFrequency"
-        ).value,
-
-      completedDates:[],
-
-      createdAt:
-        new Date().toISOString()
-
-    });
-
-    awardXP(10);
+    return;
 
   }
 
+  data.actionCompleted =
+    true;
+
+  data.xp += 20;
+
+  data.weekly[
+    getTodayName()
+  ] = true;
+
+  data.streak += 1;
+
   saveData();
 
-  closeModal();
-
-  renderAll();
+  render();
 
 }
 
 
-function completeHabit(id){
+/* =========================================================
+   HABIT
+========================================================= */
 
-  const habit =
-    data.habits.find(
-      h => h.id === id
-    );
+function completeHabit() {
 
-  if(!habit) return;
+  if (data.habit.completedToday) {
 
-  const today =
-    localDateKey();
-
-  habit.completedDates =
-    habit.completedDates || [];
-
-  if(
-    habit.completedDates
-      .includes(today)
-  ){
-
-    habit.completedDates =
-      habit.completedDates.filter(
-        d => d !== today
-      );
-
-  }else{
-
-    habit.completedDates.push(today);
-
-    const uniqueKey =
-      today + ":" + id;
-
-    if(
-      !data.gamification
-        .completedHabitDates
-        .includes(uniqueKey)
-    ){
-
-      data.gamification
-        .completedHabitDates
-        .push(uniqueKey);
-
-      awardXP(10);
-
-      updateStreak();
-
-      toastXP(10);
-
-    }
+    return;
 
   }
 
-  saveData();
+  data.habit.completedToday =
+    true;
 
-  renderAll();
+  data.habit.streak += 1;
 
-}
-
-
-function habitStreak(habit){
-
-  let streak = 0;
-
-  const dates =
-    new Set(
-      habit.completedDates || []
-    );
-
-  let cursor =
-    new Date();
-
-  while(
-    dates.has(
-      localDateKey(cursor)
-    )
-  ){
-
-    streak++;
-
-    cursor =
-      new Date(
-        cursor.getTime() -
-        86400000
-      );
-
-  }
-
-  return streak;
-
-}
-
-
-function deleteHabit(id){
-
-  if(
-    !confirm(
-      t("deleteHabitConfirm")
-    )
-  ) return;
-
-  data.habits =
-    data.habits.filter(
-      h => h.id !== id
-    );
+  data.xp += 10;
 
   saveData();
 
-  renderAll();
-
-  toast(
-    t("habitDeleted")
-  );
+  render();
 
 }
 
@@ -5467,878 +2780,165 @@ function deleteHabit(id){
    REFLECTION
 ========================================================= */
 
-function selectMood(mood,button){
+function openReflectionModal() {
 
-  selectedMood =
-    mood;
+  document.getElementById(
+    "reflectionInput"
+  ).value = "";
 
-  document.querySelectorAll(".mood")
-    .forEach(
-      b => b.classList.remove("selected")
+  document.getElementById(
+    "reflectionModal"
+  ).classList.add("show");
+
+}
+
+
+function saveReflection() {
+
+  const value =
+    document.getElementById(
+      "reflectionInput"
+    ).value.trim();
+
+  if (!value) {
+
+    alert(
+      data.language === "ar"
+        ? "اكتبي شيئاً أولاً."
+        : "Please write something first."
     );
 
-  if(button){
-
-    button.classList.add(
-      "selected"
-    );
+    return;
 
   }
 
-}
+  data.reflections.push({
 
+    date:
+      new Date().toISOString(),
 
-function openReflectionEdit(id){
-  const reflection=data.reflections.find(r=>r.id===id);
-  if(!reflection) return;
-  editingReflectionId=id;
-  selectedMood=reflection.mood||"";
-  document.getElementById("modalTitle").textContent=t("editReflection");
-  document.getElementById("modalBody").innerHTML=`
-    <div class="form-group"><label>${t("howFeeling")}</label>
-      <div class="mood-grid">
-        ${[["great","😄",t("moodGreat")],["good","🙂",t("moodGood")],["okay","😐",t("moodOkay")],["low","😔",t("moodLow")],["difficult","😣",t("moodDifficult")]].map(([m,e,l])=>`<button type="button" class="mood ${selectedMood===m?"selected":""}" onclick="selectMood('${m}',this)"><span>${e}</span><small>${l}</small></button>`).join("")}
-      </div>
-    </div>
-    <div class="form-group"><label>${t("win")}</label><textarea id="editReflectionWin">${escapeHtml(reflection.win||"")}</textarea></div>
-    <div class="form-group"><label>${t("challenge")}</label><textarea id="editReflectionChallenge">${escapeHtml(reflection.challenge||"")}</textarea></div>
-    <div class="form-group"><label>${t("lesson")}</label><textarea id="editReflectionLesson">${escapeHtml(reflection.lesson||"")}</textarea></div>
-    <div class="form-group"><label>${t("gratitude")}</label><textarea id="editReflectionGratitude">${escapeHtml(reflection.gratitude||"")}</textarea></div>
-    <div class="modal-actions">
-      <button class="btn btn-primary" onclick="saveReflectionEdit()">✓ ${t("saveReflection")}</button>
-      <button class="btn btn-ghost" onclick="deleteReflection('${id}')">× ${t("delete")}</button>
-    </div>`;
-  openModal();
-}
+    text:
+      value
 
-function saveReflectionEdit(){
-  if(!editingReflectionId) return;
-  const r=data.reflections.find(x=>x.id===editingReflectionId);
-  if(!r) return;
-  r.mood=selectedMood||"";
-  r.win=document.getElementById("editReflectionWin").value.trim();
-  r.challenge=document.getElementById("editReflectionChallenge").value.trim();
-  r.lesson=document.getElementById("editReflectionLesson").value.trim();
-  r.gratitude=document.getElementById("editReflectionGratitude").value.trim();
-  if(!r.mood&&!r.win&&!r.challenge&&!r.lesson&&!r.gratitude){toast(t("reflectionRequired"));return;}
-  saveData(); editingReflectionId=null; selectedMood=""; closeModal(); renderAll(); toast(t("reflectionSaved"));
-}
+  });
 
-function deleteReflection(id){
-  if(!confirm(t("deleteReflectionConfirm"))) return;
-  const r=data.reflections.find(x=>x.id===id);
-  data.reflections=data.reflections.filter(x=>x.id!==id);
-  if(r && data.gamification && Array.isArray(data.gamification.reflectionDates)){
-    if(!data.reflections.some(x=>x.date===r.date)) data.gamification.reflectionDates=data.gamification.reflectionDates.filter(d=>d!==r.date);
-  }
-  saveData(); editingReflectionId=null; selectedMood=""; closeModal(); renderAll(); toast(t("reflectionDeleted"));
-}
+  data.xp += 10;
 
-function saveReflection(){
-  const today=localDateKey();
-  const reflection={id:crypto.randomUUID(),date:today,mood:selectedMood,win:document.getElementById("reflectionWin").value.trim(),challenge:document.getElementById("reflectionChallenge").value.trim(),lesson:document.getElementById("reflectionLesson").value.trim(),gratitude:document.getElementById("reflectionGratitude").value.trim()};
-  if(!reflection.mood&&!reflection.win&&!reflection.challenge&&!reflection.lesson&&!reflection.gratitude){toast(t("reflectionRequired"));return;}
-  data.reflections.unshift(reflection);
-  if(!data.gamification.reflectionDates.includes(today)){data.gamification.reflectionDates.push(today);awardXP(15);}
-  updateStreak(); saveData(); selectedMood="";
-  ["reflectionWin","reflectionChallenge","reflectionLesson","reflectionGratitude"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
-  document.querySelectorAll(".mood").forEach(b=>b.classList.remove("selected"));
-  renderAll(); toastXP(15);
+  saveData();
+
+  render();
+
+  closeModal(
+    "reflectionModal"
+  );
+
 }
 
 
 /* =========================================================
-   COACH
+   CHATGPT COACH
 ========================================================= */
 
-function generateCoachAnalysis(){
+function openChatGPTCoach() {
 
-  const vision =
-    data.vision.statement.trim();
-
-  const activeGoals =
-    data.goals.filter(
-      g => !g.completed
-    );
-
-  const activeHabits =
-    data.habits.length;
-
-  const completedToday =
-    data.onePercent.completed &&
-    data.onePercent.date ===
-      localDateKey();
+  const completedDays =
+    Object.values(data.weekly)
+      .filter(Boolean)
+      .length;
 
   const reflections =
     data.reflections.length;
 
+  const prompt = `
 
-  if(!vision){
+You are my personal VISION Coach.
 
-    return {
+My philosophy is:
+"1% better every day."
 
-      title:t("coachStartTitle"),
+I want practical personalized coaching, not generic motivation.
 
-      message:t("coachStartMessage"),
+Here is my CURRENT VISION DATA:
 
-      recommendation:t("addVision")
+PROFILE
+Name: ${data.name}
 
-    };
+MAIN GOAL
+Goal: ${data.goal.title}
+Target date: ${formatDate(data.goal.deadline)}
+Goal completed: ${data.goal.completed ? "Yes" : "No"}
 
-  }
+CURRENT HABIT
+Habit: ${data.habit.title}
+Habit streak: ${data.habit.streak} days
+Completed today: ${data.habit.completedToday ? "Yes" : "No"}
 
+TODAY'S 1% ACTION
+${data.action || "No action has been set yet."}
 
-  if(!activeGoals.length){
+1% ACTION COMPLETED
+${data.actionCompleted ? "Yes" : "No"}
 
-    return {
+PROGRESS
+Level: ${calculateLevel()}
+XP: ${data.xp}
+Current streak: ${data.streak} days
+This week's completed days: ${completedDays}/7
+Reflections completed: ${reflections}
 
-      title:t("coachGoalTitle"),
+COACHING STYLE
 
-      message:t("coachGoalMessage"),
+I do NOT want:
+- generic motivational speeches
+- huge plans
+- 10 tasks at once
+- unrealistic advice
 
-      recommendation:t("addGoalCoach")
+I DO want:
+- practical advice
+- honest feedback
+- one small next step
+- consistency
+- advice connected to my actual goal
+- help deciding what my next 1% should be
 
-    };
+Based on my current data:
 
-  }
+1. Tell me what I should focus on today.
+2. Give me ONE small 1% action.
+3. Explain why it matters.
+4. Tell me what "done" looks like.
+5. Keep it realistic enough that I can actually do it today.
 
+If I already have a good 1% action, help me stay consistent with it instead of unnecessarily changing it.
 
-  if(!completedToday){
+Do not overwhelm me.
+Focus on the next step.
+`;
 
-    return {
+  const url =
+    "https://chatgpt.com/?q=" +
+    encodeURIComponent(prompt);
 
-      title:t("coachActionTitle"),
-
-      message:t("coachActionMessage"),
-
-      recommendation:t("setActionCoach")
-
-    };
-
-  }
-
-
-  if(!activeHabits){
-
-    return {
-
-      title:t("coachHabitTitle"),
-
-      message:t("coachHabitMessage"),
-
-      recommendation:t("addHabitCoach")
-
-    };
-
-  }
-
-
-  if(!reflections){
-
-    return {
-
-      title:t("coachReflectTitle"),
-
-      message:t("coachReflectMessage"),
-
-      recommendation:t("reflectCoach")
-
-    };
-
-  }
-
-
-  const latest =
-    data.reflections[0];
-
-
-  return {
-
-    title:t("coachMomentumTitle"),
-
-    message:t("coachMomentumMessage"),
-
-    recommendation:
-      latest?.lesson
-        ? (
-          data.language === "ar"
-            ? `استخدم ما تعلمته لتحديد خطوتك التالية: ${latest.lesson}`
-            : `Use what you learned to shape your next 1%: ${latest.lesson}`
-        )
-        : t("momentumCoach")
-
-  };
-
-}
-
-
-async function askAICoach(preset){
-  const input=document.getElementById("aiCoachQuestion");
-  const answer=document.getElementById("aiCoachAnswer");
-  if(!input||!answer) return;
-  const question=(preset||input.value||"").trim();
-  if(!question){
-    input.focus();
-    return;
-  }
-  answer.classList.remove("hidden");
-  answer.classList.add("loading");
-  answer.textContent=t("aiThinking");
-
-  const context={
-    language:data.language,
-    vision:data.vision,
-    goals:data.goals,
-    habits:data.habits,
-    onePercent:data.onePercent,
-    reflections:data.reflections.slice(0,5),
-    gamification:{level:data.gamification.level,xp:data.gamification.xp,streak:data.gamification.streak},
-    today:localDateKey()
-  };
-
-  try{
-    const res=await fetch("/api/coach",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({question,context})
-    });
-    const payload=await res.json().catch(()=>({}));
-    if(!res.ok) throw new Error(payload.error||"AI request failed");
-    answer.classList.remove("loading");
-    answer.textContent=payload.answer||t("aiUnavailable");
-    input.value="";
-  }catch(err){
-    answer.classList.remove("loading");
-    const local=generateCoachAnalysis();
-    const setup=/GEMINI_API_KEY|not configured|missing/i.test(String(err.message||""));
-    answer.textContent=(setup?t("aiSetup"):t("aiUnavailable"))+"\n\n"+local.title+"\n"+local.message+"\n\n"+t("suggestedStep")+": "+local.recommendation;
-  }
-}
-
-function renderCoach(){
-
-  const container =
-    document.getElementById(
-      "homeCoachContent"
-    );
-
-  if(!container) return;
-
-  const coach =
-    generateCoachAnalysis();
-
-
-  container.innerHTML = `
-
-    <div class="coach-box">
-
-      <div class="coach-icon">
-        🌱
-      </div>
-
-      <h3>
-        ${escapeHtml(coach.title)}
-      </h3>
-
-      <p>
-        ${escapeHtml(coach.message)}
-      </p>
-
-      <div class="coach-recommendation">
-
-        <strong>
-          ${t("suggestedStep")}
-        </strong>
-
-        <div style="margin-top:7px">
-          ${escapeHtml(
-            coach.recommendation
-          )}
-        </div>
-
-      </div>
-
-      <div style="
-        margin-top:15px;
-        font-size:11px;
-        color:var(--muted);
-        line-height:1.6;
-      ">
-        ${t("coachLocal")}
-      </div>
-
-    </div>
-
-  `;
+  window.open(
+    url,
+    "_blank",
+    "noopener,noreferrer"
+  );
 
 }
 
 
 /* =========================================================
-   HOME
+   LEVEL
 ========================================================= */
 
-function renderHome(){
-
-  const name =
-    data.user.name || "";
-
-  document.getElementById(
-    "homeGreeting"
-  ).textContent =
-    data.language === "ar"
-      ? `${t("welcomeBack")}${name ? "، " + name : ""}`
-      : `${t("welcomeBack")}${name ? ", " + name : "."}`;
-
-
-  const today =
-    localDateKey();
-
-  const actionCard =
-    document.getElementById(
-      "homeOnePercent"
-    );
-
-  const actionText =
-    document.getElementById(
-      "homeActionText"
-    );
-
-  const actionDate =
-    document.getElementById(
-      "homeActionDate"
-    );
-
-  const actionArea =
-    document.getElementById(
-      "homeActionButtonArea"
-    );
-
-
-  if(
-    data.onePercent.action &&
-    data.onePercent.date === today
-  ){
-
-    actionText.textContent =
-      data.onePercent.action;
-
-    actionDate.textContent =
-      t("onePercentToday");
-
-
-    if(data.onePercent.completed){
-
-      actionCard.classList.add(
-        "completed"
-      );
-
-      actionArea.innerHTML = `
-
-        <div class="completed-message">
-          ✓ ${t("onePercentCompleted")}
-        </div>
-        <div style="margin-top:10px">
-          <button class="btn btn-ghost btn-small" onclick="openOnePercentModal()">✎ ${t("edit")}</button>
-          <button class="btn btn-ghost btn-small" onclick="deleteOnePercent()" style="margin-inline-start:7px">× ${t("delete")}</button>
-        </div>
-
-      `;
-
-    }else{
-
-      actionCard.classList.remove(
-        "completed"
-      );
-
-      actionArea.innerHTML = `
-
-        <button
-          class="btn btn-primary"
-          onclick="completeOnePercent()">
-
-          ✓ ${t("completeOnePercent")}
-
-        </button>
-
-        <button
-          class="btn btn-ghost btn-small"
-          onclick="openOnePercentModal()"
-          style="margin-inline-start:7px">
-          ✎ ${t("edit")}
-        </button>
-        <button
-          class="btn btn-ghost btn-small"
-          onclick="deleteOnePercent()"
-          style="margin-inline-start:7px">
-          × ${t("delete")}
-        </button>
-
-      `;
-
-    }
-
-  }else{
-
-    actionCard.classList.remove(
-      "completed"
-    );
-
-    actionText.textContent =
-      t("onePercentDefault");
-
-    actionDate.textContent =
-      "";
-
-    actionArea.innerHTML = `
-
-      <button
-        class="btn btn-primary"
-        onclick="openOnePercentModal()">
-
-        + ${t("setMyOnePercent")}
-
-      </button>
-
-    `;
-
-  }
-
-
-  const level =
-    getLevelInfo();
-
-
-  document.getElementById(
-    "homeLevel"
-  ).textContent =
-    level.current.level;
-
-  document.getElementById(
-    "homeLevelTitle"
-  ).textContent =
-    t(level.current.name);
-
-  document.getElementById(
-    "homeXP"
-  ).textContent =
-    data.gamification.xp;
-
-  document.getElementById(
-    "homeStreak"
-  ).textContent =
-    data.gamification.streak;
-
-  document.getElementById(
-    "homeStreakSub"
-  ).textContent =
-    data.language === "ar"
-      ? t("days")
-      : t("days");
-
-  document.getElementById(
-    "homeGoals"
-  ).textContent =
-    data.goals.length;
-
-  document.getElementById(
-    "homeGoalsDone"
-  ).textContent =
-    `${data.goals.filter(
-      g => g.completed
-    ).length} ${t("completed")}`;
-
-
-  const next =
-    level.next;
-
-
-  document.getElementById(
-    "homeXPNext"
-  ).textContent =
-    next
-      ? `${next.xp-data.gamification.xp} ${t("toNextLevel")}`
-      : t("maximumLevel");
-
-
-  document.getElementById(
-    "homeGoalsList"
-  ).innerHTML =
-    renderHomeGoals();
-
-
-  document.getElementById(
-    "homeHabitsList"
-  ).innerHTML =
-    renderHomeHabits();
-
-
-  renderGamification();
-
-  renderWeek();
-
-  renderBadges();
-
-}
-
-
-/* =========================================================
-   HOME GOALS
-========================================================= */
-
-function renderHomeGoals(){
-
-  const active =
-    data.goals.filter(
-      g => !g.completed
-    );
-
-  if(!active.length){
-
-    return `
-
-      <div class="empty">
-
-        <div class="empty-icon">
-          🎯
-        </div>
-
-        ${t("noGoalHome")}
-
-      </div>
-
-    `;
-
-  }
-
-
-  return active
-    .slice(0,3)
-    .map(g => `
-
-      <div class="item">
-
-        <div
-          style="
-            display:flex;
-            gap:10px;
-            align-items:flex-start;
-          ">
-
-          <div
-            class="checkbox"
-            onclick="toggleGoal('${g.id}')">
-          </div>
-
-          <div style="min-width:0">
-
-            <strong>
-              ${escapeHtml(g.title)}
-            </strong>
-
-            ${
-              g.targetDate
-                ? `
-                  <div style="
-                    font-size:11px;
-                    color:var(--muted);
-                    margin-top:4px;
-                  ">
-                    📅 ${formatDate(
-                      g.targetDate
-                    )}
-                  </div>
-                `
-                : ""
-            }
-
-          </div>
-
-        </div>
-
-      </div>
-
-    `)
-    .join("");
-
-}
-
-
-/* =========================================================
-   HOME HABITS
-========================================================= */
-
-function renderHomeHabits(){
-
-  if(!data.habits.length){
-
-    return `
-
-      <div class="empty">
-
-        <div class="empty-icon">
-          🔥
-        </div>
-
-        ${t("noHabitHome")}
-
-      </div>
-
-    `;
-
-  }
-
-
-  const today =
-    localDateKey();
-
-
-  return data.habits
-    .slice(0,4)
-    .map(h => {
-
-      const done =
-        (
-          h.completedDates || []
-        ).includes(today);
-
-
-      return `
-
-        <div class="item">
-
-          <div
-            style="
-              display:flex;
-              justify-content:space-between;
-              gap:10px;
-            ">
-
-            <div
-              style="
-                display:flex;
-                gap:10px;
-              ">
-
-              <div
-                class="checkbox ${
-                  done ? "checked" : ""
-                }"
-                onclick="completeHabit('${h.id}')">
-
-                ${
-                  done
-                    ? "✓"
-                    : ""
-                }
-
-              </div>
-
-              <div>
-
-                <strong>
-                  ${escapeHtml(h.title)}
-                </strong>
-
-                <div style="
-                  font-size:11px;
-                  color:var(--muted);
-                  margin-top:4px;
-                ">
-
-                  🔥
-                  ${habitStreak(h)}
-                  ${t("streakDay")}
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      `;
-
-    })
-    .join("");
-
-}
-
-
-/* =========================================================
-   GAMIFICATION RENDER
-========================================================= */
-
-function renderGamification(){
-
-  const info =
-    getLevelInfo();
-
-  const current =
-    info.current;
-
-  const next =
-    info.next;
-
-  let percent = 100;
-
-
-  if(next){
-
-    percent =
-      (
-        (
-          data.gamification.xp -
-          current.xp
-        ) /
-        (
-          next.xp -
-          current.xp
-        )
-      ) * 100;
-
-  }
-
-
-  percent =
-    Math.max(
-      0,
-      Math.min(100,percent)
-    );
-
-
-  document.getElementById(
-    "gameLevel"
-  ).textContent =
-    current.level;
-
-  document.getElementById(
-    "gameLevelName"
-  ).textContent =
-    t(current.name);
-
-  document.getElementById(
-    "gameXP"
-  ).textContent =
-    data.gamification.xp;
-
-  document.getElementById(
-    "gameXPText"
-  ).textContent =
-    next
-      ? `${data.gamification.xp-current.xp} / ${next.xp-current.xp} XP`
-      : `${data.gamification.xp} XP`;
-
-  document.getElementById(
-    "gameXPBar"
-  ).style.width =
-    percent + "%";
-
-  document.getElementById(
-    "levelTitleBadge"
-  ).textContent =
-    t(current.name);
-
-  document.getElementById(
-    "sidebarLevel"
-  ).textContent =
-    data.language === "ar"
-      ? `${t("level")} ${current.level}`
-      : `Level ${current.level}`;
-
-  document.getElementById(
-    "sidebarXP"
-  ).textContent =
-    `${data.gamification.xp} XP`;
-
-  document.getElementById(
-    "sidebarXPBar"
-  ).style.width =
-    percent + "%";
-
-}
-
-
-/* =========================================================
-   BADGES
-========================================================= */
-
-function renderBadges(){
-
-  const grid =
-    document.getElementById(
-      "badgeGrid"
-    );
-
-  if(!grid) return;
-
-  const unlocked =
-    data.gamification.badges || [];
-
-
-  document.getElementById(
-    "badgeCount"
-  ).textContent =
-    `${unlocked.length} / ${BADGES.length}`;
-
-
-  grid.innerHTML =
-    BADGES.map(badge => {
-
-      const isUnlocked =
-        unlocked.includes(
-          badge.id
-        );
-
-
-      return `
-
-        <div
-          title="${escapeAttr(
-            t(badge.desc)
-          )}"
-          style="
-            border:1px solid var(--border);
-            border-radius:15px;
-            padding:14px 8px;
-            text-align:center;
-            background:var(--surface);
-            opacity:${isUnlocked ? "1" : ".4"};
-            filter:${isUnlocked ? "none" : "grayscale(1)"};
-          ">
-
-          <div style="
-            font-size:28px;
-            margin-bottom:6px;
-          ">
-            ${badge.icon}
-          </div>
-
-          <strong style="
-            display:block;
-            font-size:12px;
-          ">
-            ${t(badge.name)}
-          </strong>
-
-          <span style="
-            display:block;
-            font-size:10px;
-            color:var(--muted);
-            margin-top:3px;
-            line-height:1.4;
-          ">
-            ${t(badge.desc)}
-          </span>
-
-        </div>
-
-      `;
-
-    }).join("");
+function calculateLevel() {
+
+  return Math.max(
+    1,
+    Math.floor(data.xp / 100) + 1
+  );
 
 }
 
@@ -6347,499 +2947,130 @@ function renderBadges(){
    WEEK
 ========================================================= */
 
-function renderWeek(){
+function renderWeek() {
 
   const container =
     document.getElementById(
-      "weekGrid"
+      "weekDays"
     );
 
-  const today =
-    new Date();
+  const days = [
+    "Sun",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
+  ];
 
-  const days = [];
+  container.innerHTML = "";
 
+  days.forEach(day => {
 
-  for(let i=6;i>=0;i--){
+    const element =
+      document.createElement("div");
 
-    const d =
-      new Date(
-        today.getTime() -
-        i * 86400000
+    element.className =
+      "day " +
+      (
+        data.weekly[day]
+          ? "complete"
+          : ""
       );
 
-    const key =
-      localDateKey(d);
+    element.innerHTML = `
 
-    const completed =
-      data.gamification
-        .completedOnePercentDates
-        .includes(key);
+      <div>${day}</div>
 
-    days.push({
-      key,
-      date:d,
-      completed
-    });
+      <div class="day-circle">
+        ${
+          data.weekly[day]
+            ? "✓"
+            : ""
+        }
+      </div>
 
-  }
+    `;
+
+    container.appendChild(
+      element
+    );
+
+  });
+
+}
 
 
-  const completedCount =
-    days.filter(
-      d => d.completed
-    ).length;
+function renderWeekProgress() {
 
+  const completed =
+    Object.values(
+      data.weekly
+    ).filter(Boolean).length;
+
+  const percentage =
+    Math.round(
+      (completed / 7) * 100
+    );
 
   document.getElementById(
-    "weekPercent"
+    "weekPercentage"
   ).textContent =
-    Math.round(
-      completedCount / 7 * 100
-    ) + "%";
+    percentage + "%";
 
-
-  container.innerHTML =
-    days.map(d => `
-
-      <div class="day">
-
-        <div class="day-label">
-
-          ${d.date.toLocaleDateString(
-            data.language === "ar"
-              ? "ar-AE"
-              : "en-US",
-            {
-              weekday:"short"
-            }
-          )}
-
-        </div>
-
-        <div class="
-          day-dot
-          ${d.completed ? "done" : ""}
-          ${d.key === localDateKey()
-            ? "today"
-            : ""}
-        ">
-
-          ${
-            d.completed
-              ? "✓"
-              : ""
-          }
-
-        </div>
-
-      </div>
-
-    `).join("");
+  document.getElementById(
+    "weekProgress"
+  ).style.width =
+    percentage + "%";
 
 }
 
 
 /* =========================================================
-   GOALS RENDER
+   ACHIEVEMENTS
 ========================================================= */
 
-function renderGoals(){
+function renderAchievements() {
 
-  const container =
-    document.getElementById(
-      "goalsList"
-    );
+  let count = 0;
 
-  if(!data.goals.length){
-
-    container.innerHTML = `
-
-      <div class="empty">
-
-        <div class="empty-icon">
-          🎯
-        </div>
-
-        ${t("noGoals")}
-
-        <div style="margin-top:10px">
-
-          <button
-            class="btn btn-primary btn-small"
-            onclick="openGoalModal()">
-
-            + ${t("addFirstGoal")}
-
-          </button>
-
-        </div>
-
-      </div>
-
-    `;
-
-  }else{
-
-    container.innerHTML =
-      data.goals.map(g => `
-
-        <div class="item">
-
-          <div class="item-top">
-
-            <div
-              style="
-                display:flex;
-                gap:10px;
-              ">
-
-              <div
-                class="
-                  checkbox
-                  ${g.completed ? "checked" : ""}
-                "
-                onclick="toggleGoal('${g.id}')">
-
-                ${
-                  g.completed
-                    ? "✓"
-                    : ""
-                }
-
-              </div>
-
-              <div>
-
-                <h3 style="${
-                  g.completed
-                    ? "text-decoration:line-through;opacity:.6"
-                    : ""
-                }">
-
-                  ${escapeHtml(
-                    g.title
-                  )}
-
-                </h3>
-
-                ${
-                  g.description
-                    ? `
-                      <p>
-                        ${escapeHtml(
-                          g.description
-                        )}
-                      </p>
-                    `
-                    : ""
-                }
-
-              </div>
-
-            </div>
-
-
-            <div class="item-actions">
-
-              <button
-                class="btn btn-ghost btn-small"
-                onclick="openGoalModal('${g.id}')">
-                ✎
-              </button>
-
-              <button
-                class="btn btn-ghost btn-small"
-                onclick="deleteGoal('${g.id}')">
-                ×
-              </button>
-
-            </div>
-
-          </div>
-
-
-          ${
-            g.targetDate
-              ? `
-                <div style="
-                  margin-top:12px;
-                  font-size:11px;
-                  color:var(--muted);
-                ">
-                  📅 ${formatDate(
-                    g.targetDate
-                  )}
-                </div>
-              `
-              : ""
-          }
-
-        </div>
-
-      `).join("");
-
+  if (data.actionCompleted) {
+    count++;
   }
 
-
-  renderHabits();
-
-}
-
-
-/* =========================================================
-   HABITS RENDER
-========================================================= */
-
-function renderHabits(){
-
-  const container =
-    document.getElementById(
-      "habitsList"
-    );
-
-  if(!data.habits.length){
-
-    container.innerHTML = `
-
-      <div class="empty">
-
-        <div class="empty-icon">
-          🔥
-        </div>
-
-        ${t("noHabits")}
-
-        <div style="margin-top:10px">
-
-          <button
-            class="btn btn-primary btn-small"
-            onclick="openHabitModal()">
-
-            + ${t("addSmallHabit")}
-
-          </button>
-
-        </div>
-
-      </div>
-
-    `;
-
-    return;
-
+  if (data.streak >= 3) {
+    count++;
   }
 
-
-  const today =
-    localDateKey();
-
-
-  container.innerHTML =
-    data.habits.map(h => {
-
-      const done =
-        (
-          h.completedDates || []
-        ).includes(today);
-
-
-      return `
-
-        <div class="item">
-
-          <div class="item-top">
-
-            <div
-              style="
-                display:flex;
-                gap:10px;
-              ">
-
-              <div
-                class="
-                  checkbox
-                  ${done ? "checked" : ""}
-                "
-                onclick="completeHabit('${h.id}')">
-
-                ${
-                  done
-                    ? "✓"
-                    : ""
-                }
-
-              </div>
-
-              <div>
-
-                <h3>
-                  ${escapeHtml(
-                    h.title
-                  )}
-                </h3>
-
-                <p>
-
-                  ${
-                    h.frequency === "weekly"
-                      ? t("weekly")
-                      : t("dailyLabel")
-                  }
-
-                  · 🔥
-                  ${habitStreak(h)}
-                  ${t("streakDay")}
-
-                </p>
-
-              </div>
-
-            </div>
-
-
-            <div class="item-actions">
-
-              <button
-                class="btn btn-ghost btn-small"
-                onclick="openHabitModal('${h.id}')">
-                ✎
-              </button>
-
-              <button
-                class="btn btn-ghost btn-small"
-                onclick="deleteHabit('${h.id}')">
-                ×
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      `;
-
-    }).join("");
-
-}
-
-
-/* =========================================================
-   REFLECTION RENDER
-========================================================= */
-
-function renderReflectionHistory(){
-
-  const container =
-    document.getElementById(
-      "reflectionHistory"
-    );
-
-  if(!data.reflections.length){
-
-    container.innerHTML = `
-
-      <div class="empty">
-
-        <div class="empty-icon">
-          🌱
-        </div>
-
-        ${t("noReflections")}
-
-      </div>
-
-    `;
-
-    return;
-
+  if (data.streak >= 7) {
+    count++;
   }
 
+  if (data.streak >= 30) {
+    count++;
+  }
 
-  container.innerHTML =
-    data.reflections
-      .slice(0,10)
-      .map(r => `
+  if (data.reflections.length >= 5) {
+    count++;
+  }
 
-        <div class="item">
+  if (data.habit.streak >= 10) {
+    count++;
+  }
 
-          <div class="item-top">
+  if (data.xp >= 500) {
+    count++;
+  }
 
-            <div>
+  if (data.xp >= 1000) {
+    count++;
+  }
 
-              <strong>
-                ${formatDate(r.date)}
-              </strong>
-
-              <div style="
-                color:var(--muted);
-                font-size:12px;
-                margin-top:4px;
-              ">
-
-                ${
-                  r.mood
-                    ? moodEmoji(r.mood)
-                    : ""
-                }
-
-              </div>
-
-              <div class="item-actions">
-                <button class="btn btn-ghost btn-small" onclick="openReflectionEdit('${r.id}')">✎ ${t("edit")}</button>
-                <button class="btn btn-ghost btn-small" onclick="deleteReflection('${r.id}')">× ${t("delete")}</button>
-              </div>
-
-            </div>
-
-          </div>
-
-
-          ${
-            r.win
-              ? `
-                <p style="margin-top:10px">
-                  ✓ ${escapeHtml(r.win)}
-                </p>
-              `
-              : ""
-          }
-
-
-          ${
-            r.lesson
-              ? `
-                <p style="margin-top:7px">
-                  💡 ${escapeHtml(r.lesson)}
-                </p>
-              `
-              : ""
-          }
-
-        </div>
-
-      `)
-      .join("");
-
-}
-
-
-function moodEmoji(mood){
-
-  return {
-
-    great:"😄",
-
-    good:"🙂",
-
-    okay:"😐",
-
-    low:"😔",
-
-    difficult:"😣"
-
-  }[mood] || "";
+  document.getElementById(
+    "achievementCount"
+  ).textContent =
+    Math.min(count, 8);
 
 }
 
@@ -6848,311 +3079,446 @@ function moodEmoji(mood){
    PROFILE
 ========================================================= */
 
-function renderProfile(){
+function saveProfile() {
 
-  document.getElementById(
-    "profileName"
-  ).value =
-    data.user.name || "";
-
-  document.getElementById(
-    "profileEmail"
-  ).value =
-    data.user.email || "";
-
-  document.getElementById(
-    "languageSelect"
-  ).value =
-    data.language;
-
-  document.getElementById(
-    "themeSelect"
-  ).value =
-    data.theme;
-
-  document.getElementById(
-    "notificationsToggle"
-  ).checked =
-    data.settings.notifications;
-
-  document.getElementById(
-    "remindersToggle"
-  ).checked =
-    data.settings.reminders;
-
-}
-
-
-function saveProfile(){
-
-  data.user.name =
+  const name =
     document.getElementById(
       "profileName"
     ).value.trim();
 
-  data.user.email =
-    document.getElementById(
-      "profileEmail"
-    ).value.trim();
+  if (!name) {
+    return;
+  }
+
+  data.name =
+    name;
 
   saveData();
 
-  renderAll();
-
-  toast(
-    t("profileSaved")
-  );
-
-}
-
-
-function saveSettings(){
-
-  data.settings.notifications =
-    document.getElementById(
-      "notificationsToggle"
-    ).checked;
-
-  data.settings.reminders =
-    document.getElementById(
-      "remindersToggle"
-    ).checked;
-
-  saveData();
+  render();
 
 }
 
 
 /* =========================================================
-   MODAL
+   GOAL
 ========================================================= */
 
-function openModal(){
+function saveGoal() {
 
-  document.getElementById(
-    "modalBackdrop"
-  ).classList.add("open");
+  const title =
+    document.getElementById(
+      "goalInput"
+    ).value.trim();
 
-}
+  const deadline =
+    document.getElementById(
+      "deadlineInput"
+    ).value;
 
+  if (!title) {
 
-function closeModal(event){
-
-  if(
-    event &&
-    event.target !==
-      document.getElementById(
-        "modalBackdrop"
-      )
-  ){
+    alert(
+      "Please enter a goal."
+    );
 
     return;
 
   }
 
-  document.getElementById(
-    "modalBackdrop"
-  ).classList.remove("open");
+  data.goal.title =
+    title;
 
-  editingGoalId = null;
+  data.goal.deadline =
+    deadline;
 
-  editingHabitId = null;
+  saveData();
+
+  render();
 
 }
 
 
 /* =========================================================
-   TOAST
+   NAVIGATION
 ========================================================= */
 
-function showToast(
-  message,
-  type=""
-){
+function showPage(page, button) {
 
-  const container =
+  document
+    .querySelectorAll(".page")
+    .forEach(pageElement => {
+
+      pageElement.classList.remove(
+        "active"
+      );
+
+    });
+
+  const target =
+    document.getElementById(page);
+
+  if (target) {
+
+    target.classList.add(
+      "active"
+    );
+
+  }
+
+  document
+    .querySelectorAll(".nav-button")
+    .forEach(navButton => {
+
+      navButton.classList.remove(
+        "active"
+      );
+
+    });
+
+  if (button) {
+
+    button.classList.add(
+      "active"
+    );
+
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+function showPageById(page) {
+
+  const button =
+    document.querySelector(
+      `.nav-button[onclick*="'${page}'"]`
+    );
+
+  showPage(
+    page,
+    button
+  );
+
+}
+
+
+/* =========================================================
+   LANGUAGE
+========================================================= */
+
+const translations = {
+
+  en: {
+
+    logout:
+      "Log out",
+
+    home:
+      "Home",
+
+    vision:
+      "My Vision",
+
+    plan:
+      "Plan",
+
+    settings:
+      "Profile & Settings",
+
+    welcomeBack:
+      "Welcome back",
+
+    welcomeText:
+      "Your vision gives you direction. Your 1% action gives you momentum.",
+
+    coachSubtitle:
+      "Choose one small action that moves your life forward.",
+
+    setOnePercent:
+      "Set today's 1%",
+
+    complete:
+      "Complete",
+
+    reflect:
+      "Reflect",
+
+    chatGPT:
+      "Chat with ChatGPT",
+
+    chatHelp:
+      "Get personalized coaching based on your goals, habits and progress."
+
+  },
+
+  ar: {
+
+    logout:
+      "تسجيل الخروج",
+
+    home:
+      "الرئيسية",
+
+    vision:
+      "رؤيتي",
+
+    plan:
+      "الخطة",
+
+    settings:
+      "الملف والإعدادات",
+
+    welcomeBack:
+      "مرحباً بعودتك",
+
+    welcomeText:
+      "رؤيتك تمنحك الاتجاه، وخطوتك اليومية 1% تمنحك التقدم.",
+
+    coachSubtitle:
+      "اختر خطوة صغيرة واحدة تدفع حياتك إلى الأمام.",
+
+    setOnePercent:
+      "حدد 1% اليوم",
+
+    complete:
+      "إكمال",
+
+    reflect:
+      "تأمل",
+
+    chatGPT:
+      "تحدث مع ChatGPT",
+
+    chatHelp:
+      "احصل على إرشاد شخصي بناءً على أهدافك وعاداتك وتقدمك."
+
+  }
+
+};
+
+
+function toggleLanguage() {
+
+  data.language =
+    data.language === "ar"
+      ? "en"
+      : "ar";
+
+  saveData();
+
+  applyLanguage();
+
+  render();
+
+}
+
+
+function applyLanguage() {
+
+  const language =
+    data.language || "en";
+
+  document.documentElement
+    .setAttribute(
+      "lang",
+      language
+    );
+
+  document.documentElement
+    .setAttribute(
+      "dir",
+      language === "ar"
+        ? "rtl"
+        : "ltr"
+    );
+
+  const languageText =
+    language === "ar"
+      ? "English"
+      : "العربية";
+
+  const headerButton =
     document.getElementById(
-      "toastContainer"
+      "languageButton"
     );
 
-  const toastEl =
-    document.createElement(
-      "div"
+  const settingsButton =
+    document.getElementById(
+      "settingsLanguageButton"
     );
 
-  toastEl.className =
-    "toast " + type;
+  if (headerButton) {
+    headerButton.textContent =
+      languageText;
+  }
 
-  toastEl.textContent =
-    message;
+  if (settingsButton) {
+    settingsButton.textContent =
+      languageText;
+  }
 
-  container.appendChild(
-    toastEl
-  );
+  document
+    .querySelectorAll(
+      "[data-i18n]"
+    )
+    .forEach(element => {
 
-  setTimeout(
-    () => toastEl.remove(),
-    3500
-  );
+      const key =
+        element.getAttribute(
+          "data-i18n"
+        );
 
-}
+      if (
+        translations[language] &&
+        translations[language][key]
+      ) {
 
+        element.textContent =
+          translations[language][key];
 
-function toast(message){
+      }
 
-  showToast(message);
+    });
 
 }
 
 
 /* =========================================================
-   EXPORT
+   MODALS
 ========================================================= */
 
-function exportData(){
+function closeModal(id) {
 
-  const blob =
-    new Blob(
-      [
-        JSON.stringify(
-          data,
-          null,
-          2
-        )
-      ],
-      {
-        type:"application/json"
+  const modal =
+    document.getElementById(id);
+
+  if (modal) {
+
+    modal.classList.remove(
+      "show"
+    );
+
+  }
+
+}
+
+
+document
+  .querySelectorAll(".modal")
+  .forEach(modal => {
+
+    modal.addEventListener(
+      "click",
+      event => {
+
+        if (
+          event.target === modal
+        ) {
+
+          modal.classList.remove(
+            "show"
+          );
+
+        }
+
       }
     );
 
-  const url =
-    URL.createObjectURL(blob);
-
-  const a =
-    document.createElement("a");
-
-  a.href = url;
-
-  a.download =
-    "vision-data-" +
-    localDateKey() +
-    ".json";
-
-  document.body.appendChild(a);
-
-  a.click();
-
-  a.remove();
-
-  URL.revokeObjectURL(url);
-
-}
+  });
 
 
 /* =========================================================
-   CLEAR
+   DATE
 ========================================================= */
 
-function clearData(){
+function formatDate(value) {
 
-  if(
-    !confirm(
-      t("clearDataConfirm")
-    )
-  ) return;
-
-  localStorage.removeItem(
-    STORAGE_KEY
-  );
-
-  location.reload();
-
-}
-
-
-/* =========================================================
-   ESCAPE
-========================================================= */
-
-function escapeHtml(value){
-
-  return String(value ?? "")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
-
-}
-
-
-function escapeAttr(value){
-
-  return escapeHtml(value);
-
-}
-
-
-/* =========================================================
-   REFLECTION PAGE
-========================================================= */
-
-function renderReflectionPage(){
-
-  renderCoach();
-
-  renderReflectionHistory();
-
-}
-
-
-/* =========================================================
-   RENDER ALL
-========================================================= */
-
-function renderAll(){
-
-  if(!data.loggedIn){
-    return;
+  if (!value) {
+    return "";
   }
 
-  document.documentElement.dataset.theme =
-    data.theme;
+  const date =
+    new Date(
+      value + "T00:00:00"
+    );
 
-  renderHome();
+  return date.toLocaleDateString(
+    data.language === "ar"
+      ? "ar-AE"
+      : "en-US",
+    {
+      month: "short",
+      day: "numeric",
+      year: "numeric"
+    }
+  );
 
-  renderVision();
+}
 
-  renderGoals();
 
-  renderReflectionPage();
+function getTodayName() {
 
-  renderProfile();
+  const days = [
+    "Sun",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
+  ];
+
+  return days[
+    new Date().getDay()
+  ];
 
 }
 
 
 /* =========================================================
-   DAILY SAFETY
+   DAILY RESET
 ========================================================= */
 
-function checkNewDay(){
+function checkNewDay() {
 
   const today =
-    localDateKey();
+    new Date()
+      .toISOString()
+      .slice(0, 10);
 
-  if(
-    data.onePercent.date &&
-    data.onePercent.date !== today
-  ){
+  const lastDate =
+    localStorage.getItem(
+      "visionLastDate"
+    );
 
-    data.onePercent = {
+  if (!lastDate) {
 
-      action:"",
-      date:"",
-      completed:false
+    localStorage.setItem(
+      "visionLastDate",
+      today
+    );
 
-    };
+    return;
+
+  }
+
+  if (lastDate !== today) {
+
+    data.habit.completedToday =
+      false;
+
+    data.actionCompleted =
+      false;
+
+    localStorage.setItem(
+      "visionLastDate",
+      today
+    );
 
     saveData();
 
@@ -7162,58 +3528,48 @@ function checkNewDay(){
 
 
 /* =========================================================
-   INITIALIZE
+   LOGOUT
 ========================================================= */
 
-document.documentElement.dataset.theme =
-  data.theme;
+function logout() {
 
-checkNewDay();
+  const message =
+    data.language === "ar"
+      ? "هل تريد تسجيل الخروج؟"
+      : "Do you want to log out?";
 
-applyTranslations();
+  if (!confirm(message)) {
+    return;
+  }
 
+  /*
+    If your existing VISION app uses Supabase,
+    keep your existing Supabase signOut code here.
+  */
 
-if(data.loggedIn){
-
-  document.getElementById(
-    "landing"
-  ).classList.add("hidden");
-
-  document.getElementById(
-    "authScreen"
-  ).classList.add("hidden");
-
-  document.getElementById(
-    "appShell"
-  ).classList.remove("hidden");
-
-  renderAll();
+  alert(
+    data.language === "ar"
+      ? "تم تسجيل الخروج."
+      : "Logged out."
+  );
 
 }
 
 
 /* =========================================================
-   KEYBOARD
+   START
 ========================================================= */
 
-document.addEventListener(
-  "keydown",
-  e => {
+checkNewDay();
 
-    if(e.key === "Escape"){
+loadTheme();
 
-      document.getElementById(
-        "modalBackdrop"
-      ).classList.remove("open");
+applyLanguage();
 
-      closeSidebar();
-
-    }
-
-  }
-);
+render();
 
 </script>
 
 </body>
 </html>
+
