@@ -1142,7 +1142,7 @@ select:focus{
 .vision-guidance{margin:12px 0 18px;padding:15px;border:1px solid var(--border, #dce8df);border-radius:14px;background:rgba(22,163,74,.045)}
 .vision-guidance-title{font-size:13px;font-weight:700;margin-bottom:11px;color:var(--text, #183326)}
 .vision-prompt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.vision-prompt{display:flex;flex-direction:column;gap:5px;padding:10px;border-radius:10px;background:var(--card, #fff);border:1px solid var(--border, #e1e9e3);font-size:12px;line-height:1.5}
+.vision-prompt{display:flex;flex-direction:column;gap:5px;padding:10px;border-radius:10px;background:var(--card, #fff);border:1px solid var(--border, #e1e9e3);font-size:12px;line-height:1.5;min-width:0}
 .vision-prompt strong{font-size:12px;color:var(--primary, #15803d)}
 .vision-guidance-example{font-size:12px;line-height:1.6;margin:11px 0 0;color:var(--muted, #64748b)}
 @media(max-width:640px){.vision-prompt-grid{grid-template-columns:1fr}.vision-guidance{padding:12px}}
@@ -1168,8 +1168,8 @@ select:focus{
     <div class="landing-copy">
       <div class="landing-eyebrow"><span>✦</span><span id="landingEyebrow">A practical approach to personal growth</span></div>
       <h1 id="landingAppName">VISION</h1>
-      <h2 id="landingTagline">Turn your life vision into one small action today.</h2>
-      <p id="landingDescription">Define the life you want, choose a realistic direction for this year, and turn meaningful goals and habits into one small action you can take today.</p>
+      <h2 id="landingTagline">Reflect on the life you want. Turn it into one small action today.</h2>
+      <p id="landingDescription">Take time to define the life you want to build. Then connect that long-term vision to a realistic yearly focus, meaningful goals, supportive habits, and one small action you can take today.</p>
       <div id="landingArabic" class="landing-arabic">You do not have to accomplish everything this year. Keep moving toward the life you want.</div>
       <div class="landing-cta">
         <button class="btn btn-primary" onclick="showAuth('signup')"><span data-i18n="startJourney">Start Your Journey</span> <span aria-hidden="true">→</span></button>
@@ -1835,8 +1835,7 @@ select:focus{
           </h1>
 
           <p data-i18n="visionIntro">
-            Define the life you want to build.
-            Your daily actions will connect back to it.
+            Take time to reflect on the life you want to build. Your daily actions can grow from that direction.
           </p>
 
         </div>
@@ -1865,15 +1864,18 @@ select:focus{
                 data-placeholder-ar="ما نوع الحياة التي تريد بناءها على المدى الطويل؟"></textarea>
             </div>
 
-            <div class="vision-guidance" aria-label="Life vision prompts">
-              <div class="vision-guidance-title" data-i18n="visionPromptHeading">Not sure what to write? Start with one of these prompts.</div>
+            <div class="vision-guidance" aria-label="Life vision reflection and examples">
+              <div class="vision-guidance-title" data-i18n="visionPromptHeading">Take a moment to reflect. You do not need to have your whole future figured out.</div>
+              <p class="section-help" data-i18n="visionPromptIntro">Think about what matters to you, how you want everyday life to feel, and what you hope to make room for. These short examples are inspiration, not answers to copy.</p>
               <div class="vision-prompt-grid">
-                <div class="vision-prompt"><strong data-i18n="visionPromptOneTitle">Everyday life</strong><span data-i18n="visionPromptOneText">What would make your everyday life healthier, happier, or more fulfilling?</span></div>
-                <div class="vision-prompt"><strong data-i18n="visionPromptTwoTitle">Work and independence</strong><span data-i18n="visionPromptTwoText">What kind of work, freedom, or lifestyle would you like to build?</span></div>
-                <div class="vision-prompt"><strong data-i18n="visionPromptThreeTitle">People and purpose</strong><span data-i18n="visionPromptThreeText">Which relationships, values, or contributions matter most to you?</span></div>
+                <div class="vision-prompt"><strong data-i18n="visionPromptOneTitle">Work</strong><span data-i18n="visionPromptOneText">I want meaningful work that gives me room to grow.</span></div>
+                <div class="vision-prompt"><strong data-i18n="visionPromptTwoTitle">Health</strong><span data-i18n="visionPromptTwoText">I want to feel healthier, stronger, and more energetic.</span></div>
+                <div class="vision-prompt"><strong data-i18n="visionPromptThreeTitle">Family</strong><span data-i18n="visionPromptThreeText">I want to be present and make time for the people I love.</span></div>
               </div>
-              <p class="vision-guidance-example"><strong data-i18n="visionPromptExampleLabel">Example:</strong> <span data-i18n="visionPromptExample">Build a healthy, independent and fulfilling life, with meaningful work and strong relationships.</span></p>
+              <p class="vision-guidance-example" data-i18n="visionPromptClosing">Your vision can be a few honest sentences. It can evolve as you do; there is no need to make it perfect today.</p>
             </div>
+
+            <p class="section-help" data-i18n="visionToYearlyBridge">Once you have a sense of your long-term direction, choose a realistic focus for this year. You can revisit and refine both over time.</p>
 
             <div class="form-group" style="margin-top:16px">
               <label for="yearlyVisionStatement" data-i18n="yearlyVisionTitle">Your Yearly Vision</label>
@@ -2589,30 +2591,30 @@ const translations = {
 
     appTitle:"VISION — 1% Better Every Day",
 
-    tagline:"Turn your life vision into one small action today.",
+    tagline:"Reflect on the life you want. Turn it into one small action today.",
 
     landingDescription:
-      "Define the life you want, choose a realistic direction for this year, and turn meaningful goals and habits into one small action you can take today.",
+      "Take time to define the life you want to build. Then connect that long-term vision to a realistic yearly focus, meaningful goals, supportive habits, and one small action you can take today.",
 
     landingArabic:
-      "You do not have to accomplish everything this year. Keep moving toward the life you want.",
+      "You do not need to have your whole future figured out. Reflect, choose what matters now, and take one meaningful step at a time.",
     landingNavBrand:"VISION",
     landingEyebrow:"A practical approach to personal growth",
     landingHowButton:"See how it works",
     roadmapKicker:"YOUR PERSONAL ROADMAP",
-    roadmapTitle:"A long-term vision. A realistic yearly focus.",
+    roadmapTitle:"Reflect on the life you want. Turn it into one small action.",
     landingProgressPill:"1% BETTER",
-    stepVisionTitle:"Overall Vision", stepVisionText:"Describe the life you want long term",
+    stepVisionTitle:"Life Vision", stepVisionText:"Reflect on what matters to you",
     stepYearlyVisionTitle:"Yearly Vision", stepYearlyVisionText:"Imagine what you want this year to look like",
     stepGoalsTitle:"2–3 yearly goals", stepGoalsText:"Focus on a few meaningful priorities",
     stepHabitsTitle:"Habits and 1% actions", stepHabitsText:"Take small, repeatable steps",
     stepProgressTitle:"Reflect and track", stepProgressText:"Learn from progress and adjust as you go",
     featuresHeading:"You do not have to do it all this year",
-    featuresIntro:"Keep your long-term vision, set a realistic direction for this year, and focus on a few priorities. Your bigger dreams can take time.",
-    featureOneTitle:"Overall and yearly visions", featureOneText:"Your overall vision describes the life you want. Your yearly vision describes what you want to focus on now.",
+    featuresIntro:"Start with thoughtful reflection, then connect your long-term direction to a realistic yearly focus. Your bigger dreams can take time; you only need to decide what matters now.",
+    featureOneTitle:"Reflect, then choose a direction", featureOneText:"Give yourself space to consider the life you want. Your yearly vision then helps you choose a realistic focus for this season.",
     featureTwoTitle:"A few meaningful goals", featureTwoText:"Choose around two or three yearly goals, then support them with small habits and manageable daily actions.",
     featureThreeTitle:"Progress, not perfection", featureThreeText:"Reflect on what you learn, track your progress, and adjust your plans as life changes.",
-    bottomCtaTitle:"You do not have to accomplish everything this year.", bottomCtaText:"Choose what matters now. Take one small step toward the life you want.",
+    bottomCtaTitle:"You do not need to figure out your whole life today.", bottomCtaText:"Reflect on what matters, choose a meaningful direction, and take one small step toward it.",
     landingFooter:"VISION · See it. Build it. · 1% Better Every Day",
 
     startJourney:"Start Your Journey",
@@ -2724,22 +2726,23 @@ const translations = {
     myVisionTitle:"My Vision",
 
     visionIntro:
-      "Define the life you want to build. Your daily actions will connect back to it.",
+      "Give yourself a little space to think about the life you want to build. Your yearly focus, goals, habits, and daily actions can grow from that direction.",
 
-    visionPromptHeading:"Not sure what to write? Start with one of these prompts.",
-    visionPromptOneTitle:"Everyday life",
-    visionPromptOneText:"What would make your everyday life healthier, happier, or more fulfilling?",
-    visionPromptTwoTitle:"Work and independence",
-    visionPromptTwoText:"What kind of work, freedom, or lifestyle would you like to build?",
-    visionPromptThreeTitle:"People and purpose",
-    visionPromptThreeText:"Which relationships, values, or contributions matter most to you?",
-    visionPromptExampleLabel:"Example:",
-    visionPromptExample:"Build a healthy, independent and fulfilling life, with meaningful work and strong relationships.",
+    visionPromptHeading:"Take a moment to reflect. You do not need to have your whole future figured out.",
+    visionPromptIntro:"Think about what matters to you, how you want everyday life to feel, and what you hope to make room for. These short examples are inspiration, not answers to copy.",
+    visionPromptOneTitle:"Work",
+    visionPromptOneText:"I want meaningful work that gives me room to grow.",
+    visionPromptTwoTitle:"Health",
+    visionPromptTwoText:"I want to feel healthier, stronger, and more energetic.",
+    visionPromptThreeTitle:"Family",
+    visionPromptThreeText:"I want to be present and make time for the people I love.",
+    visionPromptClosing:"Your vision can be a few honest sentences. It can evolve as you do; there is no need to make it perfect today.",
+    visionToYearlyBridge:"Once you have a sense of your long-term direction, choose a realistic focus for this year. You can revisit and refine both over time.",
 
     visionStatement:"Vision Statement",
 
     overallVisionTitle:"Overall Life Vision",
-    overallVisionLabel:"Your long-term direction",
+    overallVisionLabel:"What kind of life do you want to build?",
     yearlyVisionTitle:"Your Yearly Vision",
     yearlyVisionHelp:"What would you like to focus on this year? Choose a realistic direction, not everything at once.",
     saveBothVisions:"Save Visions",
@@ -2759,7 +2762,7 @@ const translations = {
     northStar:"YOUR NORTH STAR",
 
     visionPlaceholder:
-      "What kind of life do you want to create?",
+      "Take your time. What do you want your life to stand for, and how would you like it to feel?",
 
     whyPlaceholder:
       "Why is this life important to you?",
@@ -3140,7 +3143,7 @@ const translations = {
 
     appTitle:"رؤيتي — تحسّن ١٪ كل يوم",
 
-    tagline:"حوّل رؤيتك لحياتك إلى خطوة صغيرة واحدة اليوم.",
+    tagline:"تأمل الحياة التي تريدها، وحوّل رؤيتك إلى خطوة صغيرة اليوم.",
 
     landingDescription:
       "حدّد الحياة التي تريدها، واختر اتجاهاً واقعياً لهذا العام، وحوّل أهدافك وعاداتك إلى خطوة صغيرة يمكنك اتخاذها اليوم.",
@@ -3275,22 +3278,23 @@ const translations = {
     myVisionTitle:"رؤيتي",
 
     visionIntro:
-      "حدد الحياة التي تريد بناءها. خطواتك اليومية ستقربك منها.",
+      "امنح نفسك بعض الوقت للتفكير في الحياة التي تريد بناءها. يمكن أن تنطلق رؤيتك السنوية وأهدافك وعاداتك وخطواتك اليومية من هذا الاتجاه.",
 
-    visionPromptHeading:"لست متأكداً مما تكتب؟ ابدأ بأحد هذه الأسئلة.",
-    visionPromptOneTitle:"حياتك اليومية",
-    visionPromptOneText:"ما الذي يجعل حياتك اليومية أكثر صحة أو سعادة أو إشباعاً؟",
-    visionPromptTwoTitle:"العمل والاستقلالية",
-    visionPromptTwoText:"ما نوع العمل أو الحرية أو أسلوب الحياة الذي تريد بناءه؟",
-    visionPromptThreeTitle:"العلاقات والهدف",
-    visionPromptThreeText:"ما العلاقات أو القيم أو المساهمات الأكثر أهمية بالنسبة لك؟",
-    visionPromptExampleLabel:"مثال:",
-    visionPromptExample:"بناء حياة صحية ومستقلة ومليئة بالمعنى، مع عمل هادف وعلاقات قوية.",
+    visionPromptHeading:"خذ لحظة للتأمل. لا تحتاج إلى معرفة كل تفاصيل مستقبلك الآن.",
+    visionPromptIntro:"فكّر فيما يهمك، وكيف تريد أن تشعر في حياتك اليومية، وما الذي تريد أن تمنحه مساحة أكبر في حياتك. هذه الأمثلة القصيرة للإلهام وليست إجابات لنسخها.",
+    visionPromptOneTitle:"العمل",
+    visionPromptOneText:"أريد عملاً ذا معنى يمنحني فرصة للتطور.",
+    visionPromptTwoTitle:"الصحة",
+    visionPromptTwoText:"أريد أن أشعر بصحة أفضل وقوة وطاقة أكبر.",
+    visionPromptThreeTitle:"العائلة",
+    visionPromptThreeText:"أريد أن أكون حاضراً وأن أخصص وقتاً للأشخاص الذين أحبهم.",
+    visionPromptClosing:"يمكن أن تتكون رؤيتك من بضع جمل صادقة. ويمكن أن تتطور معك؛ لا حاجة إلى جعلها مثالية اليوم.",
+    visionToYearlyBridge:"بعد أن تتضح لك ملامح اتجاهك على المدى الطويل، اختر مجالاً واقعياً للتركيز عليه هذا العام. يمكنك مراجعة الرؤيتين وتطويرهما مع الوقت.",
 
     visionStatement:"بيان الرؤية",
 
     overallVisionTitle:"رؤية الحياة الشاملة",
-    overallVisionLabel:"اتجاهك على المدى الطويل",
+    overallVisionLabel:"ما نوع الحياة التي تريد بناءها؟",
     yearlyVisionTitle:"رؤيتك لهذا العام",
     yearlyVisionHelp:"ما الذي تريد التركيز عليه هذا العام؟ اختر اتجاهاً واقعياً بدلاً من محاولة إنجاز كل شيء دفعة واحدة.",
     saveBothVisions:"حفظ الرؤيتين",
@@ -3310,7 +3314,7 @@ const translations = {
     northStar:"بوصلتك",
 
     visionPlaceholder:
-      "ما نوع الحياة التي تريد بناءها؟",
+      "خذ وقتك. ما الذي تريد أن تمثله حياتك، وكيف تريد أن تشعر وأنت تعيشها؟",
 
     whyPlaceholder:
       "لماذا هذه الحياة مهمة لك؟",
