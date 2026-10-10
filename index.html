@@ -2532,6 +2532,7 @@ select:focus{
 </div>
 
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 
 /* =========================================================
@@ -2539,7 +2540,18 @@ select:focus{
 ========================================================= */
 
 const STORAGE_KEY = "MY_VISION_APP_V4";
+const SUPABASE_URL = "https://ixamlnbwiloljjausfhi.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_6IET7vw0BPfNjMm0bZdyyA_AtekS37m";
+const USER_DATA_TABLE = "user_data";
 
+let supabaseClient = null;
+let currentAuthUser = null;
+let cloudDataReady = false;
+let activeStorageKey = null;
+let cloudSaveTimer = null;
+let cloudSaveInProgress = false;
+let cloudSaveQueued = false;
+let authFlowInProgress = false;
 let authMode = "signup";
 let selectedMood = "";
 let editingGoalId = null;
@@ -3784,53 +3796,137 @@ function defaultData(){
 }
 
 
-let data = loadData();
+let data = defaultData();
 
+// Before login, only the language and theme preference are stored locally.
+// Personal app data is loaded only after Supabase identifies the signed-in user.
+try {
+  const guestPreferences = JSON.parse(localStorage.getItem("VISION_GUEST_PREFS") || "{}");
+  if (guestPreferences.language === "ar" || guestPreferences.language === "en") data.language = guestPreferences.language;
+  if (guestPreferences.theme === "dark" || guestPreferences.theme === "light") data.theme = guestPreferences.theme;
+} catch (_) {}
 
 /* =========================================================
-   STORAGE
+   STORAGE AND PER-USER CLOUD SYNC
 ========================================================= */
 
-function loadData(){
+function loadData(storageKey = activeStorageKey){
+  if (!storageKey) return defaultData();
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved) return normalizeData(JSON.parse(saved));
+  } catch (error) {
+    console.error("Could not load this user's local VISION data:", error);
+  }
+  return defaultData();
+}
 
-  try{
+function saveData(){
+  if (!currentAuthUser || !activeStorageKey || !cloudDataReady) {
+    try {
+      localStorage.setItem("VISION_GUEST_PREFS", JSON.stringify({language:data.language, theme:data.theme}));
+    } catch (error) { console.warn("Could not save preferences:", error); }
+    return;
+  }
+  try {
+    localStorage.setItem(activeStorageKey, JSON.stringify(data));
+  } catch (error) {
+    console.warn("Could not save local VISION data:", error);
+  }
+  if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+  cloudSaveTimer = setTimeout(() => syncUserDataToCloud(), 700);
+}
 
-    const saved =
-      localStorage.getItem(STORAGE_KEY);
-
-    if(saved){
-
-      return normalizeData(
-        JSON.parse(saved)
-      );
-
+async function syncUserDataToCloud(){
+  if (!supabaseClient || !currentAuthUser || !activeStorageKey) return;
+  if (cloudSaveInProgress) { cloudSaveQueued = true; return; }
+  cloudSaveInProgress = true;
+  const userId = currentAuthUser.id;
+  const payload = JSON.parse(JSON.stringify(data));
+  try {
+    const { error } = await supabaseClient
+      .from(USER_DATA_TABLE)
+      .upsert({ user_id: userId, data: payload, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+    if (error) throw error;
+  } catch (error) {
+    console.error("VISION cloud save failed:", error);
+    toast(data.language === "ar"
+      ? "تعذر مزامنة البيانات مع السحابة. تحقق من إعداد قاعدة البيانات واتصال الإنترنت."
+      : "Cloud sync failed. Check your database setup and internet connection.");
+  } finally {
+    cloudSaveInProgress = false;
+    if (cloudSaveQueued) {
+      cloudSaveQueued = false;
+      syncUserDataToCloud();
     }
+  }
+}
 
-    const old =
-      localStorage.getItem("MY_VISION_APP_V3")
-      || localStorage.getItem("MY_VISION_APP_V2");
-
-    if(old){
-
-      const fresh = defaultData();
-
-      const oldData =
-        JSON.parse(old);
-
-      Object.assign(fresh,oldData);
-
-      return normalizeData(fresh);
-
-    }
-
-  }catch(error){
-
-    console.error(error);
-
+async function loadAuthenticatedUser(user){
+  currentAuthUser = user;
+  cloudDataReady = false;
+  activeStorageKey = `${STORAGE_KEY}_USER_${user.id}`;
+  let remoteData = null;
+  let cloudReadSucceeded = false;
+  try {
+    const { data: row, error } = await supabaseClient
+      .from(USER_DATA_TABLE)
+      .select("data")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (error) throw error;
+    remoteData = row?.data || null;
+    cloudReadSucceeded = true;
+  } catch (error) {
+    console.error("VISION cloud load failed:", error);
+    toast(data.language === "ar"
+      ? "تعذر تحميل بياناتك من السحابة. تأكد من إعداد جدول user_data وسياسات الأمان. لن تتم مزامنة البيانات حتى ينجح الاتصال."
+      : "Could not load your cloud data. Check the user_data table and security policies. Sync is paused until the connection works.");
   }
 
-  return defaultData();
+  cloudDataReady = cloudReadSucceeded;
+  if (remoteData && typeof remoteData === "object") {
+    data = normalizeData(remoteData);
+  } else {
+    // Local cache is scoped by authenticated user ID; no shared guest data is imported.
+    data = loadData(activeStorageKey);
+  }
+  data.loggedIn = true;
+  data.user = data.user || {};
+  data.user.email = user.email || data.user.email || "";
+  data.user.name = user.user_metadata?.full_name || data.user.name || (user.email || "").split("@")[0];
+  data.user.joinedAt = data.user.joinedAt || user.created_at || new Date().toISOString();
+  try { localStorage.setItem(activeStorageKey, JSON.stringify(data)); } catch (_) {}
+  showApplication();
+  // Create/update the user's own cloud record after authentication.
+  if (cloudReadSucceeded) await syncUserDataToCloud();
+}
 
+function showApplication(){
+  document.getElementById("landing").classList.add("hidden");
+  document.getElementById("authScreen").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  document.documentElement.dataset.theme = data.theme || "light";
+  applyTranslations();
+  renderAll();
+}
+
+function showLanding(){
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("authScreen").classList.add("hidden");
+  document.getElementById("landing").classList.remove("hidden");
+  applyTranslations();
+}
+
+function initSupabase(){
+  if (!window.supabase?.createClient) {
+    console.error("Supabase client library did not load.");
+    return false;
+  }
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+  return true;
 }
 
 
@@ -4253,89 +4349,95 @@ function backToLanding(){
 
 
 document.getElementById("authForm")
-.addEventListener("submit",function(e){
-
+.addEventListener("submit", async function(e){
   e.preventDefault();
-
-  const email =
-    document.getElementById("authEmail")
-      .value.trim();
-
-  const password =
-    document.getElementById("authPassword")
-      .value;
-
-  if(!email || !password){
-
-    toast(
-      data.language === "ar"
-        ? "أدخل البريد وكلمة المرور."
-        : "Please enter your email and password."
-    );
-
+  if (!supabaseClient) {
+    toast(data.language === "ar"
+      ? "خدمة تسجيل الدخول غير جاهزة. حدّث الصفحة وتحقق من اتصال الإنترنت."
+      : "Sign-in service is unavailable. Refresh the page and check your internet connection.");
     return;
-
   }
-
-  if(authMode === "signup"){
-
-    const name =
-      document.getElementById("authName")
-        .value.trim();
-
-    data.user.name =
-      name ||
-      email.split("@")[0];
-
-    data.user.email =
-      email;
-
-    data.user.joinedAt =
-      data.user.joinedAt ||
-      new Date().toISOString();
-
-  }else{
-
-    data.user.email =
-      email;
-
-    if(!data.user.name){
-
-      data.user.name =
-        email.split("@")[0];
-
+  const email = document.getElementById("authEmail").value.trim().toLowerCase();
+  const password = document.getElementById("authPassword").value;
+  const name = document.getElementById("authName").value.trim();
+  if (!email || !password) {
+    toast(data.language === "ar" ? "أدخل البريد الإلكتروني وكلمة المرور." : "Please enter your email and password.");
+    return;
+  }
+  if (password.length < 6) {
+    toast(data.language === "ar" ? "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل." : "Password must be at least 6 characters.");
+    return;
+  }
+  const submitButton = document.getElementById("authSubmit");
+  submitButton.disabled = true;
+  authFlowInProgress = true;
+  const originalText = submitButton.textContent;
+  submitButton.textContent = data.language === "ar" ? "يرجى الانتظار..." : "Please wait...";
+  try {
+    if (authMode === "signup") {
+      const { data: result, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: name || email.split("@")[0] } }
+      });
+      if (error) throw error;
+      if (result.session && result.user) {
+        await loadAuthenticatedUser(result.user);
+        toast(data.language === "ar" ? "تم إنشاء حسابك بنجاح." : "Your account was created successfully.");
+      } else {
+        toast(data.language === "ar"
+          ? "تحقق من بريدك الإلكتروني لتأكيد الحساب، ثم سجّل الدخول."
+          : "Check your email to confirm your account, then sign in.");
+        authMode = "login";
+        updateAuthText();
+      }
+    } else {
+      const { data: result, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      if (!result.user) throw new Error("Sign-in succeeded without a user session.");
+      await loadAuthenticatedUser(result.user);
+      toast(data.language === "ar" ? "مرحباً بعودتك!" : "Welcome back!");
     }
-
+  } catch (error) {
+    console.error("VISION authentication error:", error);
+    let message = error?.message || "Authentication failed.";
+    if (data.language === "ar") {
+      if (/invalid login credentials/i.test(message)) message = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+      else if (/already registered|user already registered/i.test(message)) message = "هذا البريد الإلكتروني مسجل بالفعل. سجّل الدخول بدلاً من ذلك.";
+      else if (/email not confirmed/i.test(message)) message = "يرجى تأكيد بريدك الإلكتروني أولاً.";
+      else message = "تعذر تسجيل الدخول أو إنشاء الحساب: " + message;
+    }
+    toast(message);
+  } finally {
+    authFlowInProgress = false;
+    submitButton.disabled = false;
+    submitButton.textContent = originalText;
   }
-
-  data.loggedIn = true;
-
-  saveData();
-
-  document.getElementById("authScreen")
-    .classList.add("hidden");
-
-  document.getElementById("appShell")
-    .classList.remove("hidden");
-
-  renderAll();
-
 });
 
-
-function logout(){
-
-  data.loggedIn = false;
-
-  saveData();
-
-  document.getElementById("appShell")
-    .classList.add("hidden");
-
-  document.getElementById("landing")
-    .classList.remove("hidden");
-
+async function logout(){
+  try {
+    if (supabaseClient) {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) throw error;
+    }
+  } catch (error) {
+    console.error("VISION sign-out error:", error);
+    toast(data.language === "ar" ? "تعذر تسجيل الخروج. حاول مرة أخرى." : "Could not sign out. Please try again.");
+    return;
+  }
+  currentAuthUser = null;
+  cloudDataReady = false;
+  activeStorageKey = null;
+  data = defaultData();
+  try {
+    const prefs = JSON.parse(localStorage.getItem("VISION_GUEST_PREFS") || "{}");
+    if (prefs.language === "ar" || prefs.language === "en") data.language = prefs.language;
+    if (prefs.theme === "dark" || prefs.theme === "light") data.theme = prefs.theme;
+  } catch (_) {}
+  showLanding();
 }
+
 
 
 /* =========================================================
@@ -6991,19 +7093,21 @@ function exportData(){
 ========================================================= */
 
 function clearData(){
-
-  if(
-    !confirm(
-      t("clearDataConfirm")
-    )
-  ) return;
-
-  localStorage.removeItem(
-    STORAGE_KEY
-  );
-
-  location.reload();
-
+  if (!confirm(t("clearDataConfirm"))) return;
+  const keepUser = { ...data.user };
+  const keepLanguage = data.language;
+  const keepTheme = data.theme;
+  data = defaultData();
+  data.user = keepUser;
+  data.language = keepLanguage;
+  data.theme = keepTheme;
+  data.loggedIn = !!currentAuthUser;
+  if (activeStorageKey) {
+    try { localStorage.setItem(activeStorageKey, JSON.stringify(data)); } catch (_) {}
+  }
+  saveData();
+  renderAll();
+  toast(data.language === "ar" ? "تم مسح بياناتك." : "Your app data has been cleared.");
 }
 
 
@@ -7102,30 +7206,57 @@ function checkNewDay(){
    INITIALIZE
 ========================================================= */
 
-document.documentElement.dataset.theme =
-  data.theme;
-
-checkNewDay();
-
+document.documentElement.dataset.theme = data.theme || "light";
 applyTranslations();
 
+(async function initializeVision(){
+  // Never trust a local loggedIn flag. Only a verified Supabase session opens the app.
+  data = defaultData();
+  try {
+    const prefs = JSON.parse(localStorage.getItem("VISION_GUEST_PREFS") || "{}");
+    if (prefs.language === "ar" || prefs.language === "en") data.language = prefs.language;
+    if (prefs.theme === "dark" || prefs.theme === "light") data.theme = prefs.theme;
+  } catch (_) {}
+  document.documentElement.dataset.theme = data.theme;
+  applyTranslations();
+  if (!initSupabase()) {
+    showLanding();
+    return;
+  }
+  try {
+    const { data: sessionResult, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    if (sessionResult?.session?.user) {
+      await loadAuthenticatedUser(sessionResult.session.user);
+    } else {
+      showLanding();
+    }
+  } catch (error) {
+    console.error("VISION session initialization failed:", error);
+    showLanding();
+    toast(data.language === "ar" ? "تعذر التحقق من جلسة الدخول. حاول تحديث الصفحة." : "Could not verify your session. Please refresh the page.");
+  }
+})();
 
-if(data.loggedIn){
-
-  document.getElementById(
-    "landing"
-  ).classList.add("hidden");
-
-  document.getElementById(
-    "authScreen"
-  ).classList.add("hidden");
-
-  document.getElementById(
-    "appShell"
-  ).classList.remove("hidden");
-
-  renderAll();
-
+// Handle email-confirmation redirects and sign-outs in other tabs.
+if (window.supabase?.createClient) {
+  const waitForClient = setInterval(() => {
+    if (!supabaseClient) return;
+    clearInterval(waitForClient);
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" && currentAuthUser) {
+        currentAuthUser = null;
+        cloudDataReady = false;
+        activeStorageKey = null;
+        data = defaultData();
+        showLanding();
+        return;
+      }
+      if (event === "SIGNED_IN" && session?.user && !authFlowInProgress && currentAuthUser?.id !== session.user.id) {
+        setTimeout(() => loadAuthenticatedUser(session.user), 0);
+      }
+    });
+  }, 150);
 }
 
 
