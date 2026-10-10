@@ -1154,21 +1154,6 @@ select:focus{
   }
 }
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.modal-actions .btn{flex:1;min-width:140px}
-/* VISION AI AGENT */
-.ai-agent-card{border:1px solid var(--border);background:linear-gradient(135deg,var(--surface),var(--surface2));}
-.ai-agent-intro{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
-.ai-agent-mark{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:var(--primary-light);display:grid;place-items:center;font-size:24px;color:var(--primary-dark)}
-.ai-agent-card textarea{width:100%;min-height:78px;resize:vertical;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);padding:12px}
-.ai-agent-card .form-group{margin:13px 0}
-.ai-agent-result{margin-top:18px;padding:18px;border-radius:14px;background:var(--primary-light);color:var(--text);}
-.ai-agent-result h3{font-size:14px;margin:0 0 6px;color:var(--primary-dark)}
-.ai-agent-result p{margin:0 0 16px;line-height:1.65;white-space:pre-wrap}
-.ai-agent-result p:last-child{margin-bottom:0}
-.ai-agent-status{min-height:22px;color:var(--muted);font-size:13px;margin-top:10px}
-.ai-agent-actions{display:flex;gap:10px;flex-wrap:wrap}
-.ai-agent-actions .btn{flex:1;min-width:150px}
-.ai-agent-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
-
 </style>
 </head>
 
@@ -2258,36 +2243,6 @@ select:focus{
         
 
 
-        <!-- VISION AI AGENT -->
-        <div class="card ai-agent-card" style="margin-top:18px">
-          <div class="ai-agent-intro">
-            <div class="ai-agent-mark">✦</div>
-            <div>
-              <h2 style="margin:0 0 5px">VISION Coach</h2>
-              <p style="margin:0;color:var(--muted)" data-agent-subtitle>1% better every day. One practical action at a time.</p>
-            </div>
-          </div>
-          <p style="color:var(--muted);line-height:1.6" data-agent-description>Generate a personalized reflection from your vision, active goals, habits, and recent journal entries.</p>
-          <div class="form-group">
-            <label for="agentContext" data-agent-context-label>Anything else you want your Coach to know? (optional)</label>
-            <textarea id="agentContext" maxlength="3000" data-agent-context-placeholder placeholder="What is on your mind today? What feels difficult or important?"></textarea>
-          </div>
-          <div class="ai-agent-actions">
-            <button class="btn btn-primary" id="runVisionAgent" type="button" onclick="runVisionAgent()">✦ Generate my 1% action</button>
-            <button class="btn btn-secondary" id="saveAgentAction" type="button" onclick="saveAgentActionToPlan()" disabled>Save action to my plan</button>
-          </div>
-          <div id="visionAgentStatus" class="ai-agent-status" role="status" aria-live="polite"></div>
-          <div id="visionAgentResult" class="ai-agent-result hidden" aria-live="polite">
-            <h3 data-agent-insight-title>What matters most</h3>
-            <p id="visionAgentInsight"></p>
-            <h3 data-agent-action-title>Your 1% action today</h3>
-            <p id="visionAgentAction"></p>
-            <h3 data-agent-reason-title>Why this matters</h3>
-            <p id="visionAgentReason"></p>
-          </div>
-          <p class="ai-agent-note" data-agent-note>Your journal content is sent to the configured AI provider when you run the Coach. Avoid entering information you do not want processed.</p>
-        </div>
-
         <div
           class="card"
           style="margin-top:18px">
@@ -2665,7 +2620,7 @@ const translations = {
 
     goalsHabits:"Goals & Habits",
 
-    reflectionCoach:"Reflection & Coach",
+    reflectionCoach:"Reflection",
 
     profileSettings:"Profile & Settings",
 
@@ -3169,7 +3124,7 @@ const translations = {
 
     goalsHabits:"الأهداف والعادات",
 
-    reflectionCoach:"التأمل والمدرب",
+    reflectionCoach:"التأمل",
 
     profileSettings:"الملف والإعدادات",
 
@@ -3898,8 +3853,6 @@ function t(key){
 
 function applyTranslations(){
 
-  if(typeof setAgentLanguage === "function") setAgentLanguage();
-
   document.querySelectorAll("[data-i18n]")
     .forEach(el => {
 
@@ -4339,7 +4292,7 @@ function updatePageTitle(){
     },
 
     reflection:{
-      en:"Reflection & Coach",
+      en:"Reflection",
       ar:"التأمل والمدرب"
     },
 
@@ -5414,95 +5367,6 @@ function saveReflection(){
   renderAll(); toastXP(15);
 }
 
-
-
-/* =========================================================
-   VISION AI AGENT
-========================================================= */
-let latestAgentAction = "";
-
-function setAgentLanguage(){
-  const ar = data.language === "ar";
-  const text = {
-    subtitle: ar ? "تحسّن بنسبة ١٪ كل يوم. خطوة عملية واحدة في كل مرة." : "1% better every day. One practical action at a time.",
-    description: ar ? "أنشئ تأملاً مخصصاً بالاعتماد على رؤيتك وأهدافك وعاداتك وتأملاتك الأخيرة." : "Generate a personalized reflection from your vision, active goals, habits, and recent journal entries.",
-    contextLabel: ar ? "هل هناك شيء آخر تريد أن يعرفه المدرب؟ (اختياري)" : "Anything else you want your Coach to know? (optional)",
-    placeholder: ar ? "ما الذي يشغل بالك اليوم؟ ما الصعب أو المهم بالنسبة لك؟" : "What is on your mind today? What feels difficult or important?",
-    run: ar ? "✦ أنشئ خطوة ١٪ الخاصة بي" : "✦ Generate my 1% action",
-    save: ar ? "احفظ الخطوة في خطتي" : "Save action to my plan",
-    note: ar ? "عند تشغيل المدرب، يتم إرسال محتوى التأمل إلى مزود الذكاء الاصطناعي المُعدّ. تجنب إدخال معلومات لا تريد معالجتها." : "Your journal content is sent to the configured AI provider when you run the Coach. Avoid entering information you do not want processed.",
-    insight: ar ? "ما الأهم الآن" : "What matters most",
-    action: ar ? "خطوتك ١٪ اليوم" : "Your 1% action today",
-    reason: ar ? "لماذا يهم هذا" : "Why this matters"
-  };
-  document.querySelector("[data-agent-subtitle]").textContent = text.subtitle;
-  document.querySelector("[data-agent-description]").textContent = text.description;
-  document.querySelector("[data-agent-context-label]").textContent = text.contextLabel;
-  document.getElementById("agentContext").placeholder = text.placeholder;
-  document.getElementById("runVisionAgent").textContent = text.run;
-  document.getElementById("saveAgentAction").textContent = text.save;
-  document.querySelector("[data-agent-note]").textContent = text.note;
-  document.querySelector("[data-agent-insight-title]").textContent = text.insight;
-  document.querySelector("[data-agent-action-title]").textContent = text.action;
-  document.querySelector("[data-agent-reason-title]").textContent = text.reason;
-}
-
-async function runVisionAgent(){
-  const button = document.getElementById("runVisionAgent");
-  const status = document.getElementById("visionAgentStatus");
-  const resultBox = document.getElementById("visionAgentResult");
-  const ar = data.language === "ar";
-  if(!supabaseClient){
-    status.textContent = ar ? "أضف إعدادات Supabase في config.js أولاً." : "Configure Supabase in config.js before using the AI Coach.";
-    return;
-  }
-  button.disabled = true;
-  document.getElementById("saveAgentAction").disabled = true;
-  status.textContent = ar ? "يحلل المدرب بياناتك..." : "Your Coach is reviewing your VISION data...";
-  resultBox.classList.add("hidden");
-  try{
-    const {data:sessionData,error:sessionError} = await supabaseClient.auth.getSession();
-    if(sessionError) throw sessionError;
-    const token = sessionData.session?.access_token;
-    if(!token) throw new Error(ar ? "يرجى تسجيل الدخول مجدداً." : "Please sign in again to use the AI Coach.");
-    const payload = {
-      language: data.language,
-      vision: data.vision,
-      goals: data.goals.filter(g=>!g.completed),
-      habits: data.habits,
-      todayAction: data.onePercent,
-      recentReflections: data.reflections.slice(0,7),
-      userContext: document.getElementById("agentContext").value.trim()
-    };
-    const response = await fetch("/api/coach",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
-      body:JSON.stringify(payload)
-    });
-    const output = await response.json();
-    if(!response.ok) throw new Error(output.error || (ar ? "تعذر إنشاء الخطوة." : "Could not generate your action."));
-    document.getElementById("visionAgentInsight").textContent = output.insight;
-    document.getElementById("visionAgentAction").textContent = output.action;
-    document.getElementById("visionAgentReason").textContent = output.reason;
-    latestAgentAction = output.action;
-    resultBox.classList.remove("hidden");
-    document.getElementById("saveAgentAction").disabled = false;
-    status.textContent = ar ? "خطوتك اليومية جاهزة." : "Your daily action is ready.";
-  }catch(error){
-    console.error("VISION Coach error",error);
-    status.textContent = error.message || (ar ? "حدث خطأ. حاول مرة أخرى." : "Something went wrong. Please try again.");
-  }finally{button.disabled = false;}
-}
-
-function saveAgentActionToPlan(){
-  if(!latestAgentAction) return;
-  data.onePercent = {action:latestAgentAction,date:localDateKey(),completed:false};
-  saveData();
-  renderHome();
-  const ar = data.language === "ar";
-  document.getElementById("visionAgentStatus").textContent = ar ? "تم حفظ الخطوة في خطتك اليومية." : "Saved to your daily plan.";
-  document.getElementById("saveAgentAction").disabled = true;
-}
 
 
 /* =========================================================
