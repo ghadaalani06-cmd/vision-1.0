@@ -1,10 +1,8 @@
 # VISION — See It. Build It.
 
-**Turn the life you want into meaningful goals and small daily actions.**
+**Build the life you want, 1% better every day.**
 
-VISION is a personal growth and goal-tracking web app built around one simple philosophy: **1% Better Every Day.**
-
-You don't have to accomplish every dream in one year. Define the life you want, focus on a few meaningful goals, develop supportive habits, and take small steps toward your vision every day.
+VISION is a personal growth and goal-tracking app that helps you turn your long-term vision into a practical roadmap. Define the life you want, imagine what you want this year to look like, set meaningful goals, build small habits, and take manageable daily actions.
 
 **Live App:** https://vision-1-0-peach.vercel.app/
 
@@ -12,63 +10,70 @@ You don't have to accomplish every dream in one year. Define the life you want, 
 
 ## 🌱 The VISION Philosophy
 
-Meaningful change takes time. Instead of trying to accomplish everything at once, VISION encourages you to focus on what matters and make consistent progress.
+You cannot accomplish every life goal in one year, and you don't have to.
 
-Your journey starts with your overall vision and turns it into manageable actions.
+VISION is built around the idea that meaningful progress takes time. Instead of overwhelming yourself with too many ambitions, you can define your direction, focus on the present year, and make small improvements consistently.
 
-**Overall Vision → Yearly Goals → Small Habits → Daily 1% Actions → Reflections and Progress**
+**Overall Vision → Yearly Vision → Yearly Goals → Small Habits → Daily 1% Actions → Reflections and Progress**
 
-### 1. Overall Vision
+## 🧭 How VISION Works
 
-Describe the life you want to build over the long term.
+### 1. Overall Vision — The Life You Want
+
+Describe the life you ultimately want to build. Your overall vision provides long-term direction without requiring you to achieve everything by a specific deadline.
 
 *Example:* Build a healthy, happy, independent, and fulfilling life.
 
-### 2. Yearly Goals
+### 2. Yearly Vision — The Life You Want This Year
 
-Choose two or three meaningful goals to prioritize this year. This is a recommendation, not a strict limit.
+Describe what you want your life to look or feel like by the end of the current year. Your yearly vision helps you decide what deserves your attention now.
+
+*Example:* Develop a healthier routine, find meaningful work, and make progress toward building my own technology business.
+
+Your yearly vision can change as you learn, grow, and experience life.
+
+### 3. Yearly Goals — What You Want to Accomplish
+
+Choose around two or three meaningful goals to prioritize during the year. This is a recommendation to help maintain focus, not a strict limit.
 
 *Examples:*
-- Improve your health and wellbeing.
-- Find meaningful work or develop your career.
-- Launch a personal project or build a business.
+- Establish a consistent exercise routine.
+- Find a suitable technology role.
+- Launch and promote a personal software product.
 
-Your overall vision can take years to achieve. Your yearly goals help you decide where to focus now.
+Your goals should support your yearly vision, which in turn moves you toward your overall vision.
 
-### 3. Small Habits
+### 4. Small Habits — Build Consistency
 
-Build repeatable routines that support your goals.
+Create repeatable routines that support your goals.
 
 *Example:* Exercise for 20 minutes a day.
 
-### 4. Daily 1% Actions
+### 5. Daily 1% Actions — Take the Next Small Step
 
-Break your goals into small, manageable actions you can take today.
+Break your goals into manageable actions you can take today. You don't need to make a huge leap every day; small, consistent steps can help you move forward.
 
-You don't need to make a huge leap every day. Small steps, repeated consistently, can help you move forward.
+### 6. Reflections and Progress — Learn as You Grow
 
-### 5. Reflections
+Reflect on your experience, track your progress, recognize what is working, and adjust your approach when needed.
 
-Reflect on your experiences, recognize what you are learning, and adjust your approach when necessary.
-
-### 6. Progress Tracking
-
-Review your actions and progress over time. Celebrate consistency and remember that progress does not have to be perfect.
+Progress isn't always linear. A difficult day doesn't erase the effort you've already made.
 
 ---
 
 ## ✨ Features
 
-- **Personal Vision:** Define your long-term direction.
-- **Goal Tracking:** Create and manage meaningful goals.
-- **Small Habits:** Develop routines that support your goals.
-- **Daily 1% Actions:** Focus on practical steps you can take today.
+- **Overall Vision:** Define your long-term life direction.
+- **Yearly Vision:** Describe what you want this year to look like.
+- **Goal Tracking:** Organize the achievements you want to prioritize.
+- **Small Habits:** Build routines that support your goals.
+- **Daily 1% Actions:** Focus on practical, manageable next steps.
 - **Reflections:** Learn from your experiences.
-- **Progress Tracking:** Review your journey and growth.
-- **Bilingual Interface:** English and Arabic support.
-- **Responsive Design:** Access the app on supported desktop and mobile browsers.
+- **Progress Tracking:** Review your progress over time.
+- **English and Arabic:** Support for both languages.
+- **Responsive Interface:** Designed for use on supported desktop and mobile browsers.
 
-*Feature availability depends on the version currently deployed.*
+*Refer to the live application for the currently available features.*
 
 ---
 
@@ -76,13 +81,14 @@ Review your actions and progress over time. Celebrate consistency and remember t
 
 VISION is for people who:
 
-- Have big dreams but don't know where to start.
+- Have big dreams but aren't sure where to start.
 - Feel overwhelmed by having too many goals.
-- Want to develop healthier and more consistent habits.
-- Prefer small, practical steps over unrealistic plans.
-- Want to reflect on their progress and build a life with intention.
+- Want to make progress without expecting overnight success.
+- Want to develop consistent habits.
+- Need a practical way to connect long-term ambitions with daily actions.
+- Want to build a life that reflects their priorities and values.
 
-You don't need to have everything figured out. You just need a direction and a place to start.
+You don't need to have everything figured out. You need a direction, a realistic focus, and a next step.
 
 ---
 
@@ -90,22 +96,23 @@ You don't need to have everything figured out. You just need a direction and a p
 
 VISION was inspired by the idea of becoming **1% better every day**.
 
-As a software engineer with the ambition to build a technology company, I realized that achieving meaningful goals takes time. Big ambitions can feel overwhelming when we expect ourselves to accomplish everything quickly.
+As a software engineer with the ambition to build a technology company, I realized that meaningful goals take time. Trying to accomplish everything at once can feel overwhelming, especially when big dreams are treated as immediate expectations.
 
-I wanted to turn this realization into something practical: an app that helps people connect their long-term vision with yearly priorities, daily habits, small actions, and personal reflection.
+I wanted to turn this realization into something practical: an app that helps people connect the life they want in the long term with a vision for the current year, meaningful goals, supportive habits, daily actions, and reflection.
 
-VISION is built around a simple belief: you don't have to accomplish everything this year to be moving toward the life you want.
+VISION is built around a simple belief: you don't have to accomplish your entire vision in one year. You can work toward it one small step at a time.
 
 ---
 
 ## 🚀 Getting Started
 
 1. Visit [VISION](https://vision-1-0-peach.vercel.app/).
-2. Write your overall vision.
-3. Choose two or three goals to prioritize this year.
-4. Identify small habits that support those goals.
-5. Take one manageable action at a time.
-6. Reflect on your progress and adjust as you grow.
+2. Describe your overall vision.
+3. Write your yearly vision.
+4. Choose two or three meaningful yearly goals to prioritize.
+5. Create small habits that support those goals.
+6. Take manageable daily 1% actions.
+7. Reflect on your progress and adjust as life changes.
 
 Start small. Stay consistent. Give yourself time.
 
@@ -113,28 +120,26 @@ Start small. Stay consistent. Give yourself time.
 
 ## 🛠️ Technology
 
-VISION is deployed using [Vercel](https://vercel.com/).
+VISION is deployed on [Vercel](https://vercel.com/).
 
-The implementation details depend on the source code and configuration in the project repository.
+The exact framework, dependencies, and services should be confirmed from the project's source code and configuration.
 
-### Running the project locally
+### Running the Project Locally
 
 1. Clone the repository.
-2. Inspect the project files and identify the required framework and dependencies.
-3. Follow the setup instructions for that framework.
-4. Run the development server using the appropriate command.
+2. Inspect the project files to identify its framework and dependencies.
+3. Follow the appropriate setup instructions.
+4. Run the development server using the command required by the project.
 
-Keep API keys, credentials, and other secrets out of source control. Configure any required environment variables securely in your development environment and deployment platform.
+Never commit API keys, passwords, or other sensitive credentials to source control. Configure any required environment variables securely.
 
 ---
 
 ## 🌿 Our Philosophy
 
-We believe that personal growth is not about doing everything at once.
+Personal growth isn't about accomplishing everything at once. It's about understanding where you want to go, deciding what matters now, taking small steps, and learning along the way.
 
-It is about choosing what matters, taking small steps, learning from experience, and continuing even when progress feels slow.
-
-**Your overall vision gives you direction. Your yearly goals give you focus. Your daily 1% actions help you move forward.**
+**Your overall vision gives you direction. Your yearly vision gives you focus. Your goals turn that focus into achievements. Your daily 1% actions help you move forward.**
 
 You don't have to change your whole life overnight.
 
