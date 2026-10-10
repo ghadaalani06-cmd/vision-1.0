@@ -1138,7 +1138,15 @@ select:focus{
     display:none;
   }
 }
-.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.modal-actions .btn{flex:1;min-width:140px}</style>
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.modal-actions .btn{flex:1;min-width:140px}
+.vision-guidance{margin:12px 0 18px;padding:15px;border:1px solid var(--border, #dce8df);border-radius:14px;background:rgba(22,163,74,.045)}
+.vision-guidance-title{font-size:13px;font-weight:700;margin-bottom:11px;color:var(--text, #183326)}
+.vision-prompt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.vision-prompt{display:flex;flex-direction:column;gap:5px;padding:10px;border-radius:10px;background:var(--card, #fff);border:1px solid var(--border, #e1e9e3);font-size:12px;line-height:1.5}
+.vision-prompt strong{font-size:12px;color:var(--primary, #15803d)}
+.vision-guidance-example{font-size:12px;line-height:1.6;margin:11px 0 0;color:var(--muted, #64748b)}
+@media(max-width:640px){.vision-prompt-grid{grid-template-columns:1fr}.vision-guidance{padding:12px}}
+</style>
 </head>
 
 <body>
@@ -1160,8 +1168,8 @@ select:focus{
     <div class="landing-copy">
       <div class="landing-eyebrow"><span>✦</span><span id="landingEyebrow">A practical approach to personal growth</span></div>
       <h1 id="landingAppName">VISION</h1>
-      <h2 id="landingTagline">Build the life you want, one year and one small step at a time.</h2>
-      <p id="landingDescription">Your overall vision is your long-term direction. Your yearly vision helps you focus on this year. Choose a few meaningful goals, build small habits, and take one 1% action at a time.</p>
+      <h2 id="landingTagline">Turn your life vision into one small action today.</h2>
+      <p id="landingDescription">Define the life you want, choose a realistic direction for this year, and turn meaningful goals and habits into one small action you can take today.</p>
       <div id="landingArabic" class="landing-arabic">You do not have to accomplish everything this year. Keep moving toward the life you want.</div>
       <div class="landing-cta">
         <button class="btn btn-primary" onclick="showAuth('signup')"><span data-i18n="startJourney">Start Your Journey</span> <span aria-hidden="true">→</span></button>
@@ -1855,6 +1863,16 @@ select:focus{
                 id="visionStatement"
                 data-placeholder-en="What kind of life do you ultimately want to build?"
                 data-placeholder-ar="ما نوع الحياة التي تريد بناءها على المدى الطويل؟"></textarea>
+            </div>
+
+            <div class="vision-guidance" aria-label="Life vision prompts">
+              <div class="vision-guidance-title" data-i18n="visionPromptHeading">Not sure what to write? Start with one of these prompts.</div>
+              <div class="vision-prompt-grid">
+                <div class="vision-prompt"><strong data-i18n="visionPromptOneTitle">Everyday life</strong><span data-i18n="visionPromptOneText">What would make your everyday life healthier, happier, or more fulfilling?</span></div>
+                <div class="vision-prompt"><strong data-i18n="visionPromptTwoTitle">Work and independence</strong><span data-i18n="visionPromptTwoText">What kind of work, freedom, or lifestyle would you like to build?</span></div>
+                <div class="vision-prompt"><strong data-i18n="visionPromptThreeTitle">People and purpose</strong><span data-i18n="visionPromptThreeText">Which relationships, values, or contributions matter most to you?</span></div>
+              </div>
+              <p class="vision-guidance-example"><strong data-i18n="visionPromptExampleLabel">Example:</strong> <span data-i18n="visionPromptExample">Build a healthy, independent and fulfilling life, with meaningful work and strong relationships.</span></p>
             </div>
 
             <div class="form-group" style="margin-top:16px">
@@ -2571,10 +2589,10 @@ const translations = {
 
     appTitle:"VISION — 1% Better Every Day",
 
-    tagline:"Build the life you want, one year and one small step at a time.",
+    tagline:"Turn your life vision into one small action today.",
 
     landingDescription:
-      "Your overall vision is your long-term direction. Your yearly vision helps you focus on this year. Choose a few meaningful goals, build small habits, and take one 1% action at a time.",
+      "Define the life you want, choose a realistic direction for this year, and turn meaningful goals and habits into one small action you can take today.",
 
     landingArabic:
       "You do not have to accomplish everything this year. Keep moving toward the life you want.",
@@ -2707,6 +2725,16 @@ const translations = {
 
     visionIntro:
       "Define the life you want to build. Your daily actions will connect back to it.",
+
+    visionPromptHeading:"Not sure what to write? Start with one of these prompts.",
+    visionPromptOneTitle:"Everyday life",
+    visionPromptOneText:"What would make your everyday life healthier, happier, or more fulfilling?",
+    visionPromptTwoTitle:"Work and independence",
+    visionPromptTwoText:"What kind of work, freedom, or lifestyle would you like to build?",
+    visionPromptThreeTitle:"People and purpose",
+    visionPromptThreeText:"Which relationships, values, or contributions matter most to you?",
+    visionPromptExampleLabel:"Example:",
+    visionPromptExample:"Build a healthy, independent and fulfilling life, with meaningful work and strong relationships.",
 
     visionStatement:"Vision Statement",
 
@@ -3112,10 +3140,10 @@ const translations = {
 
     appTitle:"رؤيتي — تحسّن ١٪ كل يوم",
 
-    tagline:"ابنِ الحياة التي تريدها، سنةً بعد سنة وخطوةً صغيرة في كل مرة.",
+    tagline:"حوّل رؤيتك لحياتك إلى خطوة صغيرة واحدة اليوم.",
 
     landingDescription:
-      "رؤيتك العامة تحدد اتجاهك على المدى الطويل، ورؤيتك السنوية تساعدك على التركيز هذا العام. اختر أهدافاً ذات معنى، وابنِ عادات صغيرة، واتخذ خطوة واحدة بنسبة ١٪ في كل مرة.",
+      "حدّد الحياة التي تريدها، واختر اتجاهاً واقعياً لهذا العام، وحوّل أهدافك وعاداتك إلى خطوة صغيرة يمكنك اتخاذها اليوم.",
 
     landingArabic:
       "ليس عليك تحقيق كل شيء هذا العام. واصل التقدم نحو الحياة التي تريدها.",
@@ -3248,6 +3276,16 @@ const translations = {
 
     visionIntro:
       "حدد الحياة التي تريد بناءها. خطواتك اليومية ستقربك منها.",
+
+    visionPromptHeading:"لست متأكداً مما تكتب؟ ابدأ بأحد هذه الأسئلة.",
+    visionPromptOneTitle:"حياتك اليومية",
+    visionPromptOneText:"ما الذي يجعل حياتك اليومية أكثر صحة أو سعادة أو إشباعاً؟",
+    visionPromptTwoTitle:"العمل والاستقلالية",
+    visionPromptTwoText:"ما نوع العمل أو الحرية أو أسلوب الحياة الذي تريد بناءه؟",
+    visionPromptThreeTitle:"العلاقات والهدف",
+    visionPromptThreeText:"ما العلاقات أو القيم أو المساهمات الأكثر أهمية بالنسبة لك؟",
+    visionPromptExampleLabel:"مثال:",
+    visionPromptExample:"بناء حياة صحية ومستقلة ومليئة بالمعنى، مع عمل هادف وعلاقات قوية.",
 
     visionStatement:"بيان الرؤية",
 
