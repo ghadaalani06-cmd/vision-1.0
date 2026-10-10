@@ -53,8 +53,11 @@ export default async function handler(req, res) {
       if (typeof parsed[key] !== "string" || !parsed[key].trim()) throw new Error("Invalid coaching response");
     }
     return res.status(200).json({ insight: parsed.insight, action: parsed.action, reason: parsed.reason });
-  } catch (error) {
-    console.error("VISION Coach error", error.message);
-    return res.status(500).json({ error: "Something went wrong. Please try again." });
-  }
+ } catch (error) {
+  console.error("VISION Coach failed:", error);
+  return res.status(500).json({
+    error: "Something went wrong. Please try again.",
+    details: error?.message || String(error)
+  });
+}
 }
