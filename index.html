@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="theme-color" content="#65745b">
 <meta name="description" content="VISION — Turn your personal vision into reality, one 1% action at a time.">
-<title>VISION — 1% Better Every Day</title>
+<title>VISION</title>
 
 <style>
 :root{
@@ -1171,7 +1171,7 @@ select:focus{
 
     <div class="landing-visual" aria-label="VISION roadmap preview">
       <div class="progress-kicker" id="roadmapKicker">YOUR PERSONAL ROADMAP</div>
-      <div class="progress-head"><strong id="roadmapTitle">A long-term vision. A realistic yearly focus.</strong><span class="progress-pill">1% BETTER</span></div>
+      <div class="progress-head"><strong id="roadmapTitle">A long-term vision. A realistic yearly focus.</strong><span class="progress-pill" id="landingProgressPill">1% BETTER</span></div>
       <div class="roadmap">
         <div class="roadmap-step"><div class="roadmap-icon">🧭</div><div><strong id="stepVisionTitle">Overall Vision</strong><small id="stepVisionText">Describe the life you want long term</small></div></div>
         <div class="roadmap-step"><div class="roadmap-icon">🌅</div><div><strong id="stepYearlyVisionTitle">Yearly Vision</strong><small id="stepYearlyVisionText">Imagine what you want this year to look like</small></div></div>
@@ -2369,11 +2369,11 @@ select:focus{
                 id="themeSelect"
                 onchange="setTheme(this.value)">
 
-                <option value="light">
+                <option value="light" data-i18n="themeLight">
                   Light
                 </option>
 
-                <option value="dark">
+                <option value="dark" data-i18n="themeDark">
                   Dark
                 </option>
 
@@ -2571,6 +2571,7 @@ const translations = {
     landingHowButton:"See how it works",
     roadmapKicker:"YOUR PERSONAL ROADMAP",
     roadmapTitle:"A long-term vision. A realistic yearly focus.",
+    landingProgressPill:"1% BETTER",
     stepVisionTitle:"Overall Vision", stepVisionText:"Describe the life you want long term",
     stepYearlyVisionTitle:"Yearly Vision", stepYearlyVisionText:"Imagine what you want this year to look like",
     stepGoalsTitle:"2–3 yearly goals", stepGoalsText:"Focus on a few meaningful priorities",
@@ -2987,6 +2988,9 @@ const translations = {
     profileSaved:
       "Profile saved.",
 
+    themeLight:"Light",
+    themeDark:"Dark",
+
     dataCleared:
       "Your data has been cleared.",
 
@@ -3108,6 +3112,7 @@ const translations = {
     landingHowButton:"اكتشف كيف يعمل التطبيق",
     roadmapKicker:"خارطة طريقك الشخصية",
     roadmapTitle:"رؤية طويلة المدى وتركيز سنوي واقعي.",
+    landingProgressPill:"أفضل بنسبة ١٪",
     stepVisionTitle:"الرؤية العامة", stepVisionText:"صف الحياة التي تريدها على المدى الطويل",
     stepYearlyVisionTitle:"الرؤية السنوية", stepYearlyVisionText:"تخيّل كيف تريد أن تكون حياتك هذا العام",
     stepGoalsTitle:"هدفان إلى ثلاثة أهداف سنوية", stepGoalsText:"ركّز على أولويات قليلة ومهمة",
@@ -3523,6 +3528,11 @@ const translations = {
 
     profileSaved:
       "تم حفظ الملف.",
+
+    themeLight:"فاتح",
+    themeDark:"داكن",
+
+    dataCleared:"تم مسح بياناتك.",
 
     newBadge:"شارة جديدة",
 
@@ -3959,7 +3969,7 @@ function applyTranslations(){
       t("landingArabic");
 
   const landingTranslationIds = [
-    "landingEyebrow","landingHowButton","roadmapKicker","roadmapTitle",
+    "landingEyebrow","landingHowButton","roadmapKicker","roadmapTitle","landingProgressPill",
     "stepVisionTitle","stepVisionText","stepYearlyVisionTitle","stepYearlyVisionText","stepGoalsTitle","stepGoalsText",
     "stepHabitsTitle","stepHabitsText","stepProgressTitle","stepProgressText",
     "featuresHeading","featuresIntro","featureOneTitle","featureOneText",
