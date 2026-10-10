@@ -1841,32 +1841,33 @@ select:focus{
 
               <h2>
                 ✨
-                <span data-i18n="visionStatement">
-                  Vision Statement
+                <span data-i18n="overallVisionTitle">
+                  Overall Life Vision
                 </span>
               </h2>
 
             </div>
 
             <div class="form-group">
-
+              <label for="visionStatement" data-i18n="overallVisionLabel">Your long-term direction</label>
               <textarea
                 id="visionStatement"
-                data-placeholder-en="What kind of life do you want to create?"
-                data-placeholder-ar="ما نوع الحياة التي تريد بناءها؟">
-              </textarea>
-
+                data-placeholder-en="What kind of life do you ultimately want to build?"
+                data-placeholder-ar="ما نوع الحياة التي تريد بناءها على المدى الطويل؟"></textarea>
             </div>
 
-            <button
-              class="btn btn-primary"
-              onclick="saveVision()">
+            <div class="form-group" style="margin-top:16px">
+              <label for="yearlyVisionStatement" data-i18n="yearlyVisionTitle">Your Yearly Vision</label>
+              <p class="section-help" data-i18n="yearlyVisionHelp">What would you like to focus on this year? Choose a realistic direction, not everything at once.</p>
+              <textarea
+                id="yearlyVisionStatement"
+                data-placeholder-en="By the end of this year, I want to..."
+                data-placeholder-ar="بحلول نهاية هذا العام، أريد أن..."
+                rows="4"></textarea>
+            </div>
 
-              ✓
-              <span data-i18n="saveVision">
-                Save Vision
-              </span>
-
+            <button class="btn btn-primary" onclick="saveVision()">
+              ✓ <span data-i18n="saveBothVisions">Save Visions</span>
             </button>
 
           </div>
@@ -1887,11 +1888,13 @@ select:focus{
               Your vision will appear here.
             </div>
 
-            <div
-              id="visionWhyPreview"
-              class="vision-meta"
-              style="margin-top:15px">
+            <div id="visionWhyPreview" class="vision-meta" style="margin-top:15px">
               Add your vision to give your daily actions meaning.
+            </div>
+            <div class="divider" style="margin:18px 0;border-top:1px solid var(--border)"></div>
+            <div class="one-percent-badge" data-i18n="yearlyVisionPreviewTitle">THIS YEAR</div>
+            <div id="yearlyVisionPreview" class="vision-quote" style="font-size:1rem;margin-top:10px">
+              Your yearly vision will appear here.
             </div>
 
           </div>
@@ -2692,6 +2695,14 @@ const translations = {
 
     visionStatement:"Vision Statement",
 
+    overallVisionTitle:"Overall Life Vision",
+    overallVisionLabel:"Your long-term direction",
+    yearlyVisionTitle:"Your Yearly Vision",
+    yearlyVisionHelp:"What would you like to focus on this year? Choose a realistic direction, not everything at once.",
+    saveBothVisions:"Save Visions",
+    yearlyVisionPreviewTitle:"THIS YEAR",
+    yearlyVisionPreviewEmpty:"Your yearly vision will appear here.",
+
     saveVision:"Save Vision",
 
     whyMatters:"Why does this matter to you?",
@@ -3220,6 +3231,14 @@ const translations = {
 
     visionStatement:"بيان الرؤية",
 
+    overallVisionTitle:"رؤية الحياة الشاملة",
+    overallVisionLabel:"اتجاهك على المدى الطويل",
+    yearlyVisionTitle:"رؤيتك لهذا العام",
+    yearlyVisionHelp:"ما الذي تريد التركيز عليه هذا العام؟ اختر اتجاهاً واقعياً بدلاً من محاولة إنجاز كل شيء دفعة واحدة.",
+    saveBothVisions:"حفظ الرؤيتين",
+    yearlyVisionPreviewTitle:"هذا العام",
+    yearlyVisionPreviewEmpty:"ستظهر رؤيتك لهذا العام هنا.",
+
     saveVision:"حفظ الرؤية",
 
     whyMatters:"لماذا هذه الرؤية مهمة لك؟",
@@ -3713,6 +3732,7 @@ function defaultData(){
 
     vision:{
       statement:"",
+      yearlyStatement:"",
       why:"",
       future:"",
       values:"",
@@ -4412,6 +4432,10 @@ function saveVision(){
     document.getElementById("visionStatement")
       .value.trim();
 
+  data.vision.yearlyStatement =
+    document.getElementById("yearlyVisionStatement")
+      .value.trim();
+
   data.vision.why =
     document.getElementById("visionWhy")
       .value.trim();
@@ -4439,7 +4463,11 @@ function renderVision(){
 
   document.getElementById("visionStatement")
     .value =
-      data.vision.statement;
+      data.vision.statement || "";
+
+  document.getElementById("yearlyVisionStatement")
+    .value =
+      data.vision.yearlyStatement || "";
 
   document.getElementById("visionWhy")
     .value =
@@ -4464,6 +4492,11 @@ function renderVision(){
     .textContent =
       data.vision.why
       || t("visionWhyEmpty");
+
+  document.getElementById("yearlyVisionPreview")
+    .textContent =
+      data.vision.yearlyStatement
+      || t("yearlyVisionPreviewEmpty");
 
   renderVisionBoard();
 
