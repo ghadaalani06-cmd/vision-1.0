@@ -1,592 +1,475 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f8f2">
 <title>VISION — See it. Build it.</title>
 <meta name="description" content="Build the life you want, one small step at a time.">
 
 <style>
-:root {
-  --green:#397653;
-  --green-dark:#24583d;
-  --green-light:#e8f2e9;
-  --bg:#f5f8f2;
-  --surface:#fff;
-  --text:#24352b;
-  --muted:#77847a;
-  --border:#e4ebe2;
-  --radius:18px;
-  --shadow:0 6px 24px rgba(38,75,48,.045);
+:root{
+  --green:#397653;--dark:#24583d;--light:#e8f2e9;
+  --bg:#f5f8f2;--surface:#fff;--text:#24352b;
+  --muted:#77847a;--border:#e4ebe2;
+  --radius:18px;--shadow:0 6px 24px #264b300b
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  line-height:1.6;
-}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible{
-  outline:3px solid #9ac8a7;outline-offset:3px
-}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9ac8a7;outline-offset:3px}
+button:disabled{cursor:default;opacity:.6}
 .hidden{display:none!important}
-.muted{color:var(--muted)}
-.small{font-size:.87rem}
 .container{width:min(1200px,94%);margin:auto}
-header{
-  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
-  border-bottom:1px solid var(--border);backdrop-filter:blur(12px)
-}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{
-  display:flex;align-items:center;gap:10px;background:none;border:0;
-  color:var(--green-dark);font-weight:850;letter-spacing:2px;font-size:1.2rem
-}
-.logo{
-  width:40px;height:40px;display:grid;place-items:center;
-  background:var(--green);color:white;border-radius:14px;font-size:1.3rem;
-  box-shadow:0 5px 12px #39765325
-}
-.nav-right{display:flex;align-items:center;gap:10px}
-.button{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  border:1px solid transparent;border-radius:11px;padding:11px 16px;
-  font-weight:700;transition:background .15s,transform .15s
-}
-.button:hover{transform:translateY(-1px)}
-.primary{background:var(--green);color:white}
-.primary:hover{background:var(--green-dark)}
-.secondary{background:white;color:var(--green-dark);border-color:var(--border)}
-.soft{background:var(--green-light);color:var(--green-dark)}
-.danger{background:#fff0ed;color:#9e4435}
-.language{background:white;border:1px solid var(--border);border-radius:11px;padding:9px 12px;color:var(--text)}
+.muted{color:var(--muted)}.small{font-size:.87rem}
+header{position:sticky;top:0;z-index:20;background:#ffffffed;border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--dark);font-weight:850;letter-spacing:2px;font-size:1.2rem}
+.logo{width:40px;height:40px;display:grid;place-items:center;background:var(--green);color:white;border-radius:14px;font-size:1.35rem}
+.top-actions{display:flex;align-items:center;gap:9px}
+.btn,.lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:11px;padding:10px 15px;font-weight:700}
+.btn:hover{filter:brightness(.97)}
+.primary{background:var(--green);color:white}.secondary{background:white;color:var(--dark);border-color:var(--border)}
+.soft{background:var(--light);color:var(--dark)}.danger{background:#fff0ed;color:#9e4435}
+.lang-btn{background:white;border-color:var(--border);color:var(--text)}
 .full{width:100%}
-main{padding:32px 0 65px}
-.hero{text-align:center;max-width:800px;margin:auto;padding:35px 0 42px}
-.eyebrow{
-  display:inline-block;background:var(--green-light);color:var(--green-dark);
-  border-radius:30px;padding:6px 12px;font-size:.82rem;font-weight:750
-}
-h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.1;letter-spacing:-2px;margin:20px 0}
-h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.3;margin:0 0 9px}
-h3{font-size:1.05rem;margin:0 0 9px}
+main{padding:30px 0 60px}
+.hero{max-width:800px;text-align:center;margin:auto;padding:34px 0 40px}
+.eyebrow{display:inline-block;background:var(--light);color:var(--dark);border-radius:30px;padding:5px 12px;font-size:.83rem;font-weight:750}
+h1{font-size:clamp(2.4rem,6vw,4.3rem);line-height:1.12;letter-spacing:-2px;margin:20px 0}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.3;margin:0 0 10px}
+h3{font-size:1.06rem;margin:0 0 9px}
 p{margin-top:0}
-.hero p{max-width:650px;margin:0 auto 25px;color:var(--muted);font-size:1.1rem}
+.hero>p{max-width:660px;margin:0 auto 25px;color:var(--muted);font-size:1.1rem}
 .hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);min-width:0
-}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
-.feature-icon{
-  display:grid;place-items:center;width:43px;height:43px;
-  border-radius:14px;background:var(--green-light);font-size:1.25rem;margin-bottom:12px
-}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);min-width:0}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.feature-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:var(--light);font-size:1.25rem;margin-bottom:12px}
 .features p{margin-bottom:0}
 #appView{padding-top:0}
-.app-layout{
-  display:grid;grid-template-columns:235px minmax(0,1fr);
-  gap:24px;align-items:start
-}
-
-/* VERTICAL SIDEBAR */
-.sidebar{
-  position:sticky;top:92px;display:flex;flex-direction:column;
-  align-items:stretch;gap:5px;padding:13px;overflow:visible
-}
-.profile-mini{
-  display:flex;align-items:center;gap:11px;padding:9px 7px 17px;
-  border-bottom:1px solid var(--border);margin-bottom:8px;min-width:0
-}
-.avatar{
-  width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;
-  border-radius:50%;background:var(--green-light);color:var(--green-dark);font-weight:800
-}
-.nav-item{
-  display:flex;align-items:center;flex-direction:row;gap:12px;
-  width:100%;padding:12px;border:0;border-radius:11px;margin:0;
-  background:transparent;color:var(--muted);font-weight:650;
-  text-align:left;white-space:normal;transition:background .15s,color .15s
-}
-.nav-item:hover{background:#f5f8f3;color:var(--green-dark)}
-.nav-item.active{background:var(--green-light);color:var(--green-dark)}
+.app-layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:23px;align-items:start}
+.sidebar{position:sticky;top:91px;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:13px;overflow:visible}
+.profile-mini{display:flex;align-items:center;gap:11px;padding:9px 7px 16px;border-bottom:1px solid var(--border);margin-bottom:8px;min-width:0}
+.avatar{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:var(--light);color:var(--dark);font-weight:800}
+.nav-item{display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-weight:650;text-align:start;white-space:normal}
+.nav-item:hover{background:#f5f8f3;color:var(--dark)}
+.nav-item.active{background:var(--light);color:var(--dark)}
 .nav-icon{width:23px;flex-shrink:0;text-align:center;font-size:1.1rem}
 .sidebar-bottom{border-top:1px solid var(--border);margin-top:12px;padding-top:12px}
 .app-content{min-width:0}
-.view{display:none}
-.view.active{display:block}
+.view{display:none}.view.active{display:block}
 .view-intro{margin-bottom:20px}
-.welcome{
-  padding:clamp(23px,4vw,35px);border-radius:22px;
-  background:linear-gradient(125deg,#e6f2e7,#f9fbf6);
-  border:1px solid #dbe9dc;margin-bottom:19px
-}
+.welcome{padding:clamp(22px,4vw,34px);border-radius:22px;background:linear-gradient(125deg,#e6f2e7,#f9fbf6);border:1px solid #dbe9dc;margin-bottom:19px}
 .welcome .eyebrow{background:white}
-.welcome h2{font-size:clamp(1.65rem,3vw,2.25rem);margin:12px 0}
-.welcome p{color:#5c7161;max-width:660px;margin-bottom:18px}
+.welcome h2{font-size:clamp(1.65rem,3vw,2.2rem);margin:12px 0}
+.welcome p{color:#5c7161;max-width:680px;margin-bottom:18px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:19px}
-.stat{padding:17px}
-.stat-number{display:block;font-size:1.8rem;line-height:1.3;font-weight:800;color:var(--green-dark)}
+.stat{padding:16px}
+.stat-number{display:block;font-size:1.8rem;line-height:1.3;font-weight:800;color:var(--dark)}
 .stat-label{display:block;font-size:.81rem;color:var(--muted);margin-top:5px}
-.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:17px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
 .action-card{background:#fbfdf9;border-color:#d6e6d7}
-.action-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
-.tag{display:inline-block;background:var(--green-light);color:var(--green-dark);padding:4px 10px;border-radius:30px;font-size:.78rem;font-weight:750}
+.action-top,.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.action-top{margin-bottom:15px}
+.tag{display:inline-block;background:var(--light);color:var(--dark);padding:4px 10px;border-radius:30px;font-size:.78rem;font-weight:750}
 .action-text{font-size:1.16rem;font-weight:750;margin:10px 0}
 .action-note{color:var(--muted);font-size:.91rem}
 .action-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 15px}
+.section-heading{margin:26px 0 14px}
 .list{display:grid;gap:10px}
-.list-item{
-  display:flex;align-items:flex-start;gap:11px;padding:13px;
-  background:#fafbf9;border:1px solid var(--border);border-radius:13px;min-width:0
-}
+.list-item{display:flex;align-items:flex-start;gap:11px;padding:13px;background:#fafbf9;border:1px solid var(--border);border-radius:13px;min-width:0}
 .list-item input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);margin-top:4px;flex-shrink:0}
 .list-item-content{flex:1;min-width:0;overflow-wrap:anywhere}
 .list-item-content p{font-size:.86rem;color:var(--muted);margin:4px 0 0}
 .completed .item-title{text-decoration:line-through;color:var(--muted)}
 .icon-button{border:0;background:transparent;color:var(--muted);padding:3px 7px;border-radius:8px}
-.empty{text-align:center;padding:23px 12px;color:var(--muted)}
-.empty .feature-icon{margin:0 auto 12px}
+.empty{text-align:center;padding:22px 12px;color:var(--muted)}
 .field{margin:16px 0}
 .field label{display:block;font-weight:700;margin-bottom:7px}
-input[type=text],input[type=date],textarea{
-  width:100%;padding:12px 13px;border:1px solid var(--border);
-  border-radius:11px;background:white;color:var(--text);min-width:0
-}
+input[type=text],input[type=date],textarea{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:11px;background:white;color:var(--text);min-width:0}
 textarea{min-height:105px;resize:vertical}
-.form-row{display:flex;gap:9px;margin-top:12px}
-.form-row .button{flex-shrink:0}
 .progress-track{height:8px;border-radius:20px;background:#edf1eb;overflow:hidden;margin:12px 0}
 .progress-fill{height:100%;background:var(--green);border-radius:inherit;transition:width .2s}
 .reflection{white-space:pre-wrap;overflow-wrap:anywhere}
-footer{padding:26px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.88rem}
-.toast{
-  position:fixed;z-index:50;bottom:22px;left:50%;transform:translateX(-50%);
-  background:#24352b;color:white;padding:12px 18px;border-radius:12px;
-  box-shadow:var(--shadow);max-width:90%;text-align:center
-}
-.rtl{direction:rtl}
+footer{padding:25px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.88rem}
+.toast{position:fixed;z-index:50;bottom:22px;left:50%;transform:translateX(-50%);background:#24352b;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);max-width:90%;text-align:center}
 .rtl .nav-item{text-align:right}
-.rtl .profile-mini,.rtl .list-item{text-align:right}
-.rtl .action-top{flex-direction:row}
-.rtl .section-heading{flex-direction:row}
-.rtl .sidebar-bottom{border-top:1px solid var(--border)}
-.rtl .nav-right{flex-direction:row}
-
+.rtl .list-item{text-align:right}
+.rtl .field label{text-align:right}
+.rtl .stat{text-align:right}
+.rtl .feature-icon{margin-inline-start:0}
 @media(max-width:900px){
-  .app-layout{grid-template-columns:200px minmax(0,1fr);gap:15px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dashboard-grid{grid-template-columns:1fr}
+ .app-layout{grid-template-columns:200px minmax(0,1fr);gap:15px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashboard-grid{grid-template-columns:1fr}
 }
 @media(max-width:680px){
-  main{padding-top:20px}
-  .nav{height:65px}
-  .brand{font-size:1rem;letter-spacing:1px}
-  .logo{width:35px;height:35px}
-  .nav-right{gap:6px}
-  .nav-right .button{padding:9px 11px}
-  .hero{padding:24px 0 30px}
-  h1{letter-spacing:-1px}
-  .features{grid-template-columns:1fr}
-  .app-layout{grid-template-columns:minmax(0,1fr);gap:14px}
-  /* Mobile navigation remains compact and horizontally scrollable */
-  .sidebar{
-    position:sticky;top:65px;z-index:10;display:flex;flex-direction:row;
-    align-items:center;gap:5px;overflow-x:auto;overflow-y:hidden;
-    padding:8px;background:white;scrollbar-width:thin
-  }
-  .profile-mini,.sidebar-bottom{display:none}
-  .nav-item{width:auto;flex-shrink:0;white-space:nowrap;padding:10px 12px}
-  .nav-icon{width:auto}
-  .card{padding:17px}
-  .stats{gap:9px}
-  .stat{padding:13px}
-  .stat-number{font-size:1.5rem}
-  .form-row{flex-direction:column}
-  .form-row .button{width:100%}
+ main{padding-top:18px}.topbar{height:65px}.brand{font-size:1rem;letter-spacing:1px}.logo{width:35px;height:35px}
+ .top-actions{gap:6px}.top-actions .btn,.lang-btn{padding:8px 10px}
+ .hero{padding:24px 0 30px}h1{letter-spacing:-1px}
+ .features{grid-template-columns:1fr}
+ .app-layout{grid-template-columns:minmax(0,1fr);gap:13px}
+ .sidebar{position:sticky;top:65px;z-index:10;display:flex;flex-direction:row;align-items:center;gap:5px;overflow-x:auto;overflow-y:hidden;padding:8px;background:white;scrollbar-width:thin}
+ .profile-mini,.sidebar-bottom{display:none}
+ .nav-item{width:auto;flex-shrink:0;white-space:nowrap;padding:10px 12px}
+ .nav-icon{width:auto}
+ .card{padding:17px}.stats{gap:9px}.stat{padding:13px}.stat-number{font-size:1.5rem}
 }
 </style>
 </head>
-
 <body>
 <header>
-  <div class="container nav">
-    <button class="brand" id="brandHome" aria-label="VISION home">
-      <span class="logo" aria-hidden="true">✦</span>
-      <span>VISION</span>
-    </button>
-    <div class="nav-right">
-      <button class="language" id="languageButton" type="button">العربية</button>
-      <button class="button primary" id="headerAction" type="button" data-i18n="getStarted">Get started</button>
-    </div>
+ <div class="container topbar">
+  <button class="brand" id="brandHome" aria-label="VISION home"><span class="logo">✦</span><span>VISION</span></button>
+  <div class="top-actions">
+   <button class="lang-btn" id="languageButton" type="button">العربية</button>
+   <button class="btn primary" id="headerAction" data-i18n="getStarted">Get started</button>
   </div>
+ </div>
 </header>
 
 <main class="container">
 <section id="landingView">
-  <div class="hero">
-    <span class="eyebrow" data-i18n="eyebrow">✦ A practical approach to personal growth</span>
-    <h1 data-i18n="heroTitle">Build the life you want, one small step at a time.</h1>
-    <p data-i18n="heroText">Your vision gives you direction. Your goals give you focus. Small habits and daily actions help you move forward — without needing to do everything at once.</p>
-    <div class="hero-actions">
-      <button class="button primary" id="startButton" data-i18n="start">Start your journey →</button>
-      <button class="button secondary" id="learnButton" data-i18n="learn">Explore VISION</button>
-    </div>
+ <div class="hero">
+  <span class="eyebrow" data-i18n="eyebrow">✦ A practical approach to personal growth</span>
+  <h1 data-i18n="heroTitle">Build the life you want, one small step at a time.</h1>
+  <p data-i18n="heroText">Your vision gives you direction. Your goals give you focus. Small habits and daily actions help you move forward without doing everything at once.</p>
+  <div class="hero-actions">
+   <button class="btn primary" id="startButton" data-i18n="start">Start your journey →</button>
+   <button class="btn secondary" id="learnButton" data-i18n="learn">Explore VISION</button>
   </div>
-  <div class="features" id="features">
-    <article class="card"><div class="feature-icon">◎</div><h3 data-i18n="feature1Title">Your direction</h3><p class="muted small" data-i18n="feature1Text">Describe the life you want to build, at your own pace.</p></article>
-    <article class="card"><div class="feature-icon">↗</div><h3 data-i18n="feature2Title">Small daily actions</h3><p class="muted small" data-i18n="feature2Text">Turn meaningful goals into steps you can actually take.</p></article>
-    <article class="card"><div class="feature-icon">↻</div><h3 data-i18n="feature3Title">A fresh start, anytime</h3><p class="muted small" data-i18n="feature3Text">Missed a few days? You can begin again without catching up.</p></article>
-  </div>
-  <article class="card" style="margin-top:20px;text-align:center">
-    <h2 data-i18n="philosophyTitle">1% Better Every Day</h2>
-    <p class="muted" data-i18n="philosophyText">Personal growth isn't about perfect streaks. It's about returning to what matters and taking the next realistic step.</p>
-  </article>
+ </div>
+ <div class="features" id="features">
+  <article class="card"><div class="feature-icon">◎</div><h3 data-i18n="feature1Title">Your direction</h3><p class="muted small" data-i18n="feature1Text">Describe the life you want to build, at your own pace.</p></article>
+  <article class="card"><div class="feature-icon">↗</div><h3 data-i18n="feature2Title">Small daily actions</h3><p class="muted small" data-i18n="feature2Text">Turn meaningful goals into steps you can actually take.</p></article>
+  <article class="card"><div class="feature-icon">↻</div><h3 data-i18n="feature3Title">A fresh start, anytime</h3><p class="muted small" data-i18n="feature3Text">Missed a few days? Begin again without catching up.</p></article>
+ </div>
+ <article class="card" style="margin-top:20px;text-align:center">
+  <h2 data-i18n="philosophyTitle">1% Better Every Day</h2>
+  <p class="muted" data-i18n="philosophyText">Growth isn't about perfect streaks. It's about returning to what matters and taking the next realistic step.</p>
+ </article>
 </section>
 
 <section id="appView" class="hidden">
-  <div class="app-layout">
-    <aside class="card sidebar" aria-label="Main navigation">
-      <div class="profile-mini">
-        <div class="avatar" id="avatar">V</div>
-        <div><strong id="sideName">VISION</strong><div class="small muted" data-i18n="smallSteps">Small steps count</div></div>
-      </div>
-      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span data-i18n="navDashboard">Dashboard</span></button>
-      <button class="nav-item" data-view="vision"><span class="nav-icon">◎</span><span data-i18n="navVision">My vision</span></button>
-      <button class="nav-item" data-view="goals"><span class="nav-icon">◈</span><span data-i18n="navGoals">Goals</span></button>
-      <button class="nav-item" data-view="habits"><span class="nav-icon">↻</span><span data-i18n="navHabits">Habits</span></button>
-      <button class="nav-item" data-view="reflections"><span class="nav-icon">✎</span><span data-i18n="navReflections">Reflections</span></button>
-      <button class="nav-item" data-view="progress"><span class="nav-icon">▥</span><span data-i18n="navProgress">Progress</span></button>
-      <div class="sidebar-bottom"><button class="nav-item" id="resetButton"><span class="nav-icon">↺</span><span data-i18n="resetDemo">Reset demo data</span></button></div>
-    </aside>
+ <div class="app-layout">
+  <aside class="card sidebar" aria-label="Main navigation">
+   <div class="profile-mini"><div class="avatar" id="avatar">V</div><div><strong id="sideName">VISION</strong><div class="small muted" data-i18n="smallSteps">Small steps count</div></div></div>
+   <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span data-i18n="navDashboard">Dashboard</span></button>
+   <button class="nav-item" data-view="vision"><span class="nav-icon">◎</span><span data-i18n="navVision">My vision</span></button>
+   <button class="nav-item" data-view="goals"><span class="nav-icon">◈</span><span data-i18n="navGoals">Goals</span></button>
+   <button class="nav-item" data-view="habits"><span class="nav-icon">↻</span><span data-i18n="navHabits">Habits</span></button>
+   <button class="nav-item" data-view="reflections"><span class="nav-icon">✎</span><span data-i18n="navReflections">Reflections</span></button>
+   <button class="nav-item" data-view="progress"><span class="nav-icon">▥</span><span data-i18n="navProgress">Progress</span></button>
+   <div class="sidebar-bottom"><button class="nav-item" id="resetButton"><span class="nav-icon">↺</span><span data-i18n="resetData">Reset my data</span></button></div>
+  </aside>
 
-    <div class="app-content">
-      <section class="view active" id="view-dashboard">
-        <div class="welcome">
-          <span class="eyebrow" data-i18n="welcomeTag">🌱 Every day is a new opportunity</span>
-          <h2 id="welcomeTitle">Welcome back.</h2>
-          <p id="welcomeMessage">You don't need to catch up. Let's choose one small step for today.</p>
-          <button class="button primary" id="restartButton" data-i18n="restart">Start Again Today →</button>
-        </div>
-        <div class="stats">
-          <article class="card stat"><span class="stat-number" id="goalStat">0</span><span class="stat-label" data-i18n="activeGoals">Active goals</span></article>
-          <article class="card stat"><span class="stat-number" id="habitStat">0</span><span class="stat-label" data-i18n="habitsToday">Habits completed today</span></article>
-          <article class="card stat"><span class="stat-number" id="actionStat">0</span><span class="stat-label" data-i18n="actionsToday">Actions completed today</span></article>
-          <article class="card stat"><span class="stat-number" id="streakStat">0</span><span class="stat-label" data-i18n="currentStreak">Current streak (days)</span></article>
-        </div>
-        <div class="dashboard-grid">
-          <article class="card action-card" id="dailyActionCard">
-            <div class="action-top"><h3 data-i18n="todayAction">Your 1% action</h3><span class="tag" data-i18n="smallEnough">Keep it small</span></div>
-            <div class="muted small" data-i18n="suggestionLabel">A suggested next step</div>
-            <p class="action-text" id="dailyActionText">Choose one small action to move forward today.</p>
-            <p class="action-note" id="dailyActionWhy">A little progress is enough to get started.</p>
-            <div class="action-buttons">
-              <button class="button primary" id="completeActionButton" data-i18n="doneAction">I did this ✓</button>
-              <button class="button secondary" id="anotherActionButton" data-i18n="anotherAction">Choose another</button>
-            </div>
-          </article>
-          <article class="card">
-            <h3 data-i18n="todayHabits">Today's habits</h3>
-            <p class="muted small" data-i18n="habitsHint">Choose what is realistic for today. No catch-up required.</p>
-            <div id="dashboardHabits" class="list"></div>
-            <button class="button soft full" style="margin-top:14px" data-goto="habits" data-i18n="manageHabits">Manage habits</button>
-          </article>
-        </div>
-        <div class="section-heading"><h2 data-i18n="yourGoals">Your goals</h2><button class="button secondary" data-goto="goals" data-i18n="viewGoals">View goals</button></div>
-        <div id="dashboardGoals" class="list"></div>
-      </section>
-
-      <section class="view" id="view-vision">
-        <div class="view-intro"><span class="eyebrow" data-i18n="yourDirection">Your direction</span><h2 style="margin-top:12px" data-i18n="visionHeading">What kind of life do you want to build?</h2><p class="muted" data-i18n="visionHelp">Think at your own pace. You can return to your vision whenever you like.</p></div>
-        <article class="card">
-          <div class="field"><label for="visionInput" data-i18n="lifeVisionLabel">My life vision</label><textarea id="visionInput" data-placeholder="visionPlaceholder" placeholder="I want to build a life that..."></textarea></div>
-          <div class="field"><label for="yearInput" data-i18n="yearVisionLabel">What matters to me this year? (Optional)</label><textarea id="yearInput" data-placeholder="yearPlaceholder" placeholder="This year, I want to focus on..."></textarea></div>
-          <button class="button primary" id="saveVisionButton" data-i18n="saveVision">Save my vision</button>
-        </article>
-      </section>
-
-      <section class="view" id="view-goals">
-        <div class="view-intro"><span class="eyebrow" data-i18n="yourFocus">Your focus</span><h2 style="margin-top:12px" data-i18n="goalsHeading">Goals that support your vision</h2><p class="muted" data-i18n="goalsHelp">Choose a few meaningful outcomes. You do not need to do everything at once.</p></div>
-        <article class="card">
-          <h3 data-i18n="addGoal">Add a goal</h3>
-          <form id="goalForm">
-            <div class="field"><label for="goalName" data-i18n="goalNameLabel">What would you like to achieve?</label><input id="goalName" type="text" maxlength="160" required data-placeholder="goalPlaceholder" placeholder="e.g. Build a regular exercise routine"></div>
-            <div class="field"><label for="goalDate" data-i18n="goalDateLabel">Target date (optional)</label><input id="goalDate" type="date"></div>
-            <button class="button primary" type="submit" data-i18n="addGoalButton">Add goal +</button>
-          </form>
-        </article>
-        <div class="section-heading"><h2 data-i18n="allGoals">Your goals</h2></div><div id="goalsList" class="list"></div>
-      </section>
-
-      <section class="view" id="view-habits">
-        <div class="view-intro"><span class="eyebrow" data-i18n="smallSteps">Small steps count</span><h2 style="margin-top:12px" data-i18n="habitsHeading">Habits you can return to</h2><p class="muted" data-i18n="habitsHelp">Build consistency with realistic habits. Missed days do not need to be made up.</p></div>
-        <article class="card">
-          <h3 data-i18n="addHabit">Add a habit</h3>
-          <form id="habitForm"><div class="field"><label for="habitName" data-i18n="habitNameLabel">A small habit</label><input id="habitName" type="text" maxlength="120" required data-placeholder="habitPlaceholder" placeholder="e.g. Walk for 10 minutes"></div><button class="button primary" type="submit" data-i18n="addHabitButton">Add habit +</button></form>
-        </article>
-        <div class="section-heading"><h2 data-i18n="allHabits">Your habits</h2></div><div id="habitsList" class="list"></div>
-      </section>
-
-      <section class="view" id="view-reflections">
-        <div class="view-intro"><span class="eyebrow" data-i18n="makeSpace">Make space to reflect</span><h2 style="margin-top:12px" data-i18n="reflectionsHeading">Notice what matters</h2><p class="muted" data-i18n="reflectionsHelp">Reflection is not a test. Write a little, or skip it today.</p></div>
-        <article class="card"><form id="reflectionForm"><div class="field"><label for="reflectionInput" data-i18n="reflectionPrompt">What is one thing you noticed or learned today?</label><textarea id="reflectionInput" maxlength="2000" data-placeholder="reflectionPlaceholder" placeholder="Today, I noticed..."></textarea></div><button class="button primary" type="submit" data-i18n="saveReflection">Save reflection</button></form></article>
-        <div class="section-heading"><h2 data-i18n="pastReflections">Past reflections</h2></div><div id="reflectionsList" class="list"></div>
-      </section>
-
-      <section class="view" id="view-progress">
-        <div class="view-intro"><span class="eyebrow" data-i18n="yourProgress">Your progress</span><h2 style="margin-top:12px" data-i18n="progressHeading">Progress, not perfection</h2><p class="muted" data-i18n="progressHelp">Your progress is more than a streak. Returning and taking one small action counts.</p></div>
-        <div class="stats">
-          <article class="card stat"><span class="stat-number" id="progressGoals">0</span><span class="stat-label" data-i18n="goalsCompleted">Goals completed</span></article>
-          <article class="card stat"><span class="stat-number" id="progressHabits">0</span><span class="stat-label" data-i18n="habitCheckins">Habit check-ins</span></article>
-          <article class="card stat"><span class="stat-number" id="progressActions">0</span><span class="stat-label" data-i18n="actionsCompleted">Daily actions completed</span></article>
-          <article class="card stat"><span class="stat-number" id="progressReflections">0</span><span class="stat-label" data-i18n="reflectionsSaved">Reflections saved</span></article>
-        </div>
-        <article class="card"><h3 data-i18n="goalProgressTitle">Goal progress</h3><div id="goalProgressList"></div></article>
-        <article class="card" style="margin-top:17px"><h3 data-i18n="gentleReminder">A gentle reminder</h3><p data-i18n="gentleText">You do not need to recover yesterday. You only need to decide what feels possible today.</p><button class="button primary" data-goto="dashboard" data-i18n="backToToday">Back to today</button></article>
-      </section>
+  <div class="app-content">
+   <section class="view active" id="view-dashboard">
+    <div class="welcome">
+     <span class="eyebrow" data-i18n="welcomeTag">🌱 Every day is a new opportunity</span>
+     <h2 id="welcomeTitle">Welcome back.</h2>
+     <p id="welcomeMessage">You don't need to catch up. Let's choose one small step for today.</p>
+     <button class="btn primary" id="restartButton" data-i18n="restart">Start Again Today →</button>
     </div>
+    <div class="stats">
+     <article class="card stat"><span class="stat-number" id="goalStat">0</span><span class="stat-label" data-i18n="activeGoals">Active goals</span></article>
+     <article class="card stat"><span class="stat-number" id="habitStat">0</span><span class="stat-label" data-i18n="habitsToday">Habits completed today</span></article>
+     <article class="card stat"><span class="stat-number" id="actionStat">0</span><span class="stat-label" data-i18n="actionsToday">Actions completed today</span></article>
+     <article class="card stat"><span class="stat-number" id="streakStat">0</span><span class="stat-label" data-i18n="streak">Current streak (days)</span></article>
+    </div>
+    <div class="dashboard-grid">
+     <article class="card action-card" id="dailyActionCard">
+      <div class="action-top"><h3 data-i18n="todayAction">Your 1% action</h3><span class="tag" data-i18n="keepSmall">Keep it small</span></div>
+      <div class="muted small" data-i18n="suggestion">A suggested next step</div>
+      <p class="action-text" id="dailyActionText"></p><p class="action-note" id="dailyActionWhy"></p>
+      <div class="action-buttons"><button class="btn primary" id="completeActionButton" data-i18n="doneAction">I did this ✓</button><button class="btn secondary" id="anotherActionButton" data-i18n="anotherAction">Choose another</button></div>
+     </article>
+     <article class="card">
+      <h3 data-i18n="todayHabits">Today's habits</h3><p class="muted small" data-i18n="habitsHint">Choose what is realistic today. No catch-up required.</p>
+      <div id="dashboardHabits" class="list"></div>
+      <button class="btn soft full" style="margin-top:14px" data-goto="habits" data-i18n="manageHabits">Manage habits</button>
+     </article>
+    </div>
+    <div class="section-heading"><h2 data-i18n="yourGoals">Your goals</h2><button class="btn secondary" data-goto="goals" data-i18n="viewGoals">View goals</button></div>
+    <div id="dashboardGoals" class="list"></div>
+   </section>
+
+   <section class="view" id="view-vision">
+    <div class="view-intro"><span class="eyebrow" data-i18n="yourDirection">Your direction</span><h2 style="margin-top:12px" data-i18n="visionHeading">What kind of life do you want to build?</h2><p class="muted" data-i18n="visionHelp">Think at your own pace. You can return to your vision whenever you like.</p></div>
+    <article class="card">
+     <div class="field"><label for="visionInput" data-i18n="lifeVision">My life vision</label><textarea id="visionInput" data-placeholder="visionPlaceholder" placeholder="I want to build a life that..."></textarea></div>
+     <div class="field"><label for="yearInput" data-i18n="yearVision">What matters to me this year? (Optional)</label><textarea id="yearInput" data-placeholder="yearPlaceholder" placeholder="This year, I want to focus on..."></textarea></div>
+     <button class="btn primary" id="saveVisionButton" data-i18n="saveVision">Save my vision</button>
+    </article>
+   </section>
+
+   <section class="view" id="view-goals">
+    <div class="view-intro"><span class="eyebrow" data-i18n="yourFocus">Your focus</span><h2 style="margin-top:12px" data-i18n="goalsHeading">Goals that support your vision</h2><p class="muted" data-i18n="goalsHelp">Choose a few meaningful outcomes. You do not need to do everything at once.</p></div>
+    <article class="card"><h3 data-i18n="addGoal">Add a goal</h3>
+     <form id="goalForm"><div class="field"><label for="goalName" data-i18n="goalName">What would you like to achieve?</label><input id="goalName" type="text" maxlength="160" required data-placeholder="goalPlaceholder" placeholder="e.g. Build a regular exercise routine"></div>
+      <div class="field"><label for="goalDate" data-i18n="targetDate">Target date (optional)</label><input id="goalDate" type="date"></div>
+      <button class="btn primary" type="submit" data-i18n="addGoalButton">Add goal +</button>
+     </form>
+    </article>
+    <div class="section-heading"><h2 data-i18n="allGoals">Your goals</h2></div><div id="goalsList" class="list"></div>
+   </section>
+
+   <section class="view" id="view-habits">
+    <div class="view-intro"><span class="eyebrow" data-i18n="smallSteps">Small steps count</span><h2 style="margin-top:12px" data-i18n="habitsHeading">Habits you can return to</h2><p class="muted" data-i18n="habitsHelp">Build consistency with realistic habits. Missed days do not need to be made up.</p></div>
+    <article class="card"><h3 data-i18n="addHabit">Add a habit</h3>
+     <form id="habitForm"><div class="field"><label for="habitName" data-i18n="habitName">A small habit</label><input id="habitName" type="text" maxlength="120" required data-placeholder="habitPlaceholder" placeholder="e.g. Walk for 10 minutes"></div><button class="btn primary" type="submit" data-i18n="addHabitButton">Add habit +</button></form>
+    </article>
+    <div class="section-heading"><h2 data-i18n="allHabits">Your habits</h2></div><div id="habitsList" class="list"></div>
+   </section>
+
+   <section class="view" id="view-reflections">
+    <div class="view-intro"><span class="eyebrow" data-i18n="makeSpace">Make space to reflect</span><h2 style="margin-top:12px" data-i18n="reflectionHeading">Notice what matters</h2><p class="muted" data-i18n="reflectionHelp">Reflection is not a test. Write a little, or skip it today.</p></div>
+    <article class="card"><form id="reflectionForm"><div class="field"><label for="reflectionInput" data-i18n="reflectionPrompt">What is one thing you noticed or learned today?</label><textarea id="reflectionInput" maxlength="2000" data-placeholder="reflectionPlaceholder" placeholder="Today, I noticed..."></textarea></div><button class="btn primary" type="submit" data-i18n="saveReflection">Save reflection</button></form></article>
+    <div class="section-heading"><h2 data-i18n="pastReflections">Past reflections</h2></div><div id="reflectionsList" class="list"></div>
+   </section>
+
+   <section class="view" id="view-progress">
+    <div class="view-intro"><span class="eyebrow" data-i18n="yourProgress">Your progress</span><h2 style="margin-top:12px" data-i18n="progressHeading">Progress, not perfection</h2><p class="muted" data-i18n="progressHelp">Returning and taking one small action counts.</p></div>
+    <div class="stats">
+     <article class="card stat"><span class="stat-number" id="progressGoals">0</span><span class="stat-label" data-i18n="goalsCompleted">Goals completed</span></article>
+     <article class="card stat"><span class="stat-number" id="progressHabits">0</span><span class="stat-label" data-i18n="habitCheckins">Habit check-ins</span></article>
+     <article class="card stat"><span class="stat-number" id="progressActions">0</span><span class="stat-label" data-i18n="actionsCompleted">Daily actions completed</span></article>
+     <article class="card stat"><span class="stat-number" id="progressReflections">0</span><span class="stat-label" data-i18n="reflectionsSaved">Reflections saved</span></article>
+    </div>
+    <article class="card"><h3 data-i18n="goalProgressTitle">Goal progress</h3><div id="goalProgressList"></div></article>
+    <article class="card" style="margin-top:17px"><h3 data-i18n="gentleReminder">A gentle reminder</h3><p data-i18n="gentleText">You do not need to recover yesterday. Decide what feels possible today. A small step is still a step.</p><button class="btn primary" data-goto="dashboard" data-i18n="backToday">Back to today</button></article>
+   </section>
   </div>
+ </div>
 </section>
 </main>
-
-<footer><div class="container"><strong>VISION</strong> · <span data-i18n="footerText">See it. Build it. One small step at a time.</span></div></footer>
+<footer><div class="container"><strong>VISION</strong> · <span data-i18n="footer">See it. Build it. One small step at a time.</span></div></footer>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script>
-(() => {
 "use strict";
-
-const KEY = "vision_standalone_v2";
+(() => {
+const $ = id => document.getElementById(id);
+const KEY = "vision_bilingual_app_v1";
 const today = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 };
-const uid = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-const $ = id => document.getElementById(id);
-
-const translations = {
-en:{
-getStarted:"Get started",eyebrow:"✦ A practical approach to personal growth",heroTitle:"Build the life you want, one small step at a time.",heroText:"Your vision gives you direction. Your goals give you focus. Small habits and daily actions help you move forward — without needing to do everything at once.",start:"Start your journey →",learn:"Explore VISION",feature1Title:"Your direction",feature1Text:"Describe the life you want to build, at your own pace.",feature2Title:"Small daily actions",feature2Text:"Turn meaningful goals into steps you can actually take.",feature3Title:"A fresh start, anytime",feature3Text:"Missed a few days? You can begin again without catching up.",philosophyTitle:"1% Better Every Day",philosophyText:"Personal growth isn't about perfect streaks. It's about returning to what matters and taking the next realistic step.",smallSteps:"Small steps count",navDashboard:"Dashboard",navVision:"My vision",navGoals:"Goals",navHabits:"Habits",navReflections:"Reflections",navProgress:"Progress",resetDemo:"Reset demo data",welcomeTag:"🌱 Every day is a new opportunity",welcomeTitle:"Welcome back.",welcomeMessage:"You don't need to catch up or make up for missed days. Let's choose one small step for today.",restart:"Start Again Today →",activeGoals:"Active goals",habitsToday:"Habits completed today",actionsToday:"Actions completed today",currentStreak:"Current streak (days)",todayAction:"Your 1% action",smallEnough:"Keep it small",suggestionLabel:"A suggested next step",doneAction:"I did this ✓",anotherAction:"Choose another",todayHabits:"Today's habits",habitsHint:"Choose what is realistic for today. No catch-up required.",manageHabits:"Manage habits",yourGoals:"Your goals",viewGoals:"View goals",yourDirection:"Your direction",visionHeading:"What kind of life do you want to build?",visionHelp:"Take a moment to think. You can return to your vision whenever you like.",lifeVisionLabel:"My life vision",visionPlaceholder:"I want to build a life that...",yearVisionLabel:"What matters to me this year? (Optional)",yearPlaceholder:"This year, I want to focus on...",saveVision:"Save my vision",yourFocus:"Your focus",goalsHeading:"Goals that support your vision",goalsHelp:"Choose a few meaningful outcomes. You do not need to do everything at once.",addGoal:"Add a goal",goalNameLabel:"What would you like to achieve?",goalPlaceholder:"e.g. Build a regular exercise routine",goalDateLabel:"Target date (optional)",addGoalButton:"Add goal +",allGoals:"Your goals",habitsHeading:"Habits you can return to",habitsHelp:"Build consistency with realistic habits. Missed days do not need to be made up.",addHabit:"Add a habit",habitNameLabel:"A small habit",habitPlaceholder:"e.g. Walk for 10 minutes",addHabitButton:"Add habit +",allHabits:"Your habits",makeSpace:"Make space to reflect",reflectionsHeading:"Notice what matters",reflectionsHelp:"Reflection is not a test. Write a little, or skip it today.",reflectionPrompt:"What is one thing you noticed or learned today?",reflectionPlaceholder:"Today, I noticed...",saveReflection:"Save reflection",pastReflections:"Past reflections",yourProgress:"Your progress",progressHeading:"Progress, not perfection",progressHelp:"Your progress is more than a streak. Returning and taking one small action counts.",goalsCompleted:"Goals completed",habitCheckins:"Habit check-ins",actionsCompleted:"Daily actions completed",reflectionsSaved:"Reflections saved",goalProgressTitle:"Goal progress",gentleReminder:"A gentle reminder",gentleText:"You do not need to recover yesterday. You only need to decide what feels possible today. A small step is still a step.",backToToday:"Back to today",footerText:"See it. Build it. One small step at a time.",saveSuccess:"Saved successfully.",goalAdded:"Goal added.",habitAdded:"Habit added.",reflectionSaved:"Reflection saved.",actionCompleted:"Well done. You showed up for yourself today.",actionAlreadyDone:"You've already completed today's action. That counts!",noGoals:"No goals yet. Add one meaningful goal to get started.",noHabits:"No habits yet. Start with one small, realistic habit.",noReflections:"No reflections yet. You can write one whenever you want.",target:"Target",completed:"Completed",delete:"Delete",visionAction:"Write one sentence about the life you want to build.",visionWhy:"A first draft is enough. You can refine it over time.",noGoalAction:"Choose one small step that supports a goal you care about.",noGoalWhy:"If you have not set a goal yet, start with what matters to you.",goalActionPrefix:"Take one small step toward: ",goalWhy:"Make the step small enough to do today. You don't need to finish the whole goal.",defaultAction:"Do one small thing that supports the life you want to build.",defaultWhy:"You do not need a perfect day. Choose a realistic next step.",resetConfirm:"Reset all locally saved VISION data? This cannot be undone.",resetDone:"Your local demo data has been reset.",chooseAction:"Choose a small action for today.",welcomeFirst:"Welcome to VISION.",welcomeFirstText:"You don't need a perfect plan. Start with one small step that feels possible today.",todayDone:"Today's action is complete ✓",streakNote:"A streak is optional. Your ability to return matters more.",saveError:"Your browser could not save the data. Check browser storage settings."
-},
-ar:{
-getStarted:"ابدأ الآن",eyebrow:"✦ نهج عملي للنمو الشخصي",heroTitle:"ابنِ الحياة التي تريدها، خطوة صغيرة في كل مرة.",heroText:"رؤيتك تمنحك الاتجاه، وأهدافك تمنحك التركيز. تساعدك العادات الصغيرة والخطوات اليومية على التقدم دون الحاجة إلى إنجاز كل شيء دفعة واحدة.",start:"ابدأ رحلتك ←",learn:"اكتشف VISION",feature1Title:"اتجاهك",feature1Text:"صِف الحياة التي تريد بناءها، بالوتيرة التي تناسبك.",feature2Title:"خطوات يومية صغيرة",feature2Text:"حوّل أهدافك إلى خطوات عملية يمكنك تنفيذها.",feature3Title:"بداية جديدة في أي وقت",feature3Text:"فاتتك أيام؟ يمكنك البدء من جديد دون تعويض ما فات.",philosophyTitle:"تحسّن بنسبة 1٪ كل يوم",philosophyText:"النمو الشخصي لا يتعلق بسلسلة مثالية، بل بالعودة إلى ما يهمك واتخاذ الخطوة الواقعية التالية.",smallSteps:"كل خطوة صغيرة مهمة",navDashboard:"لوحة التحكم",navVision:"رؤيتي",navGoals:"الأهداف",navHabits:"العادات",navReflections:"التأملات",navProgress:"التقدم",resetDemo:"إعادة ضبط البيانات",welcomeTag:"🌱 كل يوم فرصة جديدة",welcomeTitle:"أهلاً بعودتك.",welcomeMessage:"لا تحتاج إلى تعويض الأيام التي فاتتك. لنختر خطوة صغيرة واحدة لهذا اليوم.",restart:"ابدأ من جديد اليوم ←",activeGoals:"الأهداف النشطة",habitsToday:"العادات المكتملة اليوم",actionsToday:"الخطوات المكتملة اليوم",currentStreak:"التتابع الحالي (أيام)",todayAction:"خطوتك اليومية بنسبة 1٪",smallEnough:"اجعلها صغيرة",suggestionLabel:"خطوة مقترحة",doneAction:"أنجزت ذلك ✓",anotherAction:"اختر خطوة أخرى",todayHabits:"عادات اليوم",habitsHint:"اختر ما يناسبك اليوم. لا حاجة لتعويض الأيام الفائتة.",manageHabits:"إدارة العادات",yourGoals:"أهدافك",viewGoals:"عرض الأهداف",yourDirection:"اتجاهك",visionHeading:"ما نوع الحياة التي تريد بناءها؟",visionHelp:"خذ لحظة للتفكير. يمكنك العودة إلى رؤيتك متى شئت.",lifeVisionLabel:"رؤيتي للحياة",visionPlaceholder:"أريد أن أبني حياة...",yearVisionLabel:"ما الذي يهمني هذا العام؟ (اختياري)",yearPlaceholder:"أريد هذا العام التركيز على...",saveVision:"احفظ رؤيتي",yourFocus:"ما أركز عليه",goalsHeading:"أهداف تدعم رؤيتك",goalsHelp:"اختر بعض النتائج المهمة. ليس عليك إنجاز كل شيء دفعة واحدة.",addGoal:"أضف هدفاً",goalNameLabel:"ما الذي تريد تحقيقه؟",goalPlaceholder:"مثال: بناء روتين منتظم للرياضة",goalDateLabel:"الموعد المستهدف (اختياري)",addGoalButton:"أضف الهدف +",allGoals:"أهدافك",habitsHeading:"عادات يمكنك العودة إليها",habitsHelp:"ابنِ الاستمرارية بعادات واقعية. لا تحتاج إلى تعويض الأيام الفائتة.",addHabit:"أضف عادة",habitNameLabel:"عادة صغيرة",habitPlaceholder:"مثال: المشي لمدة 10 دقائق",addHabitButton:"أضف العادة +",allHabits:"عاداتك",makeSpace:"خصص وقتاً للتأمل",reflectionsHeading:"لاحظ ما يهمك",reflectionsHelp:"التأمل ليس اختباراً. اكتب قليلاً أو تجاوز هذه الخطوة اليوم.",reflectionPrompt:"ما الشيء الذي لاحظته أو تعلمته اليوم؟",reflectionPlaceholder:"لاحظت اليوم أن...",saveReflection:"احفظ التأمل",pastReflections:"التأملات السابقة",yourProgress:"تقدمك",progressHeading:"التقدم لا الكمال",progressHelp:"تقدمك أكبر من مجرد سلسلة أيام. العودة واتخاذ خطوة صغيرة أمر مهم.",goalsCompleted:"الأهداف المكتملة",habitCheckins:"مرات إنجاز العادات",actionsCompleted:"الخطوات اليومية المكتملة",reflectionsSaved:"التأملات المحفوظة",goalProgressTitle:"تقدم الأهداف",gentleReminder:"تذكير لطيف",gentleText:"لست بحاجة إلى تعويض الأمس. يكفي أن تحدد ما يمكنك فعله اليوم. الخطوة الصغيرة تظل خطوة إلى الأمام.",backToToday:"العودة إلى اليوم",footerText:"تخيّلها. ابنِها. خطوة صغيرة في كل مرة.",saveSuccess:"تم الحفظ بنجاح.",goalAdded:"تمت إضافة الهدف.",habitAdded:"تمت إضافة العادة.",reflectionSaved:"تم حفظ التأمل.",actionCompleted:"أحسنت. لقد خصصت وقتاً لنفسك اليوم.",actionAlreadyDone:"لقد أكملت خطوة اليوم بالفعل. وهذا إنجاز!",noGoals:"لا توجد أهداف بعد. أضف هدفاً مهماً للبدء.",noHabits:"لا توجد عادات بعد. ابدأ بعادة صغيرة وواقعية.",noReflections:"لا توجد تأملات بعد. يمكنك الكتابة متى شئت.",target:"الموعد",completed:"مكتمل",delete:"حذف",visionAction:"اكتب جملة واحدة عن الحياة التي تريد بناءها.",visionWhy:"تكفي مسودة أولى بسيطة. يمكنك تطويرها مع الوقت.",noGoalAction:"اختر خطوة صغيرة تدعم هدفاً مهماً بالنسبة لك.",noGoalWhy:"إذا لم تحدد هدفاً بعد، ابدأ بما يهمك.",goalActionPrefix:"اتخذ خطوة صغيرة نحو: ",goalWhy:"اجعل الخطوة صغيرة بما يكفي لتنفيذها اليوم.",defaultAction:"افعل شيئاً صغيراً يدعم الحياة التي تريد بناءها.",defaultWhy:"لا تحتاج إلى يوم مثالي. اختر الخطوة الواقعية التالية.",resetConfirm:"هل تريد إعادة ضبط بيانات VISION المحفوظة محلياً؟ لا يمكن التراجع.",resetDone:"تمت إعادة ضبط البيانات.",chooseAction:"اختر خطوة صغيرة لهذا اليوم.",welcomeFirst:"أهلاً بك في VISION.",welcomeFirstText:"لا تحتاج إلى خطة مثالية. ابدأ بخطوة صغيرة واحدة تستطيع تنفيذها اليوم.",todayDone:"اكتملت خطوة اليوم ✓",streakNote:"التتابع اختياري. الأهم هو قدرتك على العودة.",saveError:"تعذر حفظ البيانات في المتصفح. تحقق من إعدادات التخزين."
-}
-};
-
-function emptyState(){return{name:"",vision:"",yearlyVision:"",goals:[],habits:[],reflections:[],dailyActions:{},habitChecks:{},lastSeen:"",actionChoice:0};}
-function loadState(){
+const uid = () => crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const emptyState = () => ({
+  vision:"",yearlyVision:"",goals:[],habits:[],reflections:[],
+  dailyActions:{},habitChecks:{},lastSeen:"",actionChoice:0
+});
+function load(){
   try{
     const s=JSON.parse(localStorage.getItem(KEY)||"null");
-    if(!s)return emptyState();
-    return {...emptyState(),...s,
-      goals:Array.isArray(s.goals)?s.goals:[],
-      habits:Array.isArray(s.habits)?s.habits:[],
-      reflections:Array.isArray(s.reflections)?s.reflections:[],
-      dailyActions:s.dailyActions||{},habitChecks:s.habitChecks||{}};
+    return s?{...emptyState(),...s}:emptyState();
   }catch{return emptyState();}
 }
-let state=loadState();
-let lang="en";
-try{lang=localStorage.getItem("vision_language")==="ar"?"ar":"en";}catch{}
-let toastTimer;
-const t=k=>translations[lang][k]||translations.en[k]||k;
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(state));return true;}
-  catch{toast(t("saveError"));return false;}
+let state=load(),lang="en",toastTimer;
+try{lang=localStorage.getItem("vision_language_full")==="ar"?"ar":"en"}catch{}
+
+const dict={
+en:{
+getStarted:"Get started",eyebrow:"✦ A practical approach to personal growth",heroTitle:"Build the life you want, one small step at a time.",heroText:"Your vision gives you direction. Your goals give you focus. Small habits and daily actions help you move forward without doing everything at once.",start:"Start your journey →",learn:"Explore VISION",feature1Title:"Your direction",feature1Text:"Describe the life you want to build, at your own pace.",feature2Title:"Small daily actions",feature2Text:"Turn meaningful goals into steps you can actually take.",feature3Title:"A fresh start, anytime",feature3Text:"Missed a few days? Begin again without catching up.",philosophyTitle:"1% Better Every Day",philosophyText:"Growth isn't about perfect streaks. It's about returning to what matters and taking the next realistic step.",smallSteps:"Small steps count",navDashboard:"Dashboard",navVision:"My vision",navGoals:"Goals",navHabits:"Habits",navReflections:"Reflections",navProgress:"Progress",resetData:"Reset my data",welcomeTag:"🌱 Every day is a new opportunity",welcomeTitle:"Welcome back.",welcomeMessage:"You don't need to catch up or make up for missed days. Let's choose one small step for today.",welcomeFirst:"Welcome to VISION.",welcomeFirstText:"You don't need a perfect plan. Start with one small step that feels possible today.",restart:"Start Again Today →",activeGoals:"Active goals",habitsToday:"Habits completed today",actionsToday:"Actions completed today",streak:"Current streak (days)",todayAction:"Your 1% action",keepSmall:"Keep it small",suggestion:"A suggested next step",doneAction:"I did this ✓",anotherAction:"Choose another",todayDone:"Today's action is complete ✓",alreadyDone:"You've already completed today's action. That counts!",actionComplete:"Well done. You showed up for yourself today.",streakNote:"A streak is optional. Your ability to return matters more.",todayHabits:"Today's habits",habitsHint:"Choose what is realistic today. No catch-up required.",manageHabits:"Manage habits",yourGoals:"Your goals",viewGoals:"View goals",yourDirection:"Your direction",visionHeading:"What kind of life do you want to build?",visionHelp:"Think at your own pace. You can return to your vision whenever you like.",lifeVision:"My life vision",visionPlaceholder:"I want to build a life that...",yearVision:"What matters to me this year? (Optional)",yearPlaceholder:"This year, I want to focus on...",saveVision:"Save my vision",yourFocus:"Your focus",goalsHeading:"Goals that support your vision",goalsHelp:"Choose a few meaningful outcomes. You do not need to do everything at once.",addGoal:"Add a goal",goalName:"What would you like to achieve?",goalPlaceholder:"e.g. Build a regular exercise routine",targetDate:"Target date (optional)",addGoalButton:"Add goal +",allGoals:"Your goals",habitsHeading:"Habits you can return to",habitsHelp:"Build consistency with realistic habits. Missed days do not need to be made up.",addHabit:"Add a habit",habitName:"A small habit",habitPlaceholder:"e.g. Walk for 10 minutes",addHabitButton:"Add habit +",allHabits:"Your habits",makeSpace:"Make space to reflect",reflectionHeading:"Notice what matters",reflectionHelp:"Reflection is not a test. Write a little, or skip it today.",reflectionPrompt:"What is one thing you noticed or learned today?",reflectionPlaceholder:"Today, I noticed...",saveReflection:"Save reflection",pastReflections:"Past reflections",yourProgress:"Your progress",progressHeading:"Progress, not perfection",progressHelp:"Returning and taking one small action counts.",goalsCompleted:"Goals completed",habitCheckins:"Habit check-ins",actionsCompleted:"Daily actions completed",reflectionsSaved:"Reflections saved",goalProgressTitle:"Goal progress",gentleReminder:"A gentle reminder",gentleText:"You do not need to recover yesterday. Decide what feels possible today. A small step is still a step.",backToday:"Back to today",footer:"See it. Build it. One small step at a time.",saveSuccess:"Saved successfully.",goalAdded:"Goal added.",habitAdded:"Habit added.",reflectionSaved:"Reflection saved.",noGoals:"No goals yet. Add one meaningful goal to get started.",noHabits:"No habits yet. Start with one small, realistic habit.",noReflections:"No reflections yet. You can write one whenever you want.",target:"Target date",completed:"Completed",delete:"Delete",confirmDelete:"Delete this item?",visionAction:"Write one sentence about the life you want to build.",visionWhy:"A first draft is enough. You can refine it over time.",noGoalAction:"Choose one small step that supports a goal you care about.",noGoalWhy:"If you haven't set a goal yet, start with what matters to you.",goalActionPrefix:"Take one small step toward: ",goalWhy:"Make the step small enough to do today. You don't need to finish the whole goal.",defaultAction:"Do one small thing that supports the life you want to build.",defaultWhy:"You don't need a perfect day. Choose a realistic next step.",chooseAction:"Choose a small action for today.",resetConfirm:"Reset all VISION data saved in this browser? This cannot be undone.",resetDone:"Your browser data has been reset.",saveError:"Could not save data in this browser. Check your browser storage settings.",markComplete:"Mark as complete",markIncomplete:"Mark as incomplete",emptyVision:"Your vision has not been added yet.",noDate:"No target date",languageLabel:"Switch language"
+},
+ar:{
+getStarted:"ابدأ الآن",eyebrow:"✦ نهج عملي للنمو الشخصي",heroTitle:"ابنِ الحياة التي تريدها، خطوة صغيرة في كل مرة.",heroText:"رؤيتك تمنحك الاتجاه، وأهدافك تمنحك التركيز. تساعدك العادات والخطوات اليومية على التقدم دون الحاجة إلى إنجاز كل شيء دفعة واحدة.",start:"ابدأ رحلتك ←",learn:"اكتشف VISION",feature1Title:"اتجاهك",feature1Text:"صِف الحياة التي تريد بناءها بالوتيرة التي تناسبك.",feature2Title:"خطوات يومية صغيرة",feature2Text:"حوّل أهدافك المهمة إلى خطوات عملية يمكنك تنفيذها.",feature3Title:"بداية جديدة في أي وقت",feature3Text:"فاتتك بضعة أيام؟ يمكنك البدء مجدداً دون تعويض ما فات.",philosophyTitle:"تحسّن بنسبة 1٪ كل يوم",philosophyText:"النمو لا يتعلق بسلسلة أيام مثالية، بل بالعودة إلى ما يهمك واتخاذ الخطوة الواقعية التالية.",smallSteps:"كل خطوة صغيرة مهمة",navDashboard:"لوحة التحكم",navVision:"رؤيتي",navGoals:"الأهداف",navHabits:"العادات",navReflections:"التأملات",navProgress:"التقدم",resetData:"إعادة ضبط بياناتي",welcomeTag:"🌱 كل يوم فرصة جديدة",welcomeTitle:"أهلاً بعودتك.",welcomeMessage:"لا تحتاج إلى تعويض الأيام التي فاتتك. لنختر خطوة صغيرة واحدة لهذا اليوم.",welcomeFirst:"أهلاً بك في VISION.",welcomeFirstText:"لا تحتاج إلى خطة مثالية. ابدأ بخطوة صغيرة تستطيع تنفيذها اليوم.",restart:"ابدأ من جديد اليوم ←",activeGoals:"الأهداف النشطة",habitsToday:"العادات المكتملة اليوم",actionsToday:"الخطوات المكتملة اليوم",streak:"التتابع الحالي (أيام)",todayAction:"خطوتك اليومية بنسبة 1٪",keepSmall:"اجعلها صغيرة",suggestion:"خطوة مقترحة",doneAction:"أنجزت ذلك ✓",anotherAction:"اختر خطوة أخرى",todayDone:"اكتملت خطوة اليوم ✓",alreadyDone:"لقد أكملت خطوة اليوم بالفعل، وهذا إنجاز!",actionComplete:"أحسنت. لقد خصصت وقتاً لنفسك اليوم.",streakNote:"التتابع اختياري. الأهم هو قدرتك على العودة.",todayHabits:"عادات اليوم",habitsHint:"اختر ما يناسبك اليوم. لا حاجة لتعويض الأيام الفائتة.",manageHabits:"إدارة العادات",yourGoals:"أهدافك",viewGoals:"عرض الأهداف",yourDirection:"اتجاهك",visionHeading:"ما نوع الحياة التي تريد بناءها؟",visionHelp:"فكّر بالوتيرة التي تناسبك. يمكنك العودة إلى رؤيتك متى شئت.",lifeVision:"رؤيتي للحياة",visionPlaceholder:"أريد أن أبني حياة...",yearVision:"ما الذي يهمني هذا العام؟ (اختياري)",yearPlaceholder:"أريد هذا العام التركيز على...",saveVision:"احفظ رؤيتي",yourFocus:"ما أركز عليه",goalsHeading:"أهداف تدعم رؤيتك",goalsHelp:"اختر بعض النتائج المهمة. ليس عليك إنجاز كل شيء دفعة واحدة.",addGoal:"أضف هدفاً",goalName:"ما الذي تريد تحقيقه؟",goalPlaceholder:"مثال: بناء روتين منتظم للرياضة",targetDate:"الموعد المستهدف (اختياري)",addGoalButton:"أضف الهدف +",allGoals:"أهدافك",habitsHeading:"عادات يمكنك العودة إليها",habitsHelp:"ابنِ الاستمرارية بعادات واقعية. لا تحتاج إلى تعويض الأيام الفائتة.",addHabit:"أضف عادة",habitName:"عادة صغيرة",habitPlaceholder:"مثال: المشي لمدة 10 دقائق",addHabitButton:"أضف العادة +",allHabits:"عاداتك",makeSpace:"خصص وقتاً للتأمل",reflectionHeading:"لاحظ ما يهمك",reflectionHelp:"التأمل ليس اختباراً. اكتب قليلاً أو تجاوز هذه الخطوة اليوم.",reflectionPrompt:"ما الشيء الذي لاحظته أو تعلمته اليوم؟",reflectionPlaceholder:"لاحظت اليوم أن...",saveReflection:"احفظ التأمل",pastReflections:"التأملات السابقة",yourProgress:"تقدمك",progressHeading:"التقدم لا الكمال",progressHelp:"العودة واتخاذ خطوة صغيرة أمر مهم ويُحتسب ضمن تقدمك.",goalsCompleted:"الأهداف المكتملة",habitCheckins:"مرات إنجاز العادات",actionsCompleted:"الخطوات اليومية المكتملة",reflectionsSaved:"التأملات المحفوظة",goalProgressTitle:"تقدم الأهداف",gentleReminder:"تذكير لطيف",gentleText:"لست بحاجة إلى تعويض الأمس. حدد ما يمكنك فعله اليوم. الخطوة الصغيرة تظل خطوة إلى الأمام.",backToday:"العودة إلى اليوم",footer:"تخيّلها. ابنِها. خطوة صغيرة في كل مرة.",saveSuccess:"تم الحفظ بنجاح.",goalAdded:"تمت إضافة الهدف.",habitAdded:"تمت إضافة العادة.",reflectionSaved:"تم حفظ التأمل.",noGoals:"لا توجد أهداف بعد. أضف هدفاً مهماً للبدء.",noHabits:"لا توجد عادات بعد. ابدأ بعادة صغيرة وواقعية.",noReflections:"لا توجد تأملات بعد. يمكنك الكتابة متى شئت.",target:"الموعد المستهدف",completed:"مكتمل",delete:"حذف",confirmDelete:"هل تريد حذف هذا العنصر؟",visionAction:"اكتب جملة واحدة عن الحياة التي تريد بناءها.",visionWhy:"تكفي مسودة أولى بسيطة. يمكنك تطويرها مع الوقت.",noGoalAction:"اختر خطوة صغيرة تدعم هدفاً مهماً بالنسبة لك.",noGoalWhy:"إذا لم تحدد هدفاً بعد، فابدأ بما يهمك.",goalActionPrefix:"اتخذ خطوة صغيرة نحو: ",goalWhy:"اجعل الخطوة صغيرة بما يكفي لتنفيذها اليوم. لا تحتاج إلى إكمال الهدف كله.",defaultAction:"افعل شيئاً صغيراً يدعم الحياة التي تريد بناءها.",defaultWhy:"لا تحتاج إلى يوم مثالي. اختر الخطوة الواقعية التالية.",chooseAction:"اختر خطوة صغيرة لهذا اليوم.",resetConfirm:"هل تريد إعادة ضبط بيانات VISION المحفوظة في هذا المتصفح؟ لا يمكن التراجع.",resetDone:"تمت إعادة ضبط بيانات المتصفح.",saveError:"تعذر حفظ البيانات في المتصفح. تحقق من إعدادات التخزين.",markComplete:"تحديد كمكتمل",markIncomplete:"إلغاء التحديد كمكتمل",emptyVision:"لم تتم إضافة رؤيتك بعد.",noDate:"لا يوجد موعد مستهدف",languageLabel:"تغيير اللغة"
 }
-function toast(message){
-  $("toast").textContent=message;$("toast").classList.remove("hidden");
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2500);
+};
+const t=k=>dict[lang][k]??dict.en[k]??k;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state));return true}
+ catch{notify(t("saveError"));return false}
+}
+function notify(message){
+ $("toast").textContent=message;$("toast").classList.remove("hidden");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2600);
 }
 function setLanguage(next){
-  lang=next;
-  try{localStorage.setItem("vision_language",lang);}catch{}
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.body.classList.toggle("rtl",lang==="ar");
-  $("languageButton").textContent=lang==="en"?"العربية":"English";
-  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
-  document.querySelectorAll("[data-placeholder]").forEach(el=>el.placeholder=t(el.dataset.placeholder));
-  render();
+ lang=next==="ar"?"ar":"en";
+ try{localStorage.setItem("vision_language_full",lang)}catch{}
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.body.classList.toggle("rtl",lang==="ar");
+ $("languageButton").textContent=lang==="en"?"العربية":"English";
+ $("languageButton").setAttribute("aria-label",t("languageLabel"));
+ document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
+ document.querySelectorAll("[data-placeholder]").forEach(el=>{el.placeholder=t(el.dataset.placeholder)});
+ render();
 }
-function activeGoals(){return state.goals.filter(g=>!g.done);}
-function actionDone(){return !!state.dailyActions[today()]?.done;}
-function habitCount(){const checks=state.habitChecks[today()]||{};return state.habits.filter(h=>checks[h.id]).length;}
+function activeGoals(){return state.goals.filter(g=>!g.done)}
+function actionDone(){return !!state.dailyActions[today()]?.done}
+function habitCount(){const c=state.habitChecks[today()]||{};return state.habits.filter(h=>c[h.id]).length}
 function streak(){
-  const done=Object.keys(state.dailyActions).filter(k=>state.dailyActions[k]?.done).sort().reverse();
-  if(!done.length)return 0;
-  let d=new Date(today()+"T12:00:00");
-  if(done[0]!==today()){
-    d.setDate(d.getDate()-1);
-    if(done[0]!==d.toLocaleDateString("sv-SE"))return 0;
-  }
-  let count=0;
-  while(state.dailyActions[d.toLocaleDateString("sv-SE")]?.done){count++;d.setDate(d.getDate()-1);}
-  return count;
+ const completed=Object.keys(state.dailyActions).filter(d=>state.dailyActions[d]?.done).sort().reverse();
+ if(!completed.length)return 0;
+ let d=new Date(today()+"T12:00:00");
+ if(completed[0]!==today()){
+  d.setDate(d.getDate()-1);
+  if(d.toLocaleDateString("sv-SE")!==completed[0])return 0;
+ }
+ let n=0;
+ while(state.dailyActions[d.toLocaleDateString("sv-SE")]?.done){n++;d.setDate(d.getDate()-1)}
+ return n;
 }
 function suggestion(){
-  if(!state.vision.trim())return{text:t("visionAction"),why:t("visionWhy")};
-  const goals=activeGoals();
-  if(!goals.length)return{text:t("noGoalAction"),why:t("noGoalWhy")};
-  const g=goals[(state.actionChoice||0)%goals.length];
-  return{text:t("goalActionPrefix")+g.name,why:t("goalWhy")};
+ if(!state.vision.trim())return{text:t("visionAction"),why:t("visionWhy")};
+ const goals=activeGoals();
+ if(!goals.length)return{text:t("noGoalAction"),why:t("noGoalWhy")};
+ const g=goals[(state.actionChoice||0)%goals.length];
+ return{text:t("goalActionPrefix")+g.name,why:t("goalWhy")};
 }
 function renderDashboard(){
-  $("goalStat").textContent=activeGoals().length;
-  $("habitStat").textContent=habitCount();
-  $("actionStat").textContent=actionDone()?1:0;
-  $("streakStat").textContent=streak();
-  const a=suggestion();
-  $("dailyActionText").textContent=actionDone()?t("todayDone"):a.text;
-  $("dailyActionWhy").textContent=actionDone()?t("streakNote"):a.why;
-  $("completeActionButton").textContent=actionDone()?t("todayDone"):t("doneAction");
-  $("completeActionButton").disabled=actionDone();
-  $("completeActionButton").style.opacity=actionDone?".65":"1";
+ $("goalStat").textContent=activeGoals().length;
+ $("habitStat").textContent=habitCount();
+ $("actionStat").textContent=actionDone()?1:0;
+ $("streakStat").textContent=streak();
+ const a=suggestion();
+ $("dailyActionText").textContent=actionDone()?t("todayDone"):a.text;
+ $("dailyActionWhy").textContent=actionDone()?t("streakNote"):a.why;
+ $("completeActionButton").textContent=actionDone()?t("todayDone"):t("doneAction");
+ $("completeActionButton").disabled=actionDone();
 
-  const checks=state.habitChecks[today()]||{};
-  $("dashboardHabits").innerHTML=state.habits.length?state.habits.slice(0,5).map(h=>`
-    <label class="list-item ${checks[h.id]?"completed":""}">
-      <input type="checkbox" data-habit-check="${esc(h.id)}" ${checks[h.id]?"checked":""} aria-label="${esc(h.name)}">
-      <span class="list-item-content"><span class="item-title">${esc(h.name)}</span></span>
-    </label>`).join(""):`<div class="empty">${esc(t("noHabits"))}</div>`;
+ const checks=state.habitChecks[today()]||{};
+ $("dashboardHabits").innerHTML=state.habits.length?state.habits.slice(0,6).map(h=>`
+ <label class="list-item ${checks[h.id]?"completed":""}">
+ <input type="checkbox" data-habit-check="${esc(h.id)}" ${checks[h.id]?"checked":""} aria-label="${esc(h.name)}">
+ <span class="list-item-content"><span class="item-title">${esc(h.name)}</span></span></label>`).join(""):`<div class="empty">${esc(t("noHabits"))}</div>`;
 
-  $("dashboardGoals").innerHTML=activeGoals().length?activeGoals().slice(0,4).map(g=>`
-    <div class="list-item"><span class="feature-icon" style="width:35px;height:35px;margin:0">◈</span>
-    <div class="list-item-content"><strong>${esc(g.name)}</strong>${g.date?`<p>${esc(g.date)}</p>`:""}</div></div>`).join(""):`<div class="card empty">${esc(t("noGoals"))}</div>`;
+ $("dashboardGoals").innerHTML=activeGoals().length?activeGoals().slice(0,4).map(g=>`
+ <div class="list-item"><span class="feature-icon" style="width:35px;height:35px;margin:0">◈</span>
+ <div class="list-item-content"><strong>${esc(g.name)}</strong>${g.date?`<p>${esc(t("target"))}: ${esc(g.date)}</p>`:""}</div></div>`).join(""):`<div class="card empty">${esc(t("noGoals"))}</div>`;
 }
 function renderGoals(){
-  $("goalsList").innerHTML=state.goals.length?state.goals.map(g=>`
-    <div class="list-item ${g.done?"completed":""}">
-      <input type="checkbox" data-goal-check="${esc(g.id)}" ${g.done?"checked":""} aria-label="${esc(g.name)}">
-      <div class="list-item-content"><strong class="item-title">${esc(g.name)}</strong>
-      ${g.date?`<p>${esc(t("target"))}: ${esc(g.date)}</p>`:""}
-      ${g.done?`<span class="tag">${esc(t("completed"))}</span>`:""}</div>
-      <button class="icon-button" data-delete-goal="${esc(g.id)}" aria-label="${esc(t("delete"))}">✕</button>
-    </div>`).join(""):`<div class="card empty">${esc(t("noGoals"))}</div>`;
+ $("goalsList").innerHTML=state.goals.length?state.goals.map(g=>`
+ <div class="list-item ${g.done?"completed":""}">
+ <input type="checkbox" data-goal-check="${esc(g.id)}" ${g.done?"checked":""} aria-label="${esc(g.done?t("markIncomplete"):t("markComplete"))}">
+ <div class="list-item-content"><strong class="item-title">${esc(g.name)}</strong>
+ ${g.date?`<p>${esc(t("target"))}: ${esc(g.date)}</p>`:""}
+ ${g.done?`<span class="tag">${esc(t("completed"))}</span>`:""}</div>
+ <button class="icon-button" data-delete-goal="${esc(g.id)}" aria-label="${esc(t("delete"))}">✕</button></div>`).join(""):`<div class="card empty">${esc(t("noGoals"))}</div>`;
 }
 function renderHabits(){
-  const checks=state.habitChecks[today()]||{};
-  $("habitsList").innerHTML=state.habits.length?state.habits.map(h=>`
-    <div class="list-item ${checks[h.id]?"completed":""}">
-      <input type="checkbox" data-habit-check="${esc(h.id)}" ${checks[h.id]?"checked":""} aria-label="${esc(h.name)}">
-      <div class="list-item-content"><strong class="item-title">${esc(h.name)}</strong><p>${checks[h.id]?esc(t("completed")):esc(t("habitsHint"))}</p></div>
-      <button class="icon-button" data-delete-habit="${esc(h.id)}" aria-label="${esc(t("delete"))}">✕</button>
-    </div>`).join(""):`<div class="card empty">${esc(t("noHabits"))}</div>`;
+ const checks=state.habitChecks[today()]||{};
+ $("habitsList").innerHTML=state.habits.length?state.habits.map(h=>`
+ <div class="list-item ${checks[h.id]?"completed":""}">
+ <input type="checkbox" data-habit-check="${esc(h.id)}" ${checks[h.id]?"checked":""} aria-label="${esc(checks[h.id]?t("markIncomplete"):t("markComplete"))}">
+ <div class="list-item-content"><strong class="item-title">${esc(h.name)}</strong><p>${esc(checks[h.id]?t("completed"):t("habitsHint"))}</p></div>
+ <button class="icon-button" data-delete-habit="${esc(h.id)}" aria-label="${esc(t("delete"))}">✕</button></div>`).join(""):`<div class="card empty">${esc(t("noHabits"))}</div>`;
 }
 function renderReflections(){
-  $("reflectionsList").innerHTML=state.reflections.length?[...state.reflections].reverse().map(r=>`
-    <article class="card"><div class="action-top"><span class="tag">${esc(r.date)}</span>
-    <button class="icon-button" data-delete-reflection="${esc(r.id)}" aria-label="${esc(t("delete"))}">✕</button></div>
-    <div class="reflection">${esc(r.text)}</div></article>`).join(""):`<div class="card empty">${esc(t("noReflections"))}</div>`;
+ $("reflectionsList").innerHTML=state.reflections.length?[...state.reflections].reverse().map(r=>`
+ <article class="card"><div class="action-top"><span class="tag">${esc(r.date)}</span><button class="icon-button" data-delete-reflection="${esc(r.id)}" aria-label="${esc(t("delete"))}">✕</button></div>
+ <div class="reflection">${esc(r.text)}</div></article>`).join(""):`<div class="card empty">${esc(t("noReflections"))}</div>`;
 }
 function renderProgress(){
-  $("progressGoals").textContent=state.goals.filter(g=>g.done).length;
-  $("progressHabits").textContent=Object.values(state.habitChecks).reduce((n,c)=>n+Object.values(c||{}).filter(Boolean).length,0);
-  $("progressActions").textContent=Object.values(state.dailyActions).filter(a=>a?.done).length;
-  $("progressReflections").textContent=state.reflections.length;
-  $("goalProgressList").innerHTML=state.goals.length?state.goals.map(g=>`
-    <div style="margin:18px 0"><div style="display:flex;justify-content:space-between;gap:10px"><strong>${esc(g.name)}</strong><span class="small muted">${g.done?"100%":"0%"}</span></div>
-    <div class="progress-track"><div class="progress-fill" style="width:${g.done?100:0}%"></div></div></div>`).join(""):`<p class="muted">${esc(t("noGoals"))}</p>`;
+ $("progressGoals").textContent=state.goals.filter(g=>g.done).length;
+ $("progressHabits").textContent=Object.values(state.habitChecks).reduce((n,c)=>n+Object.values(c||{}).filter(Boolean).length,0);
+ $("progressActions").textContent=Object.values(state.dailyActions).filter(a=>a?.done).length;
+ $("progressReflections").textContent=state.reflections.length;
+ $("goalProgressList").innerHTML=state.goals.length?state.goals.map(g=>`
+ <div style="margin:18px 0"><div style="display:flex;justify-content:space-between;gap:10px"><strong>${esc(g.name)}</strong><span class="small muted">${g.done?"100%":"0%"}</span></div>
+ <div class="progress-track"><div class="progress-fill" style="width:${g.done?100:0}%"></div></div></div>`).join(""):`<p class="muted">${esc(t("noGoals"))}</p>`;
 }
 function render(){
-  $("visionInput").value=state.vision||"";
-  $("yearInput").value=state.yearlyVision||"";
-  $("sideName").textContent=state.name||"VISION";
-  $("avatar").textContent=(state.name||"V").trim().charAt(0).toUpperCase();
-  renderDashboard();renderGoals();renderHabits();renderReflections();renderProgress();
+ $("visionInput").value=state.vision||"";
+ $("yearInput").value=state.yearlyVision||"";
+ $("sideName").textContent="VISION";
+ $("avatar").textContent="V";
+ renderDashboard();renderGoals();renderHabits();renderReflections();renderProgress();
 }
 function showView(name){
-  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
-  document.querySelectorAll(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
-  if(window.innerWidth<=680){
-    const active=document.querySelector(`.nav-item[data-view="${name}"]`);
-    active?.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
-  }
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+ document.querySelectorAll(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
 }
 function openApp(){
-  $("landingView").classList.add("hidden");$("appView").classList.remove("hidden");
-  const last=state.lastSeen;
-  const gap=last?Math.floor((new Date(today()+"T12:00:00")-new Date(last+"T12:00:00"))/86400000):0;
-  $("welcomeTitle").textContent=last?t("welcomeTitle"):t("welcomeFirst");
-  $("welcomeMessage").textContent=!last?t("welcomeFirstText"):gap>=2?t("welcomeMessage"):actionDone()?t("todayDone")+" "+t("streakNote"):t("welcomeMessage");
-  state.lastSeen=today();save();showView("dashboard");render();
-  window.scrollTo({top:0,behavior:"smooth"});
+ $("landingView").classList.add("hidden");$("appView").classList.remove("hidden");
+ const last=state.lastSeen;
+ const gap=last?Math.floor((new Date(today()+"T12:00:00")-new Date(last+"T12:00:00"))/86400000):0;
+ $("welcomeTitle").textContent=last?t("welcomeTitle"):t("welcomeFirst");
+ $("welcomeMessage").textContent=!last?t("welcomeFirstText"):gap>=2?t("welcomeMessage"):actionDone()?t("todayDone")+" "+t("streakNote"):t("welcomeMessage");
+ state.lastSeen=today();save();showView("dashboard");render();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function home(){
-  $("appView").classList.add("hidden");$("landingView").classList.remove("hidden");
-  window.scrollTo({top:0,behavior:"smooth"});
+function goHome(){
+ $("appView").classList.add("hidden");$("landingView").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 $("languageButton").addEventListener("click",()=>setLanguage(lang==="en"?"ar":"en"));
-$("brandHome").addEventListener("click",home);
+$("brandHome").addEventListener("click",goHome);
 $("headerAction").addEventListener("click",openApp);
 $("startButton").addEventListener("click",openApp);
 $("learnButton").addEventListener("click",()=>$("features").scrollIntoView({behavior:"smooth",block:"center"}));
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
-
 $("restartButton").addEventListener("click",()=>{
-  showView("dashboard");render();
-  $("dailyActionCard").scrollIntoView({behavior:"smooth",block:"center"});
-  if(!actionDone())toast(t("chooseAction"));
+ showView("dashboard");
+ $("dailyActionCard").scrollIntoView({behavior:"smooth",block:"center"});
+ if(!actionDone())notify(t("chooseAction"));
 });
-$("anotherActionButton").addEventListener("click",()=>{state.actionChoice=(state.actionChoice||0)+1;save();renderDashboard();});
+$("anotherActionButton").addEventListener("click",()=>{state.actionChoice++;save();renderDashboard()});
 $("completeActionButton").addEventListener("click",()=>{
-  if(actionDone()){toast(t("actionAlreadyDone"));return;}
-  state.dailyActions[today()]={done:true,completedAt:new Date().toISOString()};
-  save();render();toast(t("actionCompleted"));
+ if(actionDone()){notify(t("alreadyDone"));return}
+ state.dailyActions[today()]={done:true,completedAt:new Date().toISOString()};
+ save();render();notify(t("actionComplete"));
 });
 $("saveVisionButton").addEventListener("click",()=>{
-  state.vision=$("visionInput").value.trim();state.yearlyVision=$("yearInput").value.trim();
-  save();render();toast(t("saveSuccess"));
+ state.vision=$("visionInput").value.trim();
+ state.yearlyVision=$("yearInput").value.trim();
+ save();render();notify(t("saveSuccess"));
 });
 $("goalForm").addEventListener("submit",e=>{
-  e.preventDefault();const name=$("goalName").value.trim();if(!name)return;
-  state.goals.push({id:uid(),name,date:$("goalDate").value,done:false});
-  $("goalForm").reset();save();render();toast(t("goalAdded"));
+ e.preventDefault();const name=$("goalName").value.trim();if(!name)return;
+ state.goals.push({id:uid(),name,date:$("goalDate").value,done:false});
+ $("goalForm").reset();save();render();notify(t("goalAdded"));
 });
 $("habitForm").addEventListener("submit",e=>{
-  e.preventDefault();const name=$("habitName").value.trim();if(!name)return;
-  state.habits.push({id:uid(),name});$("habitForm").reset();save();render();toast(t("habitAdded"));
+ e.preventDefault();const name=$("habitName").value.trim();if(!name)return;
+ state.habits.push({id:uid(),name});$("habitForm").reset();
+ save();render();notify(t("habitAdded"));
 });
 $("reflectionForm").addEventListener("submit",e=>{
-  e.preventDefault();const text=$("reflectionInput").value.trim();if(!text)return;
-  state.reflections.push({id:uid(),date:today(),text});$("reflectionForm").reset();save();render();toast(t("reflectionSaved"));
+ e.preventDefault();const text=$("reflectionInput").value.trim();if(!text)return;
+ state.reflections.push({id:uid(),date:today(),text});$("reflectionForm").reset();
+ save();render();notify(t("reflectionSaved"));
 });
 document.addEventListener("change",e=>{
-  const el=e.target;
-  if(el.matches("[data-habit-check]")){
-    state.habitChecks[today()] ||= {};
-    state.habitChecks[today()][el.dataset.habitCheck]=el.checked;save();render();
-  }
-  if(el.matches("[data-goal-check]")){
-    const goal=state.goals.find(g=>g.id===el.dataset.goalCheck);
-    if(goal)goal.done=el.checked;save();render();
-  }
+ const el=e.target;
+ if(el.matches("[data-habit-check]")){
+  state.habitChecks[today()] ||= {};
+  state.habitChecks[today()][el.dataset.habitCheck]=el.checked;
+  save();render();
+ }
+ if(el.matches("[data-goal-check]")){
+  const g=state.goals.find(x=>x.id===el.dataset.goalCheck);
+  if(g)g.done=el.checked;save();render();
+ }
 });
 document.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.deleteGoal){
-    state.goals=state.goals.filter(g=>g.id!==b.dataset.deleteGoal);save();render();
+ const b=e.target.closest("button");if(!b)return;
+ for(const [key,collection] of [
+  ["delete-goal","goals"],["delete-habit","habits"],["delete-reflection","reflections"]
+ ]){
+  const id=b.dataset[key];if(!id)continue;
+  if(!confirm(t("confirmDelete")))return;
+  state[collection]=state[collection].filter(x=>x.id!==id);
+  if(key==="delete-habit"){
+   Object.values(state.habitChecks).forEach(c=>delete c[id]);
   }
-  if(b.dataset.deleteHabit){
-    const id=b.dataset.deleteHabit;state.habits=state.habits.filter(h=>h.id!==id);
-    Object.values(state.habitChecks).forEach(c=>delete c[id]);save();render();
-  }
-  if(b.dataset.deleteReflection){
-    state.reflections=state.reflections.filter(r=>r.id!==b.dataset.deleteReflection);save();render();
-  }
+  save();render();return;
+ }
 });
 $("resetButton").addEventListener("click",()=>{
-  if(!confirm(t("resetConfirm")))return;
-  state=emptyState();save();render();showView("dashboard");toast(t("resetDone"));
+ if(!confirm(t("resetConfirm")))return;
+ state=emptyState();save();render();showView("dashboard");notify(t("resetDone"));
 });
-
 setLanguage(lang);
 })();
 </script>
