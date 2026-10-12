@@ -16,8 +16,8 @@
 'use strict';
 // Supabase browser configuration: replace these two placeholders with your project's URL and anon/public key.
 // Use only the anon/public key here. Never expose your Supabase service_role key in frontend code.
-const SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL='https://ixamlnbwiloljjausfhi.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_6IET7vw0BPfNjMm0bZdyyA_AtekS37m';
 let supabaseClient=null,authUser=null;
 function supabaseConfigured(){return !!(window.supabase&&SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR_')&&SUPABASE_ANON_KEY&&!SUPABASE_ANON_KEY.includes('YOUR_'))}
 if(supabaseConfigured()){supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);supabaseClient.auth.getSession().then(({data:sessionData})=>{authUser=sessionData?.session?.user||null;if(currentPage==='account'&&!document.getElementById('appView').classList.contains('hidden'))renderPage('account');}).catch(()=>{});supabaseClient.auth.onAuthStateChange((_event,session)=>{authUser=session?.user||null;if(authUser){data.email=authUser.email||data.email;const metaName=authUser.user_metadata?.full_name;if(metaName&&!data.name){data.name=metaName;saveData()}}if(currentPage==='account'&&!document.getElementById('appView').classList.contains('hidden'))renderPage('account');});}
