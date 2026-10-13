@@ -8,6 +8,91 @@
 .section-nav{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding:.7rem;background:#f3f7f1;border:1px solid var(--line);border-radius:16px;margin-bottom:1.15rem}.section-nav-label{font-size:.7rem;font-weight:900;letter-spacing:.1em;color:var(--muted);padding:0 .45rem}.section-tab{border:1px solid transparent;background:transparent;color:#526158;border-radius:999px;padding:.55rem .85rem;font-weight:750}.section-tab.active,.section-tab:hover{background:white;border-color:#dce7db;color:var(--deep);box-shadow:0 2px 8px rgba(27,65,43,.05)}.group-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin:1rem 0}.group-card{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:.55rem;padding:1.2rem;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:190px}.group-card:hover{border-color:#a9c8ad;box-shadow:var(--shadow);transform:translateY(-1px)}.group-card-icon{font-size:1.65rem}.group-card strong{font-size:1.1rem}.group-card span:not(.group-card-icon){color:var(--muted);font-size:.9rem;flex:1}.group-card b{font-size:.88rem;color:var(--green)}.rtl .group-card{text-align:right}.rtl .section-nav{direction:rtl}@media(max-width:900px){.group-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.group-cards{grid-template-columns:1fr}.section-nav{gap:.25rem}.section-nav-label{width:100%;padding:.2rem .45rem}.section-tab{padding:.5rem .7rem;font-size:.85rem}}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:280px}.features{grid-template-columns:1fr}.app-shell{display:block}.sidebar{position:relative;top:auto;width:100%;min-width:0;height:auto;max-height:none;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:.7rem}.profile-mini{display:flex}.nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}.nav-btn{flex-direction:row;gap:.45rem;font-size:.82rem;padding:.6rem .65rem}.nav-icon{font-size:1rem}.main{padding:1rem}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:.8rem}.stat strong{font-size:1.4rem}.rtl .sidebar{border-left:0;border-bottom:1px solid var(--line)}}
 @media(max-width:600px){.topbar{min-height:62px;padding:.5rem .8rem}.brand-en{font-size:.9rem}.top-actions .btn{padding:.5rem .65rem;font-size:.8rem}.landing{padding-top:3rem}.hero-art{min-height:260px}.grid-2,.grid-3,.examples-grid{grid-template-columns:1fr}.welcome-row{flex-direction:column}.form-row{grid-template-columns:1fr}.panel{padding:1rem}.stat strong{font-size:1.5rem}.sidebar{padding:.5rem}.nav-list{justify-content:flex-start}.nav-btn{min-width:68px}.feed-meta{align-items:flex-start}}
+/* VISION UI refinement: consistent hierarchy, spacing, responsive navigation */
+:root{--green:#236b49;--deep:#153f2d;--mint:#e9f4e8;--lime:#d8edb8;--ink:#18251d;--muted:#657268;--paper:#f7faf6;--line:#e1e9df;--shadow:0 14px 36px rgba(25,67,43,.07)}
+body{background:var(--paper);line-height:1.6}
+button,.btn,.nav-btn,.section-tab,.group-card{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:focus-visible,.btn:focus-visible,.field:focus-visible{outline:3px solid rgba(35,107,73,.3);outline-offset:2px}
+.topbar{min-height:76px;padding:.75rem clamp(1rem,4vw,3.25rem);box-shadow:0 2px 12px rgba(25,67,43,.025)}
+.logo{border-radius:15px;background:linear-gradient(145deg,#e9f5e8,#d8ebd2)}
+.brand-en{letter-spacing:.16em}
+.landing{padding-top:clamp(3.5rem,7vw,6.5rem)}
+.hero-grid{gap:clamp(2rem,5vw,4.5rem)}
+.hero-copy p{line-height:1.8}
+.hero-art{box-shadow:inset 0 0 0 1px rgba(35,107,73,.05)}
+.features{gap:1rem;margin-top:clamp(2.5rem,5vw,4rem)}
+.feature{box-shadow:0 5px 20px rgba(25,67,43,.025);transition:transform .18s ease,box-shadow .18s ease}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.app-shell{min-height:calc(100vh - 76px)}
+.sidebar{top:76px;height:calc(100vh - 76px);width:252px;min-width:252px;padding:1.15rem .9rem;background:#f1f6ef;border-color:#e0e9de;gap:1.15rem}
+.profile-mini{padding:.8rem;border-radius:16px;box-shadow:0 2px 8px rgba(25,67,43,.025)}
+.nav-list{gap:.38rem}
+.nav-btn{padding:.78rem .85rem;border:1px solid transparent;border-radius:13px;min-height:46px;color:#526158}
+.nav-btn.active{background:#e1efdf;border-color:#d3e5d1;color:var(--deep);box-shadow:inset 3px 0 0 var(--green)}
+.rtl .nav-btn.active{box-shadow:inset -3px 0 0 var(--green)}
+.nav-icon{font-size:1.08rem}
+.main{max-width:1320px;padding:clamp(1.15rem,3vw,2.7rem);}
+.welcome-row{align-items:center;margin-bottom:1.65rem}
+.welcome-row h1,.welcome-row h2{margin-bottom:.35rem}
+.panel{padding:clamp(1rem,2vw,1.5rem);border-radius:22px;box-shadow:0 5px 20px rgba(25,67,43,.025);margin-bottom:1.1rem}
+.panel-head{align-items:center}
+.grid-2,.grid-3{gap:1rem}
+.stat{background:linear-gradient(145deg,#f7faf5,#f0f6ed);padding:1.15rem;border-radius:18px}
+.stat strong{font-size:clamp(1.45rem,2.2vw,1.9rem)}
+.section-nav{padding:.55rem;gap:.35rem;border-radius:15px;background:#eef4eb;margin-bottom:1.25rem}
+.section-nav-label{padding:0 .6rem;letter-spacing:.07em}
+.section-tab{padding:.58rem .9rem;border-radius:11px}
+.section-tab.active{background:#fff;border-color:#d9e6d7;box-shadow:0 2px 7px rgba(25,67,43,.06)}
+.group-cards{gap:1rem}
+.group-card{min-height:178px;padding:1.25rem;border-radius:19px;box-shadow:0 3px 12px rgba(25,67,43,.025)}
+.group-card:hover{transform:translateY(-2px)}
+.field{min-height:46px;border-color:#d6e1d5;border-radius:12px}
+textarea.field{min-height:120px}
+.field-label{line-height:1.4}
+.btn{min-height:42px}
+.btn-small{min-height:34px}
+.list-item{padding:1rem;border-radius:16px;background:#fff}
+.empty{background:#fbfdf9}
+.action-card{padding:clamp(1.2rem,3vw,1.7rem);border-radius:23px;box-shadow:0 12px 28px rgba(21,63,45,.13)}
+.feed-post{box-shadow:0 3px 12px rgba(25,67,43,.025)}
+.toast{border-radius:14px;padding:.8rem 1.1rem}
+.rtl .sidebar{border-left:1px solid var(--line)}
+.rtl .section-nav{direction:rtl}
+@media(max-width:1000px){
+ .sidebar{width:218px;min-width:218px}
+ .main{padding:1.25rem}
+ .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .topbar{min-height:66px;padding:.55rem .85rem}
+ .app-shell{display:block}
+ .sidebar{position:relative;top:auto;width:100%;min-width:0;height:auto;max-height:none;overflow:visible;padding:.65rem .75rem;gap:.65rem;border-right:0;border-bottom:1px solid var(--line)}
+ .profile-mini{padding:.55rem .7rem}
+ .profile-dot{width:32px;height:32px}
+ .nav-list{display:flex;flex-direction:row;align-items:stretch;gap:.4rem;overflow-x:auto;overflow-y:hidden;padding:.1rem .05rem .35rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ .nav-btn{flex:0 0 auto;width:auto;min-width:max-content;min-height:42px;padding:.6rem .78rem;white-space:nowrap;font-size:.84rem}
+ .nav-icon{width:auto}
+ .sidebar>.btn{width:auto;align-self:flex-start}
+ .main{padding:1rem .85rem}
+ .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .section-nav{padding:.5rem;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+ .section-nav-label{flex:0 0 auto;white-space:nowrap}
+ .section-tab{flex:0 0 auto;white-space:nowrap}
+ .welcome-row{align-items:flex-start}
+}
+@media(max-width:520px){
+ .brand-en{font-size:.86rem}.brand-ar{font-size:.76rem}.logo{width:37px;height:37px}.logo svg{width:30px;height:30px}
+ .top-actions{gap:.35rem}.top-actions .btn{padding:.48rem .62rem;font-size:.77rem}
+ .landing{padding:2.7rem 1rem 2rem}.hero-grid{gap:1.8rem}.hero-art{min-height:235px;padding:1rem;border-radius:25px}.art-card{padding:1.1rem}
+ h1{font-size:clamp(2.45rem,13vw,3.7rem)}
+ .grid-2,.grid-3,.examples-grid,.group-cards{grid-template-columns:1fr}
+ .panel{padding:1rem;border-radius:18px}.panel-head{flex-direction:column;align-items:flex-start;gap:.5rem}
+ .stat{padding:.9rem}.welcome-row{margin-bottom:1.1rem}
+ .form-row{grid-template-columns:1fr}.inline-actions{gap:.4rem}.inline-actions .btn{flex:0 0 auto}
+ .footer{padding:1.5rem 1rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
 <header class="topbar"><a class="brand" href="#" aria-label="VISION — رؤيتك" onclick="showLanding();return false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M5 32 Q32 6 59 32 Q32 58 5 32Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="32" r="10" fill="#8acb63"/><circle cx="32" cy="32" r="4" fill="#245c3b"/><path d="M32 18 V10 M28 14 L32 10 L36 14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-names"><span class="brand-en">VISION</span><span class="brand-ar" lang="ar">رؤيتك</span></span></a><div class="top-actions"><button class="btn btn-quiet btn-small" id="languageBtn" onclick="toggleLanguage()">العربية</button><button class="btn btn-secondary btn-small" id="headerStart" onclick="startApp()">Get started</button></div></header>
 <div id="landingView"><main class="landing"><div class="hero-grid"><div class="hero-copy"><div class="eyebrow" data-en="A practical approach to personal growth" data-ar="طريقة عملية للنمو الشخصي">A practical approach to personal growth</div><h1>VISION</h1><h2 data-en="See it. Build it." data-ar="تخيّلها. ابنِها.">See it. Build it.</h2><p data-en="Build the life you want, one year and one small step at a time. Set a direction, choose meaningful goals, plan your strategy, and make progress without doing everything at once." data-ar="ابنِ الحياة التي تريدها، سنةً بعد سنة وخطوةً صغيرة في كل مرة. حدّد اتجاهك واختر أهدافاً مهمة وضع استراتيجيتك وتقدّم دون الحاجة إلى إنجاز كل شيء دفعة واحدة.">Build the life you want, one year and one small step at a time. Set a direction, choose meaningful goals, plan your strategy, and make progress without doing everything at once.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="startApp('vision')" data-en="Start with your vision →" data-ar="ابدأ برؤيتك ←">Start with your vision →</button><button class="btn btn-quiet" onclick="startApp('home')" data-en="Explore the app" data-ar="استكشف التطبيق">Explore the app</button></div><div class="hero-note" data-en="No perfect routine required. Start where you are, and begin again whenever you need." data-ar="لا تحتاج إلى روتين مثالي. ابدأ من مكانك، وابدأ من جديد كلما احتجت.">No perfect routine required. Start where you are, and begin again whenever you need.</div></div><div class="hero-art"><div class="orb"></div><div class="orb2"></div><div class="art-card"><div class="eyebrow">YOUR NEXT 1%</div><div class="art-mark">↗</div><h3 data-en="Small steps count." data-ar="الخطوات الصغيرة تصنع فرقاً.">Small steps count.</h3><div class="art-line"></div><div class="art-line short"></div><div class="art-step"><span class="art-check">✓</span><div><strong data-en="One useful action" data-ar="خطوة مفيدة واحدة">One useful action</strong><div class="small muted" data-en="Make it realistic for today." data-ar="اجعلها مناسبة لليوم.">Make it realistic for today.</div></div></div></div></div></div><div class="features"><article class="feature"><div class="feature-icon">🧭</div><h3 data-en="Find your direction" data-ar="حدّد اتجاهك">Find your direction</h3><p class="muted small" data-en="Describe the life you want and define a direction for the year ahead." data-ar="صِف الحياة التي تريدها وحدّد اتجاهاً للعام المقبل.">Describe the life you want and define a direction for the year ahead.</p></article><article class="feature"><div class="feature-icon">🗺️</div><h3 data-en="Build a strategy" data-ar="ضع استراتيجية">Build a strategy</h3><p class="muted small" data-en="Connect your vision to priorities, milestones, and small next steps." data-ar="اربط رؤيتك بالأولويات والمراحل والخطوات الصغيرة التالية.">Connect your vision to priorities, milestones, and small next steps.</p></article><article class="feature"><div class="feature-icon">🌱</div><h3 data-en="Begin again anytime" data-ar="ابدأ من جديد في أي وقت">Begin again anytime</h3><p class="muted small" data-en="Missed a few days? You do not need to catch up. Choose one useful next step." data-ar="فاتتك بضعة أيام؟ لا تحتاج إلى التعويض. اختر خطوة مفيدة واحدة تالية.">Missed a few days? You do not need to catch up. Choose one useful next step.</p></article></div></main><footer class="footer">VISION · <span data-en="1% better, one day at a time." data-ar="تحسّن بنسبة ١٪، يوماً بعد يوم.">1% better, one day at a time.</span></footer></div>
