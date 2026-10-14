@@ -22,7 +22,96 @@
 .mood-emoji .emoji-face{font-size:1.55rem;line-height:1.2}
 .mood-emoji[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px var(--green-soft)}
 @media(max-width:420px){.mood-emoji-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mood-emoji{font-size:.8rem}}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><script src="/vision-coach.js">
+<section id="vision-coach">
+  <h2>VISION Coach</h2>
+  <p id="coach-intro">
+    One small step. One percent better.
+  </p>
+
+  <div id="coach-recommendation">
+    <h3 id="coach-title">Your next small step</h3>
+    <p id="coach-action">Loading your recommendation...</p>
+    <p id="coach-reason"></p>
+  </div>
+
+  <button id="coach-complete" type="button">
+    Mark action complete
+  </button>
+
+  <button id="coach-refresh" type="button">
+    Get another suggestion
+  </button>
+
+  <p id="coach-status" role="status" aria-live="polite"></p>
+</section>
+
+<script>
+  // Connect these arrays to your app's saved data.
+  // The example values are only demonstration data.
+  const visionCoachData = {
+    goals: [
+      {
+        title: "Make progress on my personal goal",
+        completed: false
+      }
+    ],
+    habits: [
+      {
+        name: "Exercise for 20 minutes",
+        completedToday: null
+      }
+    ],
+    reflections: []
+  };
+
+  function renderVisionCoach() {
+    const recommendation =
+      window.VisionCoach.getRecommendation(
+        visionCoachData
+      );
+
+    document.getElementById("coach-title").textContent =
+      recommendation.title;
+
+    document.getElementById("coach-action").textContent =
+      recommendation.action;
+
+    document.getElementById("coach-reason").textContent =
+      recommendation.reason;
+
+    document.getElementById("coach-complete").disabled =
+      recommendation.completed;
+
+    document.getElementById("coach-status").textContent =
+      recommendation.completed
+        ? "Today's action is complete."
+        : "";
+  }
+
+  document
+    .getElementById("coach-complete")
+    .addEventListener("click", () => {
+      const result = window.VisionCoach.completeAction();
+
+      document.getElementById("coach-status").textContent =
+        result.message;
+
+      renderVisionCoach();
+    });
+
+  document
+    .getElementById("coach-refresh")
+    .addEventListener("click", () => {
+      window.VisionCoach.refreshRecommendation(
+        visionCoachData
+      );
+
+      renderVisionCoach();
+    });
+
+  renderVisionCoach();
+</script>
 <header class="topbar"><a class="brand" href="#" aria-label="VISION — رؤيتك" onclick="showLanding();return false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M5 32 Q32 6 59 32 Q32 58 5 32Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="32" r="10" fill="#8acb63"/><circle cx="32" cy="32" r="4" fill="#245c3b"/><path d="M32 18 V10 M28 14 L32 10 L36 14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-names"><span class="brand-en">VISION</span><span class="brand-ar" lang="ar">رؤيتك</span></span></a><div class="top-actions"><button class="btn btn-secondary btn-small hidden" id="installBtn" type="button" onclick="installVisionApp()" data-en="Install app" data-ar="تثبيت التطبيق">Install app</button><button class="btn btn-quiet btn-small" id="languageBtn" onclick="toggleLanguage()">العربية</button><button class="btn btn-quiet btn-small" id="headerSignIn" onclick="startApp('account')" data-en="Sign in" data-ar="تسجيل الدخول">Sign in</button><button class="btn btn-secondary btn-small" id="headerSignUp" onclick="startApp('account')" data-en="Sign up" data-ar="إنشاء حساب">Sign up</button></div></header>
 <div id="landingView"><main class="landing"><div class="hero-grid"><div class="hero-copy"><div class="eyebrow" data-en="A practical approach to personal growth" data-ar="طريقة عملية للنمو الشخصي">A practical approach to personal growth</div><h1>VISION</h1><h2 data-en="See it. Build it." data-ar="تخيّلها. ابنِها.">See it. Build it.</h2><p data-en="Build the life you want, one year and one small step at a time. Set a direction, choose meaningful goals, plan your strategy, and make progress without doing everything at once." data-ar="ابنِ الحياة التي تريدها، سنةً بعد سنة وخطوةً صغيرة في كل مرة. حدّد اتجاهك واختر أهدافاً مهمة وضع استراتيجيتك وتقدّم دون الحاجة إلى إنجاز كل شيء دفعة واحدة.">Build the life you want, one year and one small step at a time. Set a direction, choose meaningful goals, plan your strategy, and make progress without doing everything at once.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="startApp('account')" data-en="Get started — Sign up →" data-ar="ابدأ — أنشئ حساباً ←">Start with your vision →</button><button class="btn btn-quiet" onclick="startApp('account')" data-en="Already have an account? Sign in" data-ar="لديك حساب بالفعل؟ سجّل الدخول">Explore the app</button></div><div class="hero-note" data-en="No perfect routine required. Start where you are, and begin again whenever you need." data-ar="لا تحتاج إلى روتين مثالي. ابدأ من مكانك، وابدأ من جديد كلما احتجت.">No perfect routine required. Start where you are, and begin again whenever you need.</div></div><div class="hero-art"><div class="orb"></div><div class="orb2"></div><div class="art-card"><div class="eyebrow">YOUR NEXT 1%</div><div class="art-mark">↗</div><h3 data-en="Small steps count." data-ar="الخطوات الصغيرة تصنع فرقاً.">Small steps count.</h3><div class="art-line"></div><div class="art-line short"></div><div class="art-step"><span class="art-check">✓</span><div><strong data-en="One useful action" data-ar="خطوة مفيدة واحدة">One useful action</strong><div class="small muted" data-en="Make it realistic for today." data-ar="اجعلها مناسبة لليوم.">Make it realistic for today.</div></div></div></div></div></div><div class="features"><article class="feature"><div class="feature-icon">🧭</div><h3 data-en="Find your direction" data-ar="حدّد اتجاهك">Find your direction</h3><p class="muted small" data-en="Describe the life you want and define a direction for the year ahead." data-ar="صِف الحياة التي تريدها وحدّد اتجاهاً للعام المقبل.">Describe the life you want and define a direction for the year ahead.</p></article><article class="feature"><div class="feature-icon">🗺️</div><h3 data-en="Build a strategy" data-ar="ضع استراتيجية">Build a strategy</h3><p class="muted small" data-en="Connect your vision to priorities, milestones, and small next steps." data-ar="اربط رؤيتك بالأولويات والمراحل والخطوات الصغيرة التالية.">Connect your vision to priorities, milestones, and small next steps.</p></article><article class="feature"><div class="feature-icon">🌱</div><h3 data-en="Begin again anytime" data-ar="ابدأ من جديد في أي وقت">Begin again anytime</h3><p class="muted small" data-en="Missed a few days? You do not need to catch up. Choose one useful next step." data-ar="فاتتك بضعة أيام؟ لا تحتاج إلى التعويض. اختر خطوة مفيدة واحدة تالية.">Missed a few days? You do not need to catch up. Choose one useful next step.</p></article></div></main><footer class="footer">VISION · <span data-en="1% better, one day at a time." data-ar="تحسّن بنسبة ١٪، يوماً بعد يوم.">1% better, one day at a time.</span></footer></div>
 <div id="appView" class="hidden"><div class="app-shell"><aside class="sidebar"><div class="profile-mini"><div class="profile-dot">V</div><div><strong id="profileName">Your space</strong><div class="small muted" data-en="Your growth journey" data-ar="رحلتك نحو النمو">Your growth journey</div></div></div><nav class="nav-list" aria-label="Main navigation"><button class="nav-btn active" data-page="home" onclick="navigate('home')"><span class="nav-icon">⌂</span><span data-en="Home" data-ar="الرئيسية">Home</span></button><button class="nav-btn" data-page="direction" onclick="navigate('direction')"><span class="nav-icon">🧭</span><span data-en="My Direction" data-ar="اتجاهي">My Direction</span></button><button class="nav-btn" data-page="growth" onclick="navigate('growth')"><span class="nav-icon">🌱</span><span data-en="My Growth" data-ar="نموي">My Growth</span></button><button class="nav-btn" data-page="progress" onclick="navigate('progress')"><span class="nav-icon">↗</span><span data-en="Progress" data-ar="التقدم">Progress</span></button><button class="nav-btn" data-page="account" onclick="navigate('account')"><span class="nav-icon">👤</span><span data-en="Account" data-ar="الحساب">Account</span></button></nav><button class="btn btn-quiet btn-small" onclick="showLanding()" data-en="Landing page" data-ar="الصفحة الرئيسية">Landing page</button></aside><main class="main" id="mainContent"></main></div></div><div id="toast" class="toast hidden" role="status"></div>
