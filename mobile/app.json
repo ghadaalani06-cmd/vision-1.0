@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "VISION",
+    "slug": "vision",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "vision",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.visiongrowth.app",
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "com.visiongrowth.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#e6f2e9"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "REPLACE_WITH_EAS_PROJECT_ID"
+      }
+    }
+  }
+}
