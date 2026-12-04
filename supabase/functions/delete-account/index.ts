@@ -26,6 +26,10 @@ Deno.serve(async (req) => {
   }
 
   const admin = createClient(url, serviceRoleKey, { auth: { persistSession: false } });
+  const { error: dataError } = await admin.from('vision_data').delete().eq('user_id', user.id);
+  if (dataError) {
+    return new Response(JSON.stringify({ error: dataError.message }), { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+  }
   const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
   if (deleteError) {
     return new Response(JSON.stringify({ error: deleteError.message }), { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
