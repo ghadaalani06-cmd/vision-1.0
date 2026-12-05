@@ -258,8 +258,8 @@ function updateVisionExamplesLanguage(language) {
   var config = window.VISION_ADSENSE_CONFIG || {};
   var client = typeof config.client === "string" ? config.client.trim() : "";
   var slot = typeof config.slot === "string" ? config.slot.trim() : "";
-  var validClient = /^ca-pub-\\d+$/.test(client);
-  var validSlot = /^\\d+$/.test(slot);
+  var validClient = /^ca-pub-\d+$/.test(client);
+  var validSlot = /^\d+$/.test(slot);
   if (!validClient || !validSlot) return;
 
   var wrap = document.getElementById("vision-ad-wrap");
