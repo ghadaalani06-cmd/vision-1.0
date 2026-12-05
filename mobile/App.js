@@ -125,6 +125,7 @@ export default function App() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const [mode, setMode] = useState('signin');
+  const [showLanding, setShowLanding] = useState(true);
   const [authName, setAuthName] = useState('');
   const [authEmail, setAuthEmail] = useState('');
   const [authPassword, setAuthPassword] = useState('');
@@ -296,6 +297,21 @@ export default function App() {
       <View style={styles.statsRow}><Stat value={data.goals.length} label={t('goals')} /><Stat value={`${checkedToday.length}/${data.habits.length}`} label={t('habitsToday')} /><Stat value={data.xp} label="XP" /></View>
       <Card><Text style={[styles.cardTitle, rtl && styles.rtlText]}>{t('direction')}</Text><Text style={[styles.body, rtl && styles.rtlText]}>{data.vision || t('emptyVision')}</Text><AppButton title={t('vision')} secondary onPress={() => setScreen('vision')} /></Card>
       <Card><Text style={[styles.cardTitle, rtl && styles.rtlText]}>{t('goalsDone')}</Text><Text style={styles.bigNumber}>{completedGoals}/{data.goals.length} · {goalPercent}%</Text><AppButton title={t('goals')} secondary onPress={() => setScreen('goals')} /></Card>
+      <Card>
+        <Text style={[styles.cardTitle, rtl && styles.rtlText]}>{rtl ? 'استكشف VISION' : 'Explore VISION'}</Text>
+        <View style={styles.quickLinks}>
+          {[
+            ['vision', rtl ? 'رؤيتي' : 'My Vision'],
+            ['strategy', rtl ? 'الاستراتيجية' : 'Strategy'],
+            ['action', rtl ? 'خطوة اليوم' : 'Daily 1%'],
+            ['reflections', rtl ? 'التأملات' : 'Reflections']
+          ].map(([target, label]) => (
+            <Pressable key={target} onPress={() => setScreen(target)} style={styles.quickLink}>
+              <Text style={styles.quickLinkText}>{label}</Text>
+            </Pressable>
+          ))}
+        </View>
+      </Card>
     </>;
     if (screen === 'vision') return <>
       {pageTitle(t('vision'), t('overall'))}
@@ -338,6 +354,35 @@ export default function App() {
 
   if (loading) return <SafeAreaView style={styles.loading}><ActivityIndicator size="large" color={colors.green} /><Text style={styles.muted}>VISION</Text></SafeAreaView>;
 
+  if (!user && showLanding) return (
+    <SafeAreaView style={styles.safe}>
+      <StatusBar barStyle="dark-content" />
+      {header}
+      <ScrollView contentContainerStyle={styles.landingContent}>
+        <View style={styles.landingIntro}>
+          <Text style={styles.brandLarge}>VISION</Text>
+          <Text style={styles.landingTagline}>{t('tagline')}</Text>
+        </View>
+        <View style={styles.landingHero}>
+          <Text style={styles.landingEyebrow}>{rtl ? 'مستقبلك يبدأ هنا' : 'YOUR FUTURE STARTS HERE'}</Text>
+          <Text style={[styles.landingTitle, rtl && styles.rtlText]}>{rtl ? 'كن الشخص الذي تحلم أن تكونه.' : 'Become who you dream to be.'}</Text>
+          <Text style={[styles.landingDescription, rtl && styles.rtlText]}>{rtl ? 'حوّل أحلامك إلى أهداف واضحة وعادات إيجابية وخطوات يومية. ابنِ مستقبلك خطوة صغيرة كل يوم.' : 'Turn your dreams into meaningful goals, positive habits, and daily actions. Build your future one small step at a time.'}</Text>
+        </View>
+        <View style={styles.landingFeatures}>
+          {[
+            rtl ? '🎯  حدّد أهدافاً ذات معنى' : '🎯  Set meaningful goals',
+            rtl ? '🌱  ابنِ عادات أفضل' : '🌱  Build better habits',
+            rtl ? '✨  اتخذ خطوات يومية' : '✨  Take daily actions',
+            rtl ? '📈  تابع تقدمك' : '📈  Track your progress'
+          ].map(item => <Text key={item} style={[styles.landingFeature, rtl && styles.rtlText]}>{item}</Text>)}
+        </View>
+        <AppButton title={rtl ? 'ابدأ رحلتك' : 'Get Started'} onPress={() => { setMode('signup'); setShowLanding(false); }} />
+        <AppButton title={rtl ? 'لدي حساب بالفعل — تسجيل الدخول' : 'I already have an account — Sign In'} secondary onPress={() => { setMode('signin'); setShowLanding(false); }} />
+        <Text style={styles.landingFooter}>VISION · See it. Build it. · 1% better every day.</Text>
+      </ScrollView>
+    </SafeAreaView>
+  );
+
   if (!user) return <SafeAreaView style={styles.safe}>
     <StatusBar barStyle="dark-content" />
     {header}
@@ -351,6 +396,7 @@ export default function App() {
           <Field label={t('email')} value={authEmail} onChangeText={setAuthEmail} keyboardType="email-address" rtl={false} />
           <Field label={t('password')} value={authPassword} onChangeText={setAuthPassword} secureTextEntry rtl={rtl} />
           <AppButton title={mode === 'signin' ? t('signIn') : t('signUp')} onPress={submitAuth} />
+          <AppButton title={rtl ? 'العودة إلى صفحة الترحيب' : 'Back to welcome'} secondary onPress={() => { setShowLanding(true); setMessage(''); }} />
           <Pressable onPress={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setMessage(''); }} style={styles.modeSwitch}><Text style={styles.link}>{mode === 'signin' ? t('signUp') : t('signIn')}</Text></Pressable>
           {!!message && <Text style={styles.message}>{message}</Text>}
         </Card>
@@ -361,14 +407,22 @@ export default function App() {
   return <SafeAreaView style={styles.safe}>
     <StatusBar barStyle="dark-content" />
     {header}
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.navBar}>
-      {nav.map(item => <Pressable key={item} onPress={() => setScreen(item)} style={[styles.navItem, screen === item && styles.navActive]}><Text style={[styles.navText, screen === item && styles.navTextActive]}>{t(item)}</Text></Pressable>)}
-    </ScrollView>
-    <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+    <ScrollView style={styles.mainScroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       {screenContent()}
       {!!message && <Text style={styles.footerMessage}>{message}</Text>}
       <Text style={styles.footer}>VISION · See it. Build it. · 1% better every day.</Text>
     </ScrollView>
+    <View style={styles.bottomNav}>
+      {[
+        ['home', '⌂'], ['goals', '◎'], ['habits', '✳'], ['progress', '↗'], ['account', '○']
+      ].map(([item, symbol]) => (
+        <Pressable key={item} onPress={() => setScreen(item)} style={styles.bottomNavItem}>
+          <Text style={[styles.bottomNavIcon, screen === item && styles.bottomNavSelected]}>{symbol}</Text>
+          <Text numberOfLines={1} style={[styles.bottomNavLabel, screen === item && styles.bottomNavSelected]}>{t(item)}</Text>
+          {screen === item && <View style={styles.bottomNavIndicator} />}
+        </Pressable>
+      ))}
+    </View>
   </SafeAreaView>;
 }
 
@@ -381,12 +435,27 @@ const styles = StyleSheet.create({
   tagline: { color: colors.muted, fontSize: 12, marginTop: 1 },
   langButton: { borderRadius: 18, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: colors.mint },
   langText: { color: colors.deep, fontWeight: '700', fontSize: 12 },
-  navBar: { paddingHorizontal: 12, paddingVertical: 10, gap: 7, backgroundColor: colors.white, borderBottomWidth: 1, borderBottomColor: colors.line },
-  navItem: { paddingHorizontal: 13, paddingVertical: 9, borderRadius: 20, backgroundColor: '#f3f7f1' },
-  navActive: { backgroundColor: colors.green },
-  navText: { color: '#526158', fontSize: 12, fontWeight: '700' },
-  navTextActive: { color: colors.white },
-  content: { padding: 18, paddingBottom: 42, gap: 14 },
+  content: { padding: 18, paddingBottom: 28, gap: 14 },
+  mainScroll: { flex: 1 },
+  landingContent: { flexGrow: 1, padding: 22, paddingTop: 30, paddingBottom: 34, justifyContent: 'center', gap: 20 },
+  landingIntro: { alignItems: 'center', gap: 4, marginBottom: 2 },
+  landingTagline: { color: colors.muted, fontSize: 14, letterSpacing: 1 },
+  landingHero: { backgroundColor: colors.deep, borderRadius: 26, padding: 25, minHeight: 245, justifyContent: 'center', gap: 15 },
+  landingEyebrow: { color: colors.lime, fontSize: 11, fontWeight: '900', letterSpacing: 2 },
+  landingTitle: { color: colors.white, fontSize: 33, fontWeight: '900', lineHeight: 41 },
+  landingDescription: { color: '#e3f0e5', fontSize: 14, lineHeight: 23 },
+  landingFeatures: { gap: 13, paddingVertical: 2 },
+  landingFeature: { color: colors.deep, fontSize: 15, fontWeight: '700' },
+  landingFooter: { color: colors.muted, fontSize: 10, textAlign: 'center', marginTop: 2 },
+  quickLinks: { flexDirection: 'row', flexWrap: 'wrap', gap: 9 },
+  quickLink: { backgroundColor: colors.mint, borderRadius: 14, paddingHorizontal: 13, paddingVertical: 11 },
+  quickLinkText: { color: colors.deep, fontSize: 12, fontWeight: '800' },
+  bottomNav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', backgroundColor: colors.white, borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 8, paddingBottom: 7, minHeight: 62 },
+  bottomNavItem: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center', gap: 2, paddingVertical: 3 },
+  bottomNavIcon: { color: colors.muted, fontSize: 21, fontWeight: '700' },
+  bottomNavLabel: { color: colors.muted, fontSize: 10, fontWeight: '700' },
+  bottomNavSelected: { color: colors.green },
+  bottomNavIndicator: { width: 16, height: 3, borderRadius: 3, backgroundColor: colors.green, marginTop: 1 },
   pageHeading: { gap: 4, marginBottom: 4 },
   pageTitle: { color: colors.ink, fontSize: 26, fontWeight: '800', letterSpacing: -0.5 },
   subtitle: { color: colors.muted, fontSize: 14, lineHeight: 21 },
