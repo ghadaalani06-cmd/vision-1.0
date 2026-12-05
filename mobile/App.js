@@ -97,6 +97,15 @@ const words = {
 };
 
 const nav = ['home', 'vision', 'strategy', 'goals', 'habits', 'action', 'reflections', 'progress', 'account'];
+const TRIAL_LAUNCH_DATE = new Date(2027, 0, 1);
+function getTrialStatus(user) {
+  const createdAt = user?.created_at ? new Date(user.created_at) : null;
+  if (!createdAt || Number.isNaN(createdAt.getTime())) return { eligible: false, prelaunch: false, active: false };
+  if (createdAt < TRIAL_LAUNCH_DATE) return { eligible: false, prelaunch: true, active: false };
+  const endsAt = new Date(createdAt);
+  endsAt.setDate(endsAt.getDate() + 30);
+  return { eligible: true, active: Date.now() < endsAt, endsAt, daysLeft: Math.max(0, Math.ceil((endsAt - Date.now()) / 86400000)) };
+}
 const colors = { green: '#246b4b', deep: '#174b35', mint: '#e6f2e9', lime: '#d7edb7', ink: '#17251d', muted: '#647168', paper: '#fbfcf9', line: '#e2e9e1', white: '#ffffff', red: '#b54a4a' };
 
 function AppButton({ title, onPress, secondary = false, danger = false, compact = false }) {
@@ -348,6 +357,18 @@ export default function App() {
     if (screen === 'account') return <>
       {pageTitle(t('accountTitle'), t('accountNote'))}
       <Card><Text style={styles.body}>{user?.email || t('guest')}</Text><Text style={styles.muted}>{saving ? t('syncing') : cloudReady ? t('synced') : ''}</Text>{!!user && <><AppButton title={t('logout')} secondary onPress={signOut} /><View style={styles.spacer} /><AppButton title={t('deleteAccount')} danger onPress={deleteAccount} /></>}</Card>
+      {!!user && (() => {
+        const trial = getTrialStatus(user);
+        const dateLabel = trial.endsAt ? trial.endsAt.toLocaleDateString(rtl ? 'ar-AE' : 'en-GB') : '';
+        const statusText = trial.prelaunch
+          ? (rtl ? 'تبدأ التجربة المجانية لمدة 30 يوماً للحسابات الجديدة في 1 يناير 2027.' : 'The 30-day Premium trial is available to new accounts created from 1 January 2027.')
+          : trial.active
+            ? (rtl ? `تجربتك المجانية نشطة — الأيام المتبقية: ${trial.daysLeft}. تنتهي في ${dateLabel}.` : `Your 30-day Premium trial is active — ${trial.daysLeft} days left. Ends ${dateLabel}.`)
+            : trial.eligible
+              ? (rtl ? 'انتهت تجربتك. يمكنك الاستمرار بالخطة المجانية أو اختيار Premium عند تفعيل الاشتراكات.' : 'Your trial has ended. Continue with Free or choose Premium when subscriptions are enabled.')
+              : (rtl ? 'هذا الحساب أُنشئ قبل إطلاق التجربة، لذلك لا يشمله عرض المستخدمين الجدد.' : 'This account was created before the trial launch and is not eligible for the new-user trial.');
+        return <Card><Text style={[styles.cardTitle, rtl && styles.rtlText]}>{rtl ? 'خطة VISION الخاصة بك' : 'Your VISION plan'}</Text><Text style={[styles.body, rtl && styles.rtlText]}>{statusText}</Text><View style={styles.statsRow}><Stat value="AED 0" label={rtl ? 'مجاني' : 'Free'} /><Stat value="19.99" label={rtl ? 'Premium شهرياً (درهم)' : 'Premium monthly (AED)'} /><Stat value="149.99" label={rtl ? 'Premium سنوياً (درهم)' : 'Premium yearly (AED)'} /></View><Text style={[styles.muted, rtl && styles.rtlText]}>{rtl ? 'بعد 30 يوماً، يمكنك الاستمرار مجاناً أو اختيار اشتراك مدفوع. لا يتم تحصيل أي دفعة تلقائياً حالياً؛ يجب ربط الدفع الآمن وإدارة الاشتراكات قبل إطلاق التحصيل.' : 'After 30 days, you can continue on Free or choose a paid plan. No automatic payment is taken in this version; secure checkout and subscription management must be connected before charging users.'}</Text></Card>;
+      })()}
     </>;
     return null;
   }
