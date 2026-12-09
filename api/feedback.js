@@ -13,9 +13,10 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { RESEND_API_KEY, FEEDBACK_FROM } = process.env;
-  const recipient = process.env.FEEDBACK_TO || "ghadaalani06@gmail.com";
-  if (!RESEND_API_KEY || !FEEDBACK_FROM) {
+  const { RESEND_API_KEY } = process.env;
+  const sender = process.env.FEEDBACK_FROM || "VISION Feedback <onboarding@resend.dev>";
+  const recipient = "ghadaalani06@gmail.com";
+  if (!RESEND_API_KEY) {
     return res.status(503).json({ error: "Email service is not configured yet." });
   }
 
@@ -29,7 +30,7 @@ module.exports = async function handler(req, res) {
       !ALLOWED_CATEGORIES.has(category) ||
       !Number.isInteger(rating) || rating < 1 || rating > 5 ||
       email.length > 254 ||
-      (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+      (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))) {
     return res.status(400).json({ error: "Please check your feedback details and try again." });
   }
 
@@ -41,7 +42,7 @@ module.exports = async function handler(req, res) {
     `Reply email: ${email || "Not provided"}`,
     "",
     message
-  ].join("\n");
+  ].join("\\n");
   const html = `<h2>New VISION feedback</h2><p><b>Category:</b> ${escapeHtml(category)}</p><p><b>Rating:</b> ${rating}/5</p><p><b>Reply email:</b> ${escapeHtml(email || "Not provided")}</p><hr><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`;
 
   try {
@@ -52,7 +53,7 @@ module.exports = async function handler(req, res) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        from: FEEDBACK_FROM,
+        from: sender,
         to: [recipient],
         subject,
         text,
