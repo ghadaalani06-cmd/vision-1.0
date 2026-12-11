@@ -43,7 +43,7 @@ const normalizeData = raw => {
 
 const words = {
   en: {
-    tagline: 'See it. Build it.', welcome: 'Your next 1% starts here.', signIn: 'Sign in', signUp: 'Create account',
+    tagline: 'See it. Build it.', welcome: 'Your next 1% starts here.', signIn: 'Sign in', signUp: 'Create account', landingTitle: 'Build the life you want, 1% at a time.', landingCopy: 'Turn your big-picture vision into meaningful goals, small habits and simple daily actions. You do not have to figure it all out today.', landingStart: 'Start building your vision', landingLogin: 'I already have an account', landingStepTitle: 'A clearer path, one small step at a time', landingStepCopy: 'Set your direction. Focus on this year. Make progress that lasts.',
     email: 'Email', password: 'Password', name: 'Your name', home: 'Home', vision: 'Vision',
     strategy: 'Strategy', goals: 'Goals', habits: 'Habits', action: 'Daily 1%', reflections: 'Reflections',
     progress: 'Progress', account: 'Account', logout: 'Sign out', direction: 'Your direction',
@@ -69,7 +69,7 @@ const words = {
     saved: 'Saved', error: 'Something went wrong', noSession: 'No active account session.'
   },
   ar: {
-    tagline: 'تخيّلها. ابنِها.', welcome: 'خطوتك التالية تبدأ هنا.', signIn: 'تسجيل الدخول', signUp: 'إنشاء حساب',
+    tagline: 'تخيّلها. ابنِها.', welcome: 'خطوتك التالية تبدأ هنا.', signIn: 'تسجيل الدخول', signUp: 'إنشاء حساب', landingTitle: 'ابنِ الحياة التي تريدها، خطوة صغيرة كل يوم.', landingCopy: 'حوّل رؤيتك الكبيرة إلى أهداف ذات معنى وعادات بسيطة وخطوات يومية. لست مضطراً إلى إنجاز كل شيء اليوم.', landingStart: 'ابدأ ببناء رؤيتك', landingLogin: 'لدي حساب بالفعل', landingStepTitle: 'طريق أوضح، خطوة صغيرة في كل مرة', landingStepCopy: 'حدّد اتجاهك، وركّز على هذا العام، وواصل التقدم بثبات.',
     email: 'البريد الإلكتروني', password: 'كلمة المرور', name: 'اسمك', home: 'الرئيسية', vision: 'رؤيتي',
     strategy: 'استراتيجيتي', goals: 'الأهداف', habits: 'العادات', action: 'خطوة ١٪', reflections: 'التأملات',
     progress: 'التقدم', account: 'حسابي', logout: 'تسجيل الخروج', direction: 'اتجاهك',
@@ -125,6 +125,7 @@ export default function App() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const [mode, setMode] = useState('signin');
+  const [showAuth, setShowAuth] = useState(false);
   const [authName, setAuthName] = useState('');
   const [authEmail, setAuthEmail] = useState('');
   const [authPassword, setAuthPassword] = useState('');
@@ -338,6 +339,40 @@ export default function App() {
 
   if (loading) return <SafeAreaView style={styles.loading}><ActivityIndicator size="large" color={colors.green} /><Text style={styles.muted}>VISION</Text></SafeAreaView>;
 
+  if (!user && !showAuth) return <SafeAreaView style={styles.safe}>
+    <StatusBar barStyle="dark-content" />
+    {header}
+    <ScrollView contentContainerStyle={styles.landingContent}>
+      <View style={styles.landingHero}>
+        <Text style={styles.landingEyebrow}>VISION · رؤيتك</Text>
+        <Text style={[styles.landingTitle, rtl && styles.rtlText]}>{t('landingTitle')}</Text>
+        <Text style={[styles.landingCopy, rtl && styles.rtlText]}>{t('landingCopy')}</Text>
+        <View style={styles.landingActions}>
+          <View style={styles.landingAction}><AppButton title={t('landingStart')} onPress={() => { setMode('signup'); setShowAuth(true); setMessage(''); }} /></View>
+          <View style={styles.landingAction}><AppButton title={t('landingLogin')} secondary onPress={() => { setMode('signin'); setShowAuth(true); setMessage(''); }} /></View>
+        </View>
+        <Text style={styles.landingFootnote}>See it. Build it. · 1% better every day.</Text>
+      </View>
+      <Card style={styles.landingPromise}>
+        <Text style={[styles.cardTitle, rtl && styles.rtlText]}>{t('landingStepTitle')}</Text>
+        <Text style={[styles.body, rtl && styles.rtlText]}>{t('landingStepCopy')}</Text>
+      </Card>
+      <View style={styles.landingFeatures}>
+        {[
+          ['◎', rtl ? 'رؤيتك' : 'Your vision', rtl ? 'حدّد الحياة التي تريد بناءها.' : 'Define the life you want to build.'],
+          ['✦', rtl ? 'أهدافك' : 'Meaningful goals', rtl ? 'اختر ما يستحق تركيزك الآن.' : 'Choose what deserves your focus now.'],
+          ['↗', rtl ? 'خطواتك اليومية' : 'Daily 1% actions', rtl ? 'حوّل الطموح إلى خطوات قابلة للتنفيذ.' : 'Turn ambition into practical next steps.']
+        ].map(([icon, title, copy]) => <Card key={title} style={styles.landingFeature}>
+          <Text style={styles.landingFeatureIcon}>{icon}</Text>
+          <Text style={[styles.cardTitle, rtl && styles.rtlText]}>{title}</Text>
+          <Text style={[styles.muted, rtl && styles.rtlText]}>{copy}</Text>
+        </Card>)}
+      </View>
+      {!!message && <Text style={styles.message}>{message}</Text>}
+      <Text style={styles.footer}>VISION · See it. Build it.</Text>
+    </ScrollView>
+  </SafeAreaView>;
+
   if (!user) return <SafeAreaView style={styles.safe}>
     <StatusBar barStyle="dark-content" />
     {header}
@@ -352,6 +387,7 @@ export default function App() {
           <Field label={t('password')} value={authPassword} onChangeText={setAuthPassword} secureTextEntry rtl={rtl} />
           <AppButton title={mode === 'signin' ? t('signIn') : t('signUp')} onPress={submitAuth} />
           <Pressable onPress={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setMessage(''); }} style={styles.modeSwitch}><Text style={styles.link}>{mode === 'signin' ? t('signUp') : t('signIn')}</Text></Pressable>
+          <Pressable onPress={() => { setShowAuth(false); setMessage(''); }} style={styles.modeSwitch}><Text style={styles.link}>← VISION</Text></Pressable>
           {!!message && <Text style={styles.message}>{message}</Text>}
         </Card>
       </ScrollView>
@@ -427,6 +463,18 @@ const styles = StyleSheet.create({
   progressTrack: { height: 9, borderRadius: 10, backgroundColor: '#e9eee8', overflow: 'hidden' },
   progressFill: { height: '100%', backgroundColor: colors.green, borderRadius: 10 },
   spacer: { height: 1 },
+  landingContent: { padding: 20, paddingTop: 30, paddingBottom: 42, gap: 16 },
+  landingHero: { backgroundColor: '#eaf3e8', borderRadius: 28, padding: 22, gap: 14, overflow: 'hidden' },
+  landingEyebrow: { color: colors.green, fontSize: 11, fontWeight: '900', letterSpacing: 2 },
+  landingTitle: { color: colors.deep, fontSize: 34, lineHeight: 40, fontWeight: '900', letterSpacing: -0.8 },
+  landingCopy: { color: '#526158', fontSize: 15, lineHeight: 24 },
+  landingActions: { gap: 9, marginTop: 4 },
+  landingAction: { width: '100%' },
+  landingFootnote: { color: colors.muted, fontSize: 11, textAlign: 'center', marginTop: 3 },
+  landingPromise: { backgroundColor: colors.white },
+  landingFeatures: { gap: 10 },
+  landingFeature: { gap: 7, padding: 17 },
+  landingFeatureIcon: { color: colors.green, fontSize: 25, fontWeight: '800' },
   authWrap: { flex: 1 },
   authContent: { padding: 22, paddingTop: 50, paddingBottom: 50, gap: 14 },
   brandLarge: { color: colors.deep, fontSize: 36, fontWeight: '900', letterSpacing: 7 },
