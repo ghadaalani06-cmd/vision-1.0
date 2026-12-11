@@ -387,6 +387,7 @@ export default function App() {
           <Field label={t('password')} value={authPassword} onChangeText={setAuthPassword} secureTextEntry rtl={rtl} />
           <AppButton title={mode === 'signin' ? t('signIn') : t('signUp')} onPress={submitAuth} />
           <Pressable onPress={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setMessage(''); }} style={styles.modeSwitch}><Text style={styles.link}>{mode === 'signin' ? t('signUp') : t('signIn')}</Text></Pressable>
+          <Pressable onPress={() => { setShowAuth(false); setMessage(''); }} style={styles.modeSwitch}><Text style={styles.link}>← VISION</Text></Pressable>
           {!!message && <Text style={styles.message}>{message}</Text>}
         </Card>
       </ScrollView>
