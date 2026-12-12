@@ -9,7 +9,7 @@
     const goals = data.goals || [];
     const goalOptions = goals.map(g => '<option value="'+esc(g.id)+'">'+esc(g.title)+'</option>').join('');
     const cards = data.visionBoard.map(item => {
-      const image = item.image && /^https?:\\/\\//i.test(item.image) ? '<img src="'+esc(item.image)+'" alt="'+esc(item.title||'Vision board image')+'" loading="lazy">' : '';
+      const image = item.image && (item.image.startsWith("https://") || item.image.startsWith("http://")) ? '<img src="'+esc(item.image)+'" alt="'+esc(item.title||'Vision board image')+'" loading="lazy">' : '';
       const goal = goals.find(g => g.id === item.goalId);
       return '<article class="vb-card">'+image+'<div class="vb-card-body"><span class="pill">'+esc(item.category||t('Personal','شخصي'))+'</span><h3 style="margin-top:.65rem">'+esc(item.title||'')+'</h3><div class="vb-card-quote">'+esc(item.quote||'')+'</div>'+(item.note?'<p class="vb-card-note">'+esc(item.note)+'</p>':'')+(goal?'<p class="small muted">◎ '+esc(goal.title)+'</p>':'')+'<div class="vb-card-foot"><span class="small muted">'+esc(item.createdAt||'')+'</span><button class="btn btn-danger btn-small" type="button" onclick="deleteVisionBoardItem(\''+esc(item.id)+'\')">'+t('Remove','حذف')+'</button></div></div></article>';
     }).join('');
@@ -30,7 +30,7 @@
     event.preventDefault();
     const title=document.getElementById('vbTitle').value.trim(), image=document.getElementById('vbImage').value.trim();
     if(!title)return;
-    if(image&&!/^https?:\\/\\//i.test(image)){toast(t('Please use a valid http or https image URL.','يرجى استخدام رابط صورة صالح يبدأ بـ http أو https.'));return;}
+    if(image && !(image.startsWith("https://") || image.startsWith("http://"))){toast(t('Please use a valid http or https image URL.','يرجى استخدام رابط صورة صالح يبدأ بـ http أو https.'));return;}
     data.visionBoard=Array.isArray(data.visionBoard)?data.visionBoard:[];
     data.visionBoard.unshift({id:makeId(),title,category:document.getElementById('vbCategory').value,quote:document.getElementById('vbQuote').value.trim(),image,goalId:document.getElementById('vbGoal').value,note:document.getElementById('vbNote').value.trim(),createdAt:today()});
     saveData();renderPage('visionBoard');toast(t('Added to your vision board','تمت الإضافة إلى لوحة رؤيتك'));
