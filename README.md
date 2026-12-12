@@ -90,6 +90,21 @@ VISION can be added to your iPhone Home Screen from Safari, so you can open it l
 
 **Important:** Use Safari for the installation steps. If “Add to Home Screen” is not immediately visible, scroll through the Share menu options. VISION is a web app (PWA), not an App Store download.
 
+## 🤖 Install VISION on Android
+
+VISION can be installed on an Android phone from Chrome and added to your Home Screen.
+
+1. Open **Google Chrome** on your Android phone.
+2. Visit [https://vision-1-0-peach.vercel.app/](https://vision-1-0-peach.vercel.app/).
+3. Tap the **three-dot menu** in the top-right corner.
+4. Choose **Install app** or **Add to Home screen** (the wording may vary by device).
+5. Follow the prompt and confirm the installation.
+6. Open VISION from the new icon on your Home Screen or app list.
+
+If Chrome does not show **Install app**, use **Add to Home screen** if available. VISION is a web app (PWA), not a Play Store download.
+
+---
+
 ---
 
 ## 🎯 Who Is VISION For?
