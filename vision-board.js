@@ -4,7 +4,7 @@
   const style = document.createElement("style");
   style.textContent = ".vb-intro{background:linear-gradient(135deg,#e6f2e9,#f5f4e8);border:1px solid #dce9d9;border-radius:22px;padding:1.25rem;margin-bottom:1rem}.vb-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.vb-form .wide{grid-column:1/-1}.vb-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}.vb-card{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(27,65,43,.05)}.vb-card img{width:100%;height:175px;object-fit:cover;background:#eef3eb;display:block}.vb-card-body{padding:1rem}.vb-card-quote{font-family:Georgia,serif;font-size:1.12rem;line-height:1.45;color:var(--deep);white-space:pre-wrap;overflow-wrap:anywhere}.vb-card-note{color:var(--muted);font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.6rem 0}.vb-card-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}.vb-empty{grid-column:1/-1;padding:2rem;text-align:center;border:1px dashed #cbd8ca;border-radius:18px;color:var(--muted)}@media(max-width:600px){.vb-form{grid-template-columns:1fr}.vb-form .wide{grid-column:auto}}";
   document.head.appendChild(style);
-  window.visionCombinedPage = function(){ return currentPage === "visionBoard" ? window.visionBoardPage() : visionPage(); };
+  window.visionCombinedPage = function(){ return visionPage() + window.visionBoardPage(); };
   window.visionBoardPage = function(){
     data.visionBoard = Array.isArray(data.visionBoard) ? data.visionBoard : [];
     const goals = data.goals || [];
