@@ -336,14 +336,21 @@ window.addEventListener('appinstalled', () => {
   if (button) button.classList.add('hidden');
   toast(t('VISION installed successfully.','تم تثبيت VISION بنجاح.'));
 });
+function showInstallHelp(platform){
+  const arabic=lang==='ar';
+  const isIphone=platform==='iphone';
+  const title=arabic?(isIphone?'تثبيت VISION على iPhone':'تثبيت VISION'):(isIphone?'Install VISION on iPhone':'Install VISION');
+  const steps=isIphone
+    ? (arabic?['افتح هذه الصفحة في Safari.','اضغط زر المشاركة ⬆️ أسفل الشاشة.','اختر «إضافة إلى الشاشة الرئيسية».','اضغط «إضافة» للتأكيد.']:['Open this page in Safari.','Tap the Share button ⬆️.','Choose “Add to Home Screen”.','Tap “Add” to confirm.'])
+    : (arabic?['افتح VISION في Chrome.','اضغط قائمة المتصفح ⋮.','اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','أكد التثبيت.']:['Open VISION in Chrome.','Tap the browser menu ⋮.','Choose “Install app” or “Add to Home screen”.','Confirm installation.']);
+  let modal=document.getElementById('vision-install-help');
+  if(!modal){modal=document.createElement('div');modal.id='vision-install-help';modal.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(10,25,17,.62);display:flex;align-items:center;justify-content:center;padding:20px;';document.body.appendChild(modal);}
+  modal.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="vision-install-title" style="width:min(100%,420px);background:#fff;color:#17251d;border-radius:22px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25);direction:'+(arabic?'rtl':'ltr')+';text-align:'+(arabic?'right':'left')+'"><button type="button" aria-label="Close" onclick="document.getElementById(\'vision-install-help\').remove()" style="float:'+(arabic?'left':'right')+';border:0;background:#eef4ed;border-radius:50%;width:34px;height:34px;font-size:20px">×</button><h2 id="vision-install-title" style="font-size:1.35rem;margin:8px 38px 8px 0">'+title+'</h2><p style="color:#647168;margin-bottom:16px">'+(isIphone?(arabic?'يتم التثبيت من قائمة المشاركة في Safari.':'iPhone installation is completed from Safari’s Share menu.'):(arabic?'يمكنك تثبيت التطبيق من قائمة المتصفح.':'Install the app from your browser menu.'))+'</p><ol style="padding-inline-start:22px;line-height:1.8;margin-bottom:20px">'+steps.map(x=>'<li style="padding:3px 0">'+x+'</li>').join('')+'</ol><button type="button" onclick="document.getElementById(\'vision-install-help\').remove()" style="width:100%;border:0;border-radius:999px;padding:12px;background:#246b4b;color:white;font-weight:800">'+(arabic?'حسناً':'Got it')+'</button></section>';
+}
 async function installVisionApp() {
-  if (!visionInstallPrompt) {
-    const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    toast(isApple
-      ? t('One-tap installation is not supported on iPhone.','التثبيت بضغطة واحدة غير مدعوم على iPhone.')
-      : t('Open this site in a browser that supports app installation.','افتح الموقع في متصفح يدعم تثبيت التطبيقات.'));
-    return;
-  }
+  const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isApple) { showInstallHelp('iphone'); return; }
+  if (!visionInstallPrompt) { showInstallHelp('android'); return; }
   visionInstallPrompt.prompt();
   await visionInstallPrompt.userChoice;
   visionInstallPrompt = null;
