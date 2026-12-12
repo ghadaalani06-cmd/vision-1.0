@@ -1,8 +1,10 @@
-const CACHE_NAME = "vision-pwa-v2";
+const CACHE_NAME = "vision-pwa-v3";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
+  "/vision-dashboard.png",
+  "/vision-board.js",
   "/icons/vision-icon.svg",
   "/icons/vision-icon-192.png",
   "/icons/vision-icon-512.png"
