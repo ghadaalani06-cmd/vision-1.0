@@ -77,6 +77,21 @@ Progress isn't always linear. A difficult day doesn't erase the effort you've al
 
 ---
 
+## 📱 Install VISION on iPhone
+
+VISION can be added to your iPhone Home Screen from Safari, so you can open it like an app without downloading it from the App Store.
+
+1. Open **Safari** on your iPhone.
+2. Visit [https://vision-1-0-peach.vercel.app/](https://vision-1-0-peach.vercel.app/).
+3. Tap the **Share** button (the square with the upward arrow).
+4. Scroll down and tap **Add to Home Screen**.
+5. Keep the name as **VISION**, then tap **Add**.
+6. Open VISION from the new icon on your Home Screen.
+
+**Important:** Use Safari for the installation steps. If “Add to Home Screen” is not immediately visible, scroll through the Share menu options. VISION is a web app (PWA), not an App Store download.
+
+---
+
 ## 🎯 Who Is VISION For?
 
 VISION is for people who:
