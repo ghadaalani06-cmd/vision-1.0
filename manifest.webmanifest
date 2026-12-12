@@ -13,7 +13,7 @@
   "categories": ["lifestyle", "productivity", "health"],
   "icons": [
     {
-      "src": "/icons/vision-icon.svg",
+      "src": "/icons/vision-icon.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
