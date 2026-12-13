@@ -157,14 +157,18 @@
 .account-privacy-note{padding:.95rem 1rem;border-radius:15px;background:#f7f9f5;border:1px solid var(--line);margin-bottom:1rem}.account-privacy-note p{margin:.25rem 0 0}
 @media(max-width:600px){.account-hero{align-items:flex-start;flex-wrap:wrap;gap:.75rem}.account-avatar{width:56px;height:56px;flex-basis:56px;border-radius:18px}.account-hero-copy{min-width:calc(100% - 75px)}.account-state{margin-inline-start:0}.account-stats{gap:.45rem}.account-stat{padding:.7rem .55rem;column-gap:.35rem}.account-stat strong{font-size:1.15rem}.account-stat small{font-size:.7rem}.account-auth-grid,.account-language-options{grid-template-columns:1fr}}
 
-/* In-app PDF reader keeps installed PWA navigation available */
+/* Full-document PDF.js reader: avoids the one-page iOS/PWA PDF preview */
 .pdf-viewer-open{overflow:hidden!important}
-.pdf-viewer-overlay{position:fixed;inset:0;z-index:10000;background:var(--bg,#f6f7f3);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:0}
+.pdf-viewer-overlay{position:fixed;inset:0;z-index:10000;background:#eef1eb;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:0}
 .pdf-viewer-shell{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:1100px;margin:0 auto}
-.pdf-viewer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.7rem 1rem;border-bottom:1px solid var(--line);background:var(--surface,#fff);flex-shrink:0}
-.pdf-viewer-toolbar strong{font-size:.95rem}.pdf-viewer-frame{display:block;width:100%;height:100%;flex:1;min-height:0;border:0;background:#fff}
-.pdf-viewer-fallback{padding:.45rem 1rem;text-align:center;font-size:.78rem;background:var(--surface,#fff);flex-shrink:0}
-.pdf-viewer-fallback a{color:var(--green)}
+.pdf-viewer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.65rem .85rem;border-bottom:1px solid var(--line);background:var(--surface,#fff);flex-shrink:0}
+.pdf-viewer-toolbar strong{font-size:.9rem}
+.pdf-viewer-status{font-size:.78rem;color:var(--muted);padding:.35rem .85rem;background:#fff;text-align:center;flex-shrink:0}
+.pdf-viewer-pages{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 8px 30px}
+.pdf-page-wrap{width:100%;max-width:900px;margin:0 auto 14px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.13)}
+.pdf-page-wrap canvas{display:block;width:100%;height:auto}
+.pdf-viewer-error{max-width:560px;margin:24px auto;padding:20px;background:#fff;border-radius:16px;text-align:center;color:var(--ink)}
+.pdf-viewer-error a{color:var(--green);font-weight:800}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
 <header class="topbar"><a class="brand" href="#" aria-label="VISION — رؤيتك" onclick="showLanding();return false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M5 32 Q32 6 59 32 Q32 58 5 32Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="32" r="10" fill="#8acb63"/><circle cx="32" cy="32" r="4" fill="#245c3b"/><path d="M32 18 V10 M28 14 L32 10 L36 14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-names"><span class="brand-en">VISION</span><span class="brand-ar" lang="ar">رؤيتك</span></span></a><div class="top-actions"><button class="btn btn-secondary btn-small" id="installBtn" type="button" onclick="installVisionApp()" data-en="Install app" data-ar="تثبيت التطبيق">Install app</button><button class="btn btn-quiet btn-small" id="languageBtn" onclick="toggleLanguage()">العربية</button><button class="btn btn-quiet btn-small" id="headerSignIn" onclick="startApp('account')" data-en="Sign in" data-ar="تسجيل الدخول">Sign in</button><button class="btn btn-secondary btn-small" id="headerSignUp" onclick="startApp('account')" data-en="Sign up" data-ar="إنشاء حساب">Sign up</button></div></header>
 <div id="landingView"><main class="landing"><div class="hero-grid"><div class="hero-copy"><div class="eyebrow" data-en="A practical approach to personal growth" data-ar="طريقة عملية للنمو الشخصي">A practical approach to personal growth</div><h1 class="hero-brand-name"><span>VISION</span><span class="hero-brand-ar" lang="ar" dir="rtl">رؤيتك</span></h1><h2 data-en="See it. Build it." data-ar="تخيّلها. ابنِها.">See it. Build it.</h2><p data-en="Build the life you want, one year and one small step at a time. Set a direction, choose meaningful goals, plan your strategy, and make progress without doing everything at once." data-ar="ابنِ الحياة التي تريدها، سنةً بعد سنة وخطوةً صغيرة في كل مرة. حدّد اتجاهك واختر أهدافاً مهمة وضع استراتيجيتك وتقدّم دون الحاجة إلى إنجاز كل شيء دفعة واحدة.">Build the life you want, one year and one small step at a time. Set a direction, choose meaningful goals, plan your strategy, and make progress without doing everything at once.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="startApp('account')" data-en="Get started — Sign up →" data-ar="ابدأ — أنشئ حساباً ←">Start with your vision →</button><a class="btn btn-secondary" href="#how-to-use" data-en="How it works ↓" data-ar="كيف يعمل؟ ↓">How it works ↓</a><button class="btn btn-quiet" onclick="startApp('account')" data-en="Already have an account? Sign in" data-ar="لديك حساب بالفعل؟ سجّل الدخول">Explore the app</button></div><div class="hero-note" data-en="No perfect routine required. Start where you are, and begin again whenever you need." data-ar="لا تحتاج إلى روتين مثالي. ابدأ من مكانك، وابدأ من جديد كلما احتجت.">No perfect routine required. Start where you are, and begin again whenever you need.</div></div><div class="hero-dashboard-wrap"><img class="hero-dashboard-preview" src="/vision-dashboard.png" alt="VISION dashboard preview" loading="lazy"></div></div><div class="features"><article class="feature"><div class="feature-icon">🧭</div><h3 data-en="Find your direction" data-ar="حدّد اتجاهك">Find your direction</h3><p class="muted small" data-en="Describe the life you want and define a direction for the year ahead." data-ar="صِف الحياة التي تريدها وحدّد اتجاهاً للعام المقبل.">Describe the life you want and define a direction for the year ahead.</p></article><article class="feature"><div class="feature-icon">🗺️</div><h3 data-en="Build a strategy" data-ar="ضع استراتيجية">Build a strategy</h3><p class="muted small" data-en="Connect your vision to priorities, milestones, and small next steps." data-ar="اربط رؤيتك بالأولويات والمراحل والخطوات الصغيرة التالية.">Connect your vision to priorities, milestones, and small next steps.</p></article><article class="feature"><div class="feature-icon">🌱</div><h3 data-en="Begin again anytime" data-ar="ابدأ من جديد في أي وقت">Begin again anytime</h3><p class="muted small" data-en="Missed a few days? You do not need to catch up. Choose one useful next step." data-ar="فاتتك بضعة أيام؟ لا تحتاج إلى التعويض. اختر خطوة مفيدة واحدة تالية.">Missed a few days? You do not need to catch up. Choose one useful next step.</p></article></div>
@@ -276,19 +280,57 @@ function t(en,ar){return lang==='ar'?ar:en}function esc(s){return String(s??'').
 function initializeSupabase(){if(!supabaseConfigured())return;supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);supabaseClient.auth.getSession().then(async({data:sessionData,error})=>{if(error)throw error;const sessionUser=sessionData?.session?.user||null;if(authUser&&authUser.id!==sessionUser?.id)return;authUser=sessionUser;if(authUser){data.email=authUser.email||data.email;await loadCloudData(authUser)}if(currentPage==='account'&&!document.getElementById('appView').classList.contains('hidden'))renderPage('account')}).catch(err=>console.error('VISION session check failed:',err));supabaseClient.auth.onAuthStateChange((event,session)=>{const nextUser=session?.user||null;const changedUser=nextUser?.id!==authUser?.id;authUser=nextUser;if(event==='PASSWORD_RECOVERY'){passwordRecoveryMode=true;history.replaceState({},document.title,window.location.pathname+'?reset-password=1')}if(authUser){data.email=authUser.email||data.email;if(changedUser&&event!=='INITIAL_SESSION'&&event!=='PASSWORD_RECOVERY'&&event!=='SIGNED_IN'){const userToLoad=authUser;setTimeout(()=>{if(authUser?.id===userToLoad.id)loadCloudData(userToLoad)},0)}}else{cloudLoadVersion++;cloudLoadInProgress=false;lastLoadedUserId=null;if(event==='SIGNED_OUT'){if(cloudSaveTimer)clearTimeout(cloudSaveTimer);data=initialData();saveLocalData()}}if(currentPage==='account'&&!document.getElementById('appView').classList.contains('hidden'))renderPage('account')})}
 function toggleLanguage(){lang=lang==='en'?'ar':'en';localStorage.setItem('visionLanguage',lang);applyLanguage();showInstallSteps(visionInstallPlatform);if(!document.getElementById('appView').classList.contains('hidden'))renderPage(currentPage)}function applyLanguage(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('rtl',lang==='ar');document.querySelectorAll('[data-en][data-ar]').forEach(el=>el.textContent=el.dataset[lang]);document.getElementById('languageBtn').textContent=lang==='en'?'العربية':'English';}
 function showLanding(){document.getElementById('landingView').classList.remove('hidden');document.getElementById('appView').classList.add('hidden');window.scrollTo(0,0)}function startApp(page='home'){document.getElementById('landingView').classList.add('hidden');document.getElementById('appView').classList.remove('hidden');renderPage(page);window.scrollTo(0,0)}function navigate(page){currentPage=page;renderPage(page);window.scrollTo(0,0)}function toast(s){const e=document.getElementById('toast');e.textContent=s;e.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.add('hidden'),2400)}function todayChecks(){return data.habitChecks[today()]||[]}function goalsDone(){return data.goals.filter(g=>g.done).length}function completedToday(){return data.completedActions.includes(today())}function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+let notebookPdfLoading=false;
+async function loadNotebookPdfPages(container,status){
+ if(notebookPdfLoading)return;
+ notebookPdfLoading=true;
+ try{
+  if(!window.pdfjsLib){
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+    script.onload=resolve;script.onerror=()=>reject(new Error('PDF reader library could not load'));
+    document.head.appendChild(script);
+   });
+  }
+  if(!window.pdfjsLib)throw new Error('PDF reader library unavailable');
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  const pdf=await window.pdfjsLib.getDocument('/VISION-Personal-Growth-Notebook.pdf').promise;
+  status.textContent=t('Loading all pages…','جارٍ تحميل جميع الصفحات…');
+  for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+   if(!document.getElementById('notebookPdfViewer'))return;
+   const page=await pdf.getPage(pageNo);
+   const wrap=document.createElement('div');wrap.className='pdf-page-wrap';
+   wrap.setAttribute('aria-label',t('Page','صفحة')+' '+pageNo);
+   const canvas=document.createElement('canvas');wrap.appendChild(canvas);container.appendChild(wrap);
+   const base=page.getViewport({scale:1});
+   const width=Math.min(container.clientWidth-16,900);
+   const scale=width/base.width;
+   const viewport=page.getViewport({scale:scale*Math.min(window.devicePixelRatio||1,1.6)});
+   canvas.width=Math.floor(viewport.width);canvas.height=Math.floor(viewport.height);
+   await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+   canvas.style.width='100%';canvas.style.height='auto';
+   status.textContent=t('Page','صفحة')+' '+pageNo+' / '+pdf.numPages;
+  }
+  status.textContent=t('All pages loaded','تم تحميل جميع الصفحات')+' · '+pdf.numPages;
+ }catch(error){
+  console.error('VISION PDF reader error:',error);
+  status.textContent=t('The document could not be displayed here.','تعذر عرض المستند هنا.');
+  const message=document.createElement('div');message.className='pdf-viewer-error';
+  message.innerHTML='<p>'+t('Try opening or downloading the complete PDF.','حاول فتح ملف PDF الكامل أو تنزيله.')+'</p><a href="/VISION-Personal-Growth-Notebook.pdf" target="_blank" rel="noopener">'+t('Open full PDF','افتح ملف PDF الكامل')+'</a> · <a href="/VISION-Personal-Growth-Notebook.pdf" download>'+t('Download PDF','تنزيل PDF')+'</a>';
+  container.appendChild(message);
+ }finally{notebookPdfLoading=false}
+}
 function openNotebookPdf(){
- const existing=document.getElementById('notebookPdfViewer');
- if(existing){existing.remove();return}
+ if(document.getElementById('notebookPdfViewer'))return;
  const viewer=document.createElement('div');
- viewer.id='notebookPdfViewer';
- viewer.className='pdf-viewer-overlay';
- viewer.setAttribute('role','dialog');
- viewer.setAttribute('aria-modal','true');
+ viewer.id='notebookPdfViewer';viewer.className='pdf-viewer-overlay';
+ viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');
  viewer.setAttribute('aria-label',t('VISION notebook PDF','ملف دفتر VISION'));
- viewer.innerHTML=`<div class="pdf-viewer-shell"><div class="pdf-viewer-toolbar"><strong>📓 ${t('VISION Notebook','دفتر VISION')}</strong><button type="button" class="btn btn-primary btn-small" onclick="closeNotebookPdf()">← ${t('Back to VISION','العودة إلى VISION')}</button></div><iframe class="pdf-viewer-frame" title="VISION Notebook PDF" src="/VISION-Personal-Growth-Notebook.pdf#toolbar=1&navpanes=0"></iframe><div class="pdf-viewer-fallback"><a href="/VISION-Personal-Growth-Notebook.pdf" target="_blank" rel="noopener">${t('If the PDF does not appear, open it in your browser','إذا لم يظهر ملف PDF، افتحه في المتصفح')}</a></div></div>`;
- document.body.appendChild(viewer);
- document.body.classList.add('pdf-viewer-open');
+ viewer.innerHTML='<div class="pdf-viewer-shell"><div class="pdf-viewer-toolbar"><strong>📓 '+t('VISION Notebook','دفتر VISION')+'</strong><button type="button" class="btn btn-primary btn-small" onclick="closeNotebookPdf()">← '+t('Back to VISION','العودة إلى VISION')+'</button></div><div class="pdf-viewer-status" id="notebookPdfStatus">'+t('Preparing complete notebook…','جارٍ تجهيز الدفتر كاملاً…')+'</div><div class="pdf-viewer-pages" id="notebookPdfPages"></div></div>';
+ document.body.appendChild(viewer);document.body.classList.add('pdf-viewer-open');
  viewer.querySelector('button')?.focus();
+ loadNotebookPdfPages(document.getElementById('notebookPdfPages'),document.getElementById('notebookPdfStatus'));
 }
 function closeNotebookPdf(){
  document.getElementById('notebookPdfViewer')?.remove();
