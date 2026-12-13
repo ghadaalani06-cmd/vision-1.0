@@ -327,10 +327,28 @@ function openNotebookPdf(){
  viewer.id='notebookPdfViewer';viewer.className='pdf-viewer-overlay';
  viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');
  viewer.setAttribute('aria-label',t('VISION notebook PDF','ملف دفتر VISION'));
- viewer.innerHTML='<div class="pdf-viewer-shell"><div class="pdf-viewer-toolbar"><strong>📓 '+t('VISION Notebook','دفتر VISION')+'</strong><button type="button" class="btn btn-primary btn-small" onclick="closeNotebookPdf()">← '+t('Back to VISION','العودة إلى VISION')+'</button></div><div class="pdf-viewer-status" id="notebookPdfStatus">'+t('Preparing complete notebook…','جارٍ تجهيز الدفتر كاملاً…')+'</div><div class="pdf-viewer-pages" id="notebookPdfPages"></div></div>';
+ viewer.innerHTML='<div class="pdf-viewer-shell"><div class="pdf-viewer-toolbar"><strong>📓 '+t('VISION Notebook','دفتر VISION')+'</strong><div class="inline-actions"><button type="button" class="btn btn-secondary btn-small" onclick="downloadNotebookPdf()">↓ '+t('Download PDF','تنزيل PDF')+'</button><button type="button" class="btn btn-primary btn-small" onclick="closeNotebookPdf()">← '+t('Back to VISION','العودة إلى VISION')+'</button></div></div><div class="pdf-viewer-status" id="notebookPdfStatus">'+t('Preparing complete notebook…','جارٍ تجهيز الدفتر كاملاً…')+'</div><div class="pdf-viewer-pages" id="notebookPdfPages"></div></div>';
  document.body.appendChild(viewer);document.body.classList.add('pdf-viewer-open');
  viewer.querySelector('button')?.focus();
  loadNotebookPdfPages(document.getElementById('notebookPdfPages'),document.getElementById('notebookPdfStatus'));
+}
+async function downloadNotebookPdf(){
+ const status=document.getElementById('notebookPdfStatus');
+ try{
+  if(status)status.textContent=t('Preparing PDF download…','جارٍ تجهيز تنزيل PDF…');
+  const response=await fetch('/VISION-Personal-Growth-Notebook.pdf');
+  if(!response.ok)throw new Error('PDF download failed');
+  const blob=await response.blob();
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;link.download='VISION-Personal-Growth-Notebook.pdf';
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  if(status)status.textContent=t('Your PDF download has started.','بدأ تنزيل ملف PDF.');
+ }catch(error){
+  if(status)status.textContent=t('Download could not start. Open the PDF directly below.','تعذّر بدء التنزيل. افتح ملف PDF مباشرة من الرابط أدناه.');
+  window.open('/VISION-Personal-Growth-Notebook.pdf','_blank','noopener');
+ }
 }
 function closeNotebookPdf(){
  document.getElementById('notebookPdfViewer')?.remove();
