@@ -395,10 +395,10 @@ function saveOnboarding(event){
  data.strategy={...(data.strategy||{}),year,priority1:answers.goal||answers.priority,priority2:answers.health||t('Build a supportive health routine','بناء روتين صحي داعم'),priority3:answers.career||answers.growth||t('Make time for personal growth','تخصيص وقت للتطور الشخصي')};
  data.yearVision=answers.success||answers.dream;
  const generated=[];
- if(answers.goal)generated.push({title:answers.goal,done:false,createdAt:today()});
- if(answers.health)generated.push({title:answers.health,done:false,createdAt:today()});
- if(answers.career)generated.push({title:answers.career,done:false,createdAt:today()});
- if(answers.growth)generated.push({title:answers.growth,done:false,createdAt:today()});
+ if(answers.goal)generated.push({id:makeId(),title:answers.goal,done:false,createdAt:today()});
+ if(answers.health)generated.push({id:makeId(),title:answers.health,done:false,createdAt:today()});
+ if(answers.career)generated.push({id:makeId(),title:answers.career,done:false,createdAt:today()});
+ if(answers.growth)generated.push({id:makeId(),title:answers.growth,done:false,createdAt:today()});
  if(!data.goals.length)data.goals=generated;
  const habitNames=[t('Take one small step toward my main goal','اتخاذ خطوة صغيرة نحو هدفي الأساسي'),t('Move my body','تحريك جسدي'),t('Make time for learning or reflection','تخصيص وقت للتعلم أو التأمل')];
  if(answers.time==='15')habitNames.splice(2,1);
@@ -427,7 +427,7 @@ function homePage(){
  html+='<div class="dashboard-stats"><div class="stat"><span>'+t('Active goals','الأهداف النشطة')+'</span><strong>'+(data.goals.length-goalsDone())+'</strong><small>'+t('of','من أصل')+' '+data.goals.length+'</small></div><div class="stat"><span>'+t('Habits today','عادات اليوم')+'</span><strong>'+todayChecks().length+'/'+data.habits.length+'</strong><small>'+t('completed today','مكتملة اليوم')+'</small></div><div class="stat"><span>'+t('Growth points','نقاط النمو')+'</span><strong>'+data.xp+'</strong><small>XP</small></div></div>';
  const dailyPlan=Array.isArray(data.dailyPlan)?data.dailyPlan:[];
  if(dailyPlan.length){
-  html+='<section class="panel"><div class="panel-head"><div><div class="eyebrow">'+t('YOUR PERSONAL ROADMAP','خارطة طريقك الشخصية')+'</div><h3>'+t('A few small steps for today','خطوات صغيرة لهذا اليوم')+'</h3><p class="muted small">'+t('Based on the priorities you shared. Adjust the steps as your life changes.','بناءً على الأولويات التي شاركتها. عدّل الخطوات مع تغيّر ظروفك.')+'</p></div><button class="btn btn-quiet btn-small" onclick="navigate(\'account\')">'+t('Account','الحساب')+'</button></div><div class="list">'+dailyPlan.map((step,index)=>'<div class="list-item"><div class="profile-dot">'+(index+1)+'</div><div class="list-item-main"><strong>'+esc(step.title)+'</strong><p>'+esc(step.action)+'</p></div></div>').join('')+'</div></section>';
+  html+='<section class="panel"><div class="panel-head"><div><div class="eyebrow">'+t('YOUR PERSONAL ROADMAP','خارطة طريقك الشخصية')+'</div><h3>'+t('A few small steps for today','خطوات صغيرة لهذا اليوم')+'</h3><p class="muted small">'+t('Based on the priorities you shared. Adjust the steps as your life changes.','بناءً على الأولويات التي شاركتها. عدّل الخطوات مع تغيّر ظروفك.')+'</p></div><button class="btn btn-quiet btn-small" onclick="navigate(\'onboarding\')">'+t('Edit answers','تعديل الإجابات')+'</button></div><div class="list">'+dailyPlan.map((step,index)=>'<div class="list-item"><div class="profile-dot">'+(index+1)+'</div><div class="list-item-main"><strong>'+esc(step.title)+'</strong><p>'+esc(step.action)+'</p></div></div>').join('')+'</div></section>';
  }
 
  html+='<div class="grid-2"><section class="panel"><div class="panel-head"><div><h3>'+t('Your direction','اتجاهك')+'</h3><p class="muted small">'+t('The life you are working toward','الحياة التي تسعى لبنائها')+'</p></div><button class="btn btn-quiet btn-small" onclick="navigate(\'vision\')">'+t('Edit','تعديل')+'</button></div>'+(data.vision?'<p class="dashboard-vision">'+esc(data.vision)+'</p>':'<p class="muted">'+t('Your vision starts with an idea. Write it down and shape it over time.','تبدأ رؤيتك بفكرة. اكتبها وطوّرها مع الوقت.')+'</p><button class="btn btn-secondary btn-small" onclick="navigate(\'vision\')">'+t('Write your vision','اكتب رؤيتك')+'</button>')+'</section>';
