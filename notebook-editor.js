@@ -50,7 +50,7 @@
       ctx.stroke(); ctx.restore();
     } else if (item.type === "image") {
       let img = imageCache.get(item.src);
-      if (!img) { img = new Image(); imageCache.set(item.src, img); img.onload = () => redraw(activePage); img.src = item.src; }
+      if (!img) { img = new Image(); imageCache.set(item.src, img); img.onload = () => document.querySelectorAll(".pdf-annotation-layer").forEach((layer) => redraw(Number(layer.dataset.page))); img.src = item.src; }
       if (img.complete && img.naturalWidth) ctx.drawImage(img, item.x * width, item.y * height, item.w * width, item.h * height);
     } else if (item.type === "text") {
       ctx.save();
