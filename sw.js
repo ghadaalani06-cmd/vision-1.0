@@ -1,10 +1,16 @@
-const CACHE_NAME = "vision-pwa-v4";
+const CACHE_NAME = "vision-pwa-v5";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/config.js",
   "/life-visions.js",
   "/vision-board.js",
+  "/images/vision-templates/life-goals.svg",
+  "/images/vision-templates/dream-lifestyle.svg",
+  "/images/vision-templates/career-business.svg",
+  "/images/vision-templates/health-wellness.svg",
+  "/images/vision-templates/travel-dreams.svg",
+  "/images/vision-templates/year-ahead.svg",
   "/notebook-editor.js",
   "/adsense-config.js",
   "/manifest.webmanifest",
