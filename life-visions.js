@@ -18,7 +18,7 @@
 
   const examples = [
     { id:"obDream", label:["Describe your dream life","صِف الحياة التي تحلم بها"], answer:["A balanced life with good health, meaningful work, supportive relationships, financial stability, and time for the things I love.","حياة متوازنة بصحة جيدة وعمل ذي معنى وعلاقات داعمة واستقرار مالي ووقت للأشياء التي أحبها."] },
-    { id:"obPriority", label:["Choose your current priority","اختر أولويتك الحالية"], answer:["balance","health"] },
+    { id:"obPriority", label:["Choose your current priority","اختر أولويتك الحالية"], answer:["balance","balance"] },
     { id:"obGoal", label:["Name one important goal","اذكر هدفاً مهماً واحداً"], answer:["Build skills and find work that feels meaningful and sustainable.","تطوير مهاراتي والعثور على عمل أشعر أنه ذو معنى ويمكنني الاستمرار فيه."] },
     { id:"obTime", label:["Choose realistic daily time","اختر وقتاً يومياً واقعياً"], answer:["30","30"] },
     { id:"obExercise", label:["Choose a movement routine","اختر روتيناً للحركة"], answer:["3","3"] },
