@@ -3,7 +3,7 @@
   "use strict";
   const PDF_URL = "/VISION-Personal-Growth-Notebook.pdf";
   const PDF_LIB_URL = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
-  let activeTool = "text", activePage = 1, drawing = null, editorReady = false;
+  let activeTool = "view", activePage = 1, drawing = null, editorReady = false;
   function tr(en, ar) { return typeof window.t === "function" ? window.t(en, ar) : en; }
   function annotationStore() {
     if (!data.notebookPdfAnnotations || typeof data.notebookPdfAnnotations !== "object") data.notebookPdfAnnotations = {};
@@ -30,11 +30,12 @@
     document.querySelectorAll("[data-pdf-tool]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.pdfTool === tool)));
     document.querySelectorAll(".pdf-annotation-layer").forEach((canvas) => {
       canvas.style.pointerEvents = tool === "view" ? "none" : "auto";
+      canvas.style.touchAction = tool === "view" ? "pan-y" : "none";
       canvas.style.cursor = tool === "pen" ? "crosshair" : tool === "eraser" ? "cell" : tool === "text" ? "text" : "default";
     });
     const hint = document.getElementById("pdfEditorHint");
-    if (hint) hint.textContent = tool === "text" ? tr("Tap a page to add typed text.", "اضغط على الصفحة لإضافة نص.")
-      : tool === "pen" ? tr("Draw with your finger, stylus or mouse.", "اكتب بإصبعك أو القلم أو الفأرة.")
+    if (hint) hint.textContent = tool === "text" ? tr("Scroll through the notebook. Choose Add text or Pen only when you want to write.", "تصفّح الدفتر. اختر إضافة نص أو قلم فقط عندما ترغب في الكتابة.")
+      : tool === "pen" ? tr("Drawing mode: use your finger, stylus or mouse. Choose Scroll to move through pages.", "وضع الرسم: استخدم إصبعك أو القلم. اختر تمرير للتنقل بين الصفحات.")
       : tool === "eraser" ? tr("Tap a mark to remove it, or use Undo.", "اضغط على علامة لإزالتها، أو استخدم تراجع.")
       : tr("Viewing mode.", "وضع العرض.");
   }
@@ -82,7 +83,7 @@
     const layer = document.createElement("canvas");
     layer.className = "pdf-annotation-layer"; layer.dataset.page = String(pageNo);
     layer.width = canvas.width; layer.height = canvas.height;
-    layer.style.cssText = "position:absolute;inset:0;width:100%;height:100%;touch-action:none;";
+    layer.style.cssText = "position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;pointer-events:none;";
     wrap.appendChild(layer);
     layer.addEventListener("pointerdown", (event) => {
       if (activeTool === "view") return;
@@ -117,7 +118,8 @@
     tools.id = "pdfEditorTools"; tools.className = "pdf-editor-tools";
     tools.innerHTML =
       '<div class="pdf-editor-tool-row">' +
-      '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="text" aria-pressed="true">' + tr("＋ Text", "＋ نص") + '</button>' +
+      '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="view" aria-pressed="true">' + tr("↕ Scroll", "↕ تمرير") + '</button>' +
+      '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="text" aria-pressed="false">' + tr("＋ Add text", "＋ إضافة نص") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="pen" aria-pressed="false">' + tr("✎ Pen", "✎ قلم") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="eraser" aria-pressed="false">' + tr("⌫ Erase", "⌫ مسح") + '</button>' +
       '<button type="button" class="btn btn-quiet btn-small" id="pdfUndo">' + tr("↶ Undo", "↶ تراجع") + '</button>' +
@@ -129,7 +131,7 @@
       const items = pageItems(activePage); if (items.length) { items.pop(); redraw(activePage); persist(); }
     });
     document.getElementById("pdfSaveDownload").addEventListener("click", exportFilledPdf);
-    setTool("text");
+    setTool("view");
   }
   async function loadPdfLib() {
     if (window.PDFLib) return window.PDFLib;
