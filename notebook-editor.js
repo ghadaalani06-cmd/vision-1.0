@@ -3,7 +3,8 @@
   "use strict";
   const PDF_URL = "/VISION-Personal-Growth-Notebook.pdf";
   const PDF_LIB_URL = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
-  let activeTool = "view", activePage = 1, drawing = null, editorReady = false;
+  let activeTool = "view", activePage = 1, drawing = null, editorReady = false, selectedImage = -1, imageDrag = null;
+  const imageCache = new Map();
   function tr(en, ar) { return typeof window.t === "function" ? window.t(en, ar) : en; }
   function annotationStore() {
     if (!data.notebookPdfAnnotations || typeof data.notebookPdfAnnotations !== "object") data.notebookPdfAnnotations = {};
@@ -35,6 +36,7 @@
     });
     const hint = document.getElementById("pdfEditorHint");
     if (hint) hint.textContent = tool === "text" ? tr("Scroll through the notebook. Choose Add text or Pen only when you want to write.", "تصفّح الدفتر. اختر إضافة نص أو قلم فقط عندما ترغب في الكتابة.")
+      : tool === "image" ? tr("Select an image, then drag to move or use its lower-right corner to resize. Choose Scroll to browse.", "اختر صورة ثم اسحبها لتحريكها أو استخدم الزاوية السفلية اليمنى لتغيير حجمها. اختر تمرير للتصفح.")
       : tool === "pen" ? tr("Drawing mode: use your finger, stylus or mouse. Choose Scroll to move through pages.", "وضع الرسم: استخدم إصبعك أو القلم. اختر تمرير للتنقل بين الصفحات.")
       : tool === "eraser" ? tr("Tap a mark to remove it, or use Undo.", "اضغط على علامة لإزالتها، أو استخدم تراجع.")
       : tr("Viewing mode.", "وضع العرض.");
@@ -46,6 +48,10 @@
       item.points.forEach((point, index) => { const x = point.x * width, y = point.y * height; if (index === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
       if (item.points.length === 1) ctx.lineTo(item.points[0].x * width + 0.1, item.points[0].y * height + 0.1);
       ctx.stroke(); ctx.restore();
+    } else if (item.type === "image") {
+      let img = imageCache.get(item.src);
+      if (!img) { img = new Image(); imageCache.set(item.src, img); img.onload = () => redraw(activePage); img.src = item.src; }
+      if (img.complete && img.naturalWidth) ctx.drawImage(img, item.x * width, item.y * height, item.w * width, item.h * height);
     } else if (item.type === "text") {
       ctx.save();
       const size = Math.max(12, (item.size || 0.035) * width);
@@ -62,7 +68,14 @@
     const layer = document.querySelector('.pdf-annotation-layer[data-page="' + pageNo + '"]');
     if (!layer) return;
     const ctx = layer.getContext("2d"); ctx.clearRect(0, 0, layer.width, layer.height);
-    pageItems(pageNo).forEach((item) => drawItem(ctx, item, layer.width, layer.height));
+    pageItems(pageNo).forEach((item, index) => {
+      drawItem(ctx, item, layer.width, layer.height);
+      if (item.type === "image" && pageNo === activePage && index === selectedImage) {
+        ctx.save(); ctx.strokeStyle = "#b08b45"; ctx.lineWidth = Math.max(2, layer.width * 0.002);
+        ctx.setLineDash([7, 5]); ctx.strokeRect(item.x * layer.width, item.y * layer.height, item.w * layer.width, item.h * layer.height);
+        ctx.setLineDash([]); ctx.fillStyle = "#b08b45"; ctx.fillRect((item.x + item.w - 0.018) * layer.width, (item.y + item.h - 0.018) * layer.height, 0.018 * layer.width, 0.018 * layer.height); ctx.restore();
+      }
+    });
   }
   function pointFromEvent(event, canvas) {
     const rect = canvas.getBoundingClientRect();
@@ -88,6 +101,20 @@
     layer.addEventListener("pointerdown", (event) => {
       if (activeTool === "view") return;
       const point = pointFromEvent(event, layer); activePage = pageNo;
+      if (activeTool === "image") {
+        const items = pageItems(pageNo); let hit = -1;
+        for (let i = items.length - 1; i >= 0; i--) {
+          const item = items[i];
+          if (item.type === "image" && point.x >= item.x && point.x <= item.x + item.w && point.y >= item.y && point.y <= item.y + item.h) { hit = i; break; }
+        }
+        selectedImage = hit;
+        if (hit >= 0) {
+          const item = items[hit], resize = point.x > item.x + item.w * 0.78 && point.y > item.y + item.h * 0.78;
+          imageDrag = { index: hit, start: point, x: item.x, y: item.y, w: item.w, h: item.h, resize };
+          layer.setPointerCapture(event.pointerId);
+        }
+        redraw(pageNo); return;
+      }
       layer.setPointerCapture(event.pointerId);
       if (activeTool === "text") {
         const value = window.prompt(tr("Write your text (Arabic or English):", "اكتب النص (بالعربية أو الإنجليزية):"));
@@ -104,10 +131,17 @@
       }
     });
     layer.addEventListener("pointermove", (event) => {
+      if (imageDrag && activeTool === "image" && layer.hasPointerCapture(event.pointerId)) {
+        const point = pointFromEvent(event, layer), item = pageItems(pageNo)[imageDrag.index];
+        const dx = point.x - imageDrag.start.x, dy = point.y - imageDrag.start.y;
+        if (imageDrag.resize) { item.w = Math.max(0.06, Math.min(1 - item.x, imageDrag.w + dx)); item.h = Math.max(0.06, Math.min(1 - item.y, imageDrag.h + dy)); }
+        else { item.x = Math.max(0, Math.min(1 - item.w, imageDrag.x + dx)); item.y = Math.max(0, Math.min(1 - item.h, imageDrag.y + dy)); }
+        redraw(pageNo); return;
+      }
       if (!drawing || activeTool !== "pen" || !layer.hasPointerCapture(event.pointerId)) return;
       drawing.points.push(pointFromEvent(event, layer)); redraw(pageNo);
     });
-    const finish = () => { if (drawing) { drawing = null; persist(); } };
+    const finish = () => { if (drawing) { drawing = null; persist(); } if (imageDrag) { imageDrag = null; persist(); } };
     layer.addEventListener("pointerup", finish); layer.addEventListener("pointercancel", finish);
     redraw(pageNo);
   }
@@ -121,17 +155,45 @@
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="view" aria-pressed="true">' + tr("↕ Scroll", "↕ تمرير") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="text" aria-pressed="false">' + tr("＋ Add text", "＋ إضافة نص") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="pen" aria-pressed="false">' + tr("✎ Pen", "✎ قلم") + '</button>' +
+      '<button type="button" class="btn btn-secondary btn-small" id="pdfAddImage">' + tr("▧ Add image", "▧ إضافة صورة") + '</button>' +
+      '<button type="button" class="btn btn-quiet btn-small" id="pdfDeleteImage">' + tr("Delete image", "حذف الصورة") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="eraser" aria-pressed="false">' + tr("⌫ Erase", "⌫ مسح") + '</button>' +
       '<button type="button" class="btn btn-quiet btn-small" id="pdfUndo">' + tr("↶ Undo", "↶ تراجع") + '</button>' +
       '<button type="button" class="btn btn-primary btn-small" id="pdfSaveDownload">' + tr("↓ Download filled PDF", "↓ تنزيل الدفتر المكتمل") + '</button>' +
       '</div><div class="pdf-editor-hint" id="pdfEditorHint">' + tr("Tap a page to add typed text.", "اضغط على الصفحة لإضافة نص.") + '</div>';
     toolbar.insertAdjacentElement("afterend", tools);
     tools.querySelectorAll("[data-pdf-tool]").forEach((button) => button.addEventListener("click", () => setTool(button.dataset.pdfTool)));
+    const imageInput = document.createElement("input"); imageInput.type = "file"; imageInput.accept = "image/*"; imageInput.hidden = true; tools.appendChild(imageInput);
+    document.getElementById("pdfAddImage").addEventListener("click", () => { setTool("image"); imageInput.click(); });
+    imageInput.addEventListener("change", async () => {
+      const file = imageInput.files && imageInput.files[0]; imageInput.value = ""; if (!file || !file.type.startsWith("image/")) return;
+      try {
+        const reader = new FileReader(), source = await new Promise((resolve, reject) => { reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
+        const img = await loadImage(source), scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        const canvas = document.createElement("canvas"); canvas.width = Math.round(img.naturalWidth * scale); canvas.height = Math.round(img.naturalHeight * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        const src = canvas.toDataURL("image/jpeg", 0.82), ratio = canvas.height / canvas.width, w = 0.34, h = Math.min(0.6, w * ratio);
+        const items = pageItems(activePage); items.push({ type: "image", src, x: (1 - w) / 2, y: (1 - h) / 2, w, h });
+        selectedImage = items.length - 1; imageCache.delete(src); redraw(activePage); persist(); setTool("image");
+      } catch (error) { console.error("VISION image import failed", error); }
+    });
+    document.getElementById("pdfDeleteImage").addEventListener("click", () => {
+      const items = pageItems(activePage);
+      if (selectedImage >= 0 && items[selectedImage]?.type === "image") { items.splice(selectedImage, 1); selectedImage = -1; redraw(activePage); persist(); }
+    });
     document.getElementById("pdfUndo").addEventListener("click", () => {
       const items = pageItems(activePage); if (items.length) { items.pop(); redraw(activePage); persist(); }
     });
     document.getElementById("pdfSaveDownload").addEventListener("click", exportFilledPdf);
     setTool("view");
+  }
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      let img = imageCache.get(src);
+      if (img && img.complete && img.naturalWidth) return resolve(img);
+      if (!img) { img = new Image(); imageCache.set(src, img); }
+      img.onload = () => resolve(img); img.onerror = reject; if (!img.src) img.src = src;
+    });
   }
   async function loadPdfLib() {
     if (window.PDFLib) return window.PDFLib;
@@ -143,7 +205,8 @@
     if (!window.PDFLib) throw new Error("PDF export library did not initialize");
     return window.PDFLib;
   }
-  function makeExportCanvas(items, width, height) {
+  async function makeExportCanvas(items, width, height) {
+    await Promise.all(items.filter((item) => item.type === "image").map((item) => loadImage(item.src)));
     const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
     const ctx = canvas.getContext("2d"); items.forEach((item) => drawItem(ctx, item, width, height)); return canvas;
   }
@@ -159,7 +222,7 @@
       for (let index = 0; index < pages.length; index++) {
         const items = pageItems(index + 1); if (!items.length) continue;
         const page = pages[index], size = page.getSize(), width = 1400, height = Math.round(width * size.height / size.width);
-        const png = await pdfDoc.embedPng(makeExportCanvas(items, width, height).toDataURL("image/png"));
+        const exportCanvas = await makeExportCanvas(items, width, height); const png = await pdfDoc.embedPng(exportCanvas.toDataURL("image/png"));
         page.drawImage(png, { x: 0, y: 0, width: size.width, height: size.height }); added++;
       }
       const blob = new Blob([await pdfDoc.save()], { type: "application/pdf" }), url = URL.createObjectURL(blob);
