@@ -134,7 +134,11 @@
       if (imageDrag && activeTool === "image" && layer.hasPointerCapture(event.pointerId)) {
         const point = pointFromEvent(event, layer), item = pageItems(pageNo)[imageDrag.index];
         const dx = point.x - imageDrag.start.x, dy = point.y - imageDrag.start.y;
-        if (imageDrag.resize) { item.w = Math.max(0.06, Math.min(1 - item.x, imageDrag.w + dx)); item.h = Math.max(0.06, Math.min(1 - item.y, imageDrag.h + dy)); }
+        if (imageDrag.resize) {
+          const ratio = imageDrag.h / imageDrag.w;
+          const nextW = Math.max(0.06, Math.min(1 - item.x, imageDrag.w + dx, (1 - item.y) / ratio));
+          item.w = nextW; item.h = nextW * ratio;
+        }
         else { item.x = Math.max(0, Math.min(1 - item.w, imageDrag.x + dx)); item.y = Math.max(0, Math.min(1 - item.h, imageDrag.y + dy)); }
         redraw(pageNo); return;
       }
@@ -164,7 +168,14 @@
     toolbar.insertAdjacentElement("afterend", tools);
     tools.querySelectorAll("[data-pdf-tool]").forEach((button) => button.addEventListener("click", () => setTool(button.dataset.pdfTool)));
     const imageInput = document.createElement("input"); imageInput.type = "file"; imageInput.accept = "image/*"; imageInput.hidden = true; tools.appendChild(imageInput);
-    document.getElementById("pdfAddImage").addEventListener("click", () => { setTool("image"); imageInput.click(); });
+    document.getElementById("pdfAddImage").addEventListener("click", () => {
+      const pages = Array.from(document.querySelectorAll(".pdf-page-wrap"));
+      const viewer = document.querySelector(".pdf-viewer-pages"), center = viewer ? viewer.getBoundingClientRect().top + viewer.clientHeight / 2 : 0;
+      let nearest = null, distance = Infinity;
+      pages.forEach((wrap, index) => { const rect = wrap.getBoundingClientRect(), d = Math.abs(rect.top + rect.height / 2 - center); if (d < distance) { distance = d; nearest = index + 1; } });
+      if (nearest) activePage = nearest;
+      selectedImage = -1; setTool("image"); imageInput.click();
+    });
     imageInput.addEventListener("change", async () => {
       const file = imageInput.files && imageInput.files[0]; imageInput.value = ""; if (!file || !file.type.startsWith("image/")) return;
       try {
@@ -172,7 +183,7 @@
         const img = await loadImage(source), scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
         const canvas = document.createElement("canvas"); canvas.width = Math.round(img.naturalWidth * scale); canvas.height = Math.round(img.naturalHeight * scale);
         canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        const src = canvas.toDataURL("image/jpeg", 0.82), ratio = canvas.height / canvas.width, w = 0.34, h = Math.min(0.6, w * ratio);
+        const src = canvas.toDataURL("image/jpeg", 0.82), ratio = canvas.height / canvas.width, w = Math.min(0.34, 0.6 / ratio), h = w * ratio;
         const items = pageItems(activePage); items.push({ type: "image", src, x: (1 - w) / 2, y: (1 - h) / 2, w, h });
         selectedImage = items.length - 1; imageCache.delete(src); redraw(activePage); persist(); setTool("image");
       } catch (error) { console.error("VISION image import failed", error); }
