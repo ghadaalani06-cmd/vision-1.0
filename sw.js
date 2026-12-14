@@ -1,11 +1,16 @@
-const CACHE_NAME = "vision-pwa-v3";
+const CACHE_NAME = "vision-pwa-v4";
 const APP_SHELL = [
   "/",
   "/index.html",
+  "/config.js",
+  "/life-visions.js",
+  "/vision-board.js",
+  "/adsense-config.js",
   "/manifest.webmanifest",
   "/vision-dashboard.png",
-  "/vision-board.js",
+  "/VISION-Personal-Growth-Notebook.pdf",
   "/icons/vision-icon.svg",
+  "/icons/apple-touch-icon.png",
   "/icons/vision-icon-192.png",
   "/icons/vision-icon-512.png"
 ];
@@ -13,7 +18,11 @@ const APP_SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then(async (cache) => {
+        // Cache each app-shell file independently so one optional asset
+        // cannot prevent the core app from being available offline.
+        await Promise.allSettled(APP_SHELL.map((url) => cache.add(url)));
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -33,10 +42,10 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Never cache Supabase/API requests or other cross-origin content.
+  // Keep authentication and cloud API requests online-only.
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // HTML: try network first so deployed updates are picked up, then offline cache.
+  // Navigation: use the newest page when online, cached app when offline.
   if (request.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html")) {
     event.respondWith(
       fetch(request)
@@ -47,13 +56,16 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(async () => (await caches.match(request)) || (await caches.match("/index.html"))
-      )
+        .catch(async () => (await caches.match(request)) || (await caches.match("/index.html")) ||
+          new Response("VISION is not available offline yet. Open it once while connected to the internet.", {
+            status: 503,
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          }))
     );
     return;
   }
 
-  // Cache-first for static same-origin app-shell assets.
+  // App scripts, icons and documents are cache-first after the app-shell install.
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
