@@ -5,6 +5,7 @@ const APP_SHELL = [
   "/config.js",
   "/life-visions.js",
   "/vision-board.js",
+  "/notebook-editor.js",
   "/adsense-config.js",
   "/manifest.webmanifest",
   "/vision-dashboard.png",
@@ -43,7 +44,24 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
 
   // Keep authentication and cloud API requests online-only.
-  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (request.method !== "GET") return;
+
+  // Cache the PDF viewer/export libraries from jsDelivr after their first online load.
+  // This allows the notebook editor to reopen and export while offline later.
+  if (url.origin !== self.location.origin) {
+    if (url.hostname === "cdn.jsdelivr.net") {
+      event.respondWith(
+        caches.match(request).then((cached) => cached || fetch(request).then((response) => {
+          if (response && (response.ok || response.type === "opaque")) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        }))
+      );
+    }
+    return;
+  }
 
   // Navigation: use the newest page when online, cached app when offline.
   if (request.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html")) {
