@@ -3,7 +3,9 @@
   "use strict";
   const PDF_URL = "/VISION-Personal-Growth-Notebook.pdf";
   const PDF_LIB_URL = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
-  let activeTool = "view", activePage = 1, drawing = null, editorReady = false, selectedImage = -1, imageDrag = null;
+  let activeTool = "view", activePage = 1, drawing = null, editorReady = false, selectedImage = -1, imageDrag = null, activeFont = "Arial";
+  const FONT_OPTIONS = ["Arial", "Georgia", "Times New Roman", "Courier New", "Cairo", "Amiri", "Noto Naskh Arabic"];
+  function fontStack(name) { return FONT_OPTIONS.includes(name) ? '"' + name + '", Arial, "Noto Naskh Arabic", sans-serif' : 'Arial, "Noto Naskh Arabic", sans-serif'; }
   const imageCache = new Map();
   function tr(en, ar) { return typeof window.t === "function" ? window.t(en, ar) : en; }
   function annotationStore() {
@@ -55,7 +57,7 @@
     } else if (item.type === "text") {
       ctx.save();
       const size = Math.max(12, (item.size || 0.035) * width);
-      ctx.font = size + 'px Arial, "Noto Naskh Arabic", sans-serif';
+      ctx.font = size + "px " + fontStack(item.font || "Arial");
       ctx.fillStyle = item.color || "#17251d";
       const rtl = /[\u0600-\u06ff]/.test(item.text || "");
       ctx.direction = rtl ? "rtl" : "ltr"; ctx.textAlign = rtl ? "right" : "left";
@@ -119,7 +121,7 @@
       if (activeTool === "text") {
         const value = window.prompt(tr("Write your text (Arabic or English):", "اكتب النص (بالعربية أو الإنجليزية):"));
         if (value && value.trim()) {
-          pageItems(pageNo).push({ type: "text", text: value.trim(), x: point.x, y: point.y, size: 0.035, color: "#17251d" });
+          pageItems(pageNo).push({ type: "text", text: value.trim(), x: point.x, y: point.y, size: 0.035, color: "#17251d", font: activeFont });
           redraw(pageNo); persist();
         }
       } else if (activeTool === "pen") {
@@ -158,6 +160,7 @@
       '<div class="pdf-editor-tool-row">' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="view" aria-pressed="true">' + tr("↕ Scroll", "↕ تمرير") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="text" aria-pressed="false">' + tr("＋ Add text", "＋ إضافة نص") + '</button>' +
+      '<label class="pdf-font-control"><span>' + tr("Font", "الخط") + '</span><select id="pdfFontChoice" aria-label="' + tr("Text font", "خط النص") + '">' + FONT_OPTIONS.map((font) => '<option value="' + font + '">' + font + '</option>').join("") + '</select></label>' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="pen" aria-pressed="false">' + tr("✎ Pen", "✎ قلم") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" id="pdfAddImage">' + tr("▧ Add image", "▧ إضافة صورة") + '</button>' +
       '<button type="button" class="btn btn-quiet btn-small" id="pdfDeleteImage">' + tr("Delete image", "حذف الصورة") + '</button>' +
@@ -167,6 +170,8 @@
       '</div><div class="pdf-editor-hint" id="pdfEditorHint">' + tr("Tap a page to add typed text.", "اضغط على الصفحة لإضافة نص.") + '</div>';
     toolbar.insertAdjacentElement("afterend", tools);
     tools.querySelectorAll("[data-pdf-tool]").forEach((button) => button.addEventListener("click", () => setTool(button.dataset.pdfTool)));
+    const fontChoice = document.getElementById("pdfFontChoice");
+    if (fontChoice) { fontChoice.value = activeFont; fontChoice.addEventListener("change", () => { activeFont = FONT_OPTIONS.includes(fontChoice.value) ? fontChoice.value : "Arial"; }); }
     const imageInput = document.createElement("input"); imageInput.type = "file"; imageInput.accept = "image/*"; imageInput.hidden = true; tools.appendChild(imageInput);
     document.getElementById("pdfAddImage").addEventListener("click", () => {
       const pages = Array.from(document.querySelectorAll(".pdf-page-wrap"));
