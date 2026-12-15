@@ -5,9 +5,28 @@
   const PDF_LIB_URL = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
   let activeTool = "view", activePage = 1, drawing = null, editorReady = false, selectedImage = -1, imageDrag = null, activeFont = "Arial";
   const FONT_OPTIONS = ["Arial", "Georgia", "Times New Roman", "Courier New", "Cairo", "Amiri", "Noto Naskh Arabic"];
-  function fontStack(name) { return FONT_OPTIONS.includes(name) ? '"' + name + '", Arial, "Noto Naskh Arabic", sans-serif' : 'Arial, "Noto Naskh Arabic", sans-serif'; }
+  function customFonts() { if (!Array.isArray(data.notebookPdfFonts)) data.notebookPdfFonts = []; return data.notebookPdfFonts; }
+  function fontStack(name) { const custom = customFonts().find((font) => font.family === name); return custom ? '"' + custom.family + '", Arial, "Noto Naskh Arabic", sans-serif' : FONT_OPTIONS.includes(name) ? '"' + name + '", Arial, "Noto Naskh Arabic", sans-serif' : 'Arial, "Noto Naskh Arabic", sans-serif'; }
+  async function activateCustomFont(font) {
+    if (!font || !font.family || !font.dataUrl || !("FontFace" in window)) return;
+    if (document.fonts.check('16px "' + font.family + '"')) return;
+    const face = new FontFace(font.family, 'url("' + font.dataUrl + '")');
+    await face.load(); document.fonts.add(face);
+  }
+  async function loadSavedFonts() {
+    await Promise.all(customFonts().map((font) => activateCustomFont(font).catch((error) => console.warn("VISION custom font could not load", error))));
+    document.querySelectorAll(".pdf-annotation-layer").forEach((layer) => redraw(Number(layer.dataset.page)));
+  }
+  function refreshFontChoice(select) {
+    if (!select) return;
+    const selected = activeFont;
+    select.innerHTML = FONT_OPTIONS.map((font) => '<option value="' + font + '">' + font + '</option>').join("") +
+      customFonts().map((font) => '<option value="' + font.family + '">' + font.name.replace(/[&<>"]/g, "") + ' (Custom)</option>').join("");
+    select.value = selected;
+  }
   const imageCache = new Map();
   function tr(en, ar) { return typeof window.t === "function" ? window.t(en, ar) : en; }
+  function statusMessage() { return document.getElementById("notebookPdfStatus"); }
   function annotationStore() {
     if (!data.notebookPdfAnnotations || typeof data.notebookPdfAnnotations !== "object") data.notebookPdfAnnotations = {};
     return data.notebookPdfAnnotations;
@@ -160,7 +179,8 @@
       '<div class="pdf-editor-tool-row">' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="view" aria-pressed="true">' + tr("↕ Scroll", "↕ تمرير") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="text" aria-pressed="false">' + tr("＋ Add text", "＋ إضافة نص") + '</button>' +
-      '<label class="pdf-font-control" style="display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700"><span>' + tr("Font", "الخط") + '</span><select id="pdfFontChoice" aria-label="' + tr("Text font", "خط النص") + '" style="max-width:150px;padding:.4rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit">' + FONT_OPTIONS.map((font) => '<option value="' + font + '">' + font + '</option>').join("") + '</select></label>' +
+      '<label class="pdf-font-control" style="display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700"><span>' + tr("Font", "الخط") + '</span><select id="pdfFontChoice" aria-label="' + tr("Text font", "خط النص") + '" style="max-width:150px;padding:.4rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit"></select></label>' +
+      '<button type="button" class="btn btn-secondary btn-small" id="pdfUploadFont">' + tr("↑ Upload font", "↑ رفع خط") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="pen" aria-pressed="false">' + tr("✎ Pen", "✎ قلم") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" id="pdfAddImage">' + tr("▧ Add image", "▧ إضافة صورة") + '</button>' +
       '<button type="button" class="btn btn-quiet btn-small" id="pdfDeleteImage">' + tr("Delete image", "حذف الصورة") + '</button>' +
@@ -171,7 +191,27 @@
     toolbar.insertAdjacentElement("afterend", tools);
     tools.querySelectorAll("[data-pdf-tool]").forEach((button) => button.addEventListener("click", () => setTool(button.dataset.pdfTool)));
     const fontChoice = document.getElementById("pdfFontChoice");
-    if (fontChoice) { fontChoice.value = activeFont; fontChoice.addEventListener("change", () => { activeFont = FONT_OPTIONS.includes(fontChoice.value) ? fontChoice.value : "Arial"; }); }
+    refreshFontChoice(fontChoice);
+    if (fontChoice) fontChoice.addEventListener("change", () => { activeFont = fontChoice.value; });
+    const fontInput = document.createElement("input");
+    fontInput.type = "file"; fontInput.accept = ".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"; fontInput.hidden = true; tools.appendChild(fontInput);
+    document.getElementById("pdfUploadFont").addEventListener("click", () => fontInput.click());
+    fontInput.addEventListener("change", async () => {
+      const file = fontInput.files && fontInput.files[0]; fontInput.value = "";
+      if (!file) return;
+      if (!/\.(ttf|otf|woff2?)$/i.test(file.name)) { if (statusMessage()) statusMessage().textContent = tr("Choose a TTF, OTF, WOFF or WOFF2 font file.", "اختر ملف خط بصيغة TTF أو OTF أو WOFF أو WOFF2."); return; }
+      if (file.size > 5 * 1024 * 1024) { if (statusMessage()) statusMessage().textContent = tr("Please choose a font smaller than 5 MB.", "يرجى اختيار خط أصغر من 5 ميغابايت."); return; }
+      try {
+        const reader = new FileReader();
+        const dataUrl = await new Promise((resolve, reject) => { reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
+        const family = "VISIONCustom" + Date.now();
+        const font = { family, name: file.name.replace(/\.(ttf|otf|woff2?)$/i, ""), dataUrl };
+        await activateCustomFont(font);
+        customFonts().push(font); activeFont = family; refreshFontChoice(fontChoice); persist();
+        document.querySelectorAll(".pdf-annotation-layer").forEach((layer) => redraw(Number(layer.dataset.page)));
+        if (statusMessage()) statusMessage().textContent = tr("Custom font uploaded and ready to use.", "تم رفع الخط المخصص وأصبح جاهزاً للاستخدام.");
+      } catch (error) { console.error("VISION custom font upload failed", error); if (statusMessage()) statusMessage().textContent = tr("Could not load this font. Try another font file.", "تعذر تحميل هذا الخط. جرّب ملف خط آخر."); }
+    });
     const imageInput = document.createElement("input"); imageInput.type = "file"; imageInput.accept = "image/*"; imageInput.hidden = true; tools.appendChild(imageInput);
     document.getElementById("pdfAddImage").addEventListener("click", () => {
       const pages = Array.from(document.querySelectorAll(".pdf-page-wrap"));
@@ -257,6 +297,7 @@
       if (!document.getElementById("notebookPdfViewer")) return;
       addEditorToolbar();
       container.querySelectorAll(".pdf-page-wrap > canvas:not(.pdf-annotation-layer)").forEach((canvas, index) => attachLayer(canvas, index + 1));
+      await loadSavedFonts();
       editorReady = true;
     };
   }
