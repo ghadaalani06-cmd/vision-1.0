@@ -160,7 +160,7 @@
       '<div class="pdf-editor-tool-row">' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="view" aria-pressed="true">' + tr("↕ Scroll", "↕ تمرير") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="text" aria-pressed="false">' + tr("＋ Add text", "＋ إضافة نص") + '</button>' +
-      '<label class="pdf-font-control"><span>' + tr("Font", "الخط") + '</span><select id="pdfFontChoice" aria-label="' + tr("Text font", "خط النص") + '">' + FONT_OPTIONS.map((font) => '<option value="' + font + '">' + font + '</option>').join("") + '</select></label>' +
+      '<label class="pdf-font-control" style="display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700"><span>' + tr("Font", "الخط") + '</span><select id="pdfFontChoice" aria-label="' + tr("Text font", "خط النص") + '" style="max-width:150px;padding:.4rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit">' + FONT_OPTIONS.map((font) => '<option value="' + font + '">' + font + '</option>').join("") + '</select></label>' +
       '<button type="button" class="btn btn-secondary btn-small" data-pdf-tool="pen" aria-pressed="false">' + tr("✎ Pen", "✎ قلم") + '</button>' +
       '<button type="button" class="btn btn-secondary btn-small" id="pdfAddImage">' + tr("▧ Add image", "▧ إضافة صورة") + '</button>' +
       '<button type="button" class="btn btn-quiet btn-small" id="pdfDeleteImage">' + tr("Delete image", "حذف الصورة") + '</button>' +
